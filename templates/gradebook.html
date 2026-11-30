@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Instructor gradebook</h1>
+<form method="post" action="{{ url_for('logout') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Sign out</button>
+</form>
+<p>Completed attempts only. All attempts are retained, including failures and retakes. Student identity is self-reported.</p>
+<form method="get" class="instructor-form" aria-label="Filter grades">
+  <label for="studentSearch">Student name or ID contains</label>
+  <input id="studentSearch" name="q" value="{{ query }}" maxlength="150">
+  <label for="outcome">Result</label>
+  <select id="outcome" name="outcome">
+    <option value="all" {% if outcome == 'all' %}selected{% endif %}>All results</option>
+    <option value="pass" {% if outcome == 'pass' %}selected{% endif %}>Pass</option>
+    <option value="fail" {% if outcome == 'fail' %}selected{% endif %}>Fail</option>
+  </select>
+  <button type="submit">Search grades</button>
+  <a href="{{ url_for('gradebook') }}">Clear filters</a>
+</form>
+<h2>Results</h2>
+<p>{{ count }} completed attempt{{ '' if count == 1 else 's' }} match these filters. Page {{ page }} of {{ pages }}.</p>
+<p><a href="{{ url_for('download_csv', q=query, outcome=outcome) }}">Download CSV of all matching attempts</a> (includes every page)</p>
+{% if records %}
+<div class="table-scroll" role="region" aria-label="Student grades table" tabindex="0">
+<table>
+  <caption>Saved quiz attempts, newest completion first. Dates are UTC.</caption>
+  <thead><tr><th scope="col">Student</th><th scope="col">Student ID</th><th scope="col">Result</th><th scope="col">Score</th><th scope="col">Completed (UTC)</th><th scope="col">Details</th></tr></thead>
+  <tbody>{% for record in records %}
+    <tr>
+      <th scope="row">{{ record.student.name }}</th>
+      <td>{{ record.student.studentId }}</td>
+      <td>{{ 'PASS' if record.passed else 'FAIL' }}</td>
+      <td>{{ record.correct }}/{{ record.total }} ({{ record.percent }}%)</td>
+      <td><time datetime="{{ record.completedAt }}">{{ record.completedAt[:19] | replace('T', ' ') }}</time></td>
+      <td><a href="{{ url_for('receipt', token=record.attemptId) }}">View receipt<span class="sr-only"> for {{ record.student.name }}, {{ record.completedAt }}</span></a></td>
+    </tr>
+  {% endfor %}</tbody>
+</table>
+</div>
+<nav aria-label="Results pages">
+{% if page > 1 %}<a href="{{ url_for('gradebook', q=query, outcome=outcome, page=page-1) }}">Previous page</a>{% endif %}
+{% if page < pages %}<a href="{{ url_for('gradebook', q=query, outcome=outcome, page=page+1) }}">Next page</a>{% endif %}
+</nav>
+{% else %}<p>No completed attempts found. Try a different name, ID, or result filter.</p>{% endif %}
+{% endblock %}

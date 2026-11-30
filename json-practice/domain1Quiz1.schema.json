@@ -1,0 +1,130 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "title":  "Accessible Quiz Dataset",
+    "type":  "object",
+    "additionalProperties":  false,
+    "required":  [
+                     "quizId",
+                     "domain",
+                     "sourceFile",
+                     "questionCount",
+                     "questions"
+                 ],
+    "properties":  {
+                       "quizId":  {
+                                      "type":  "string"
+                                  },
+                       "domain":  {
+                                      "type":  "string"
+                                  },
+                       "sourceFile":  {
+                                          "type":  "string"
+                                      },
+                       "questionCount":  {
+                                             "type":  "integer",
+                                             "minimum":  0
+                                         },
+                       "questions":  {
+                                         "type":  "array",
+                                         "items":  {
+                                                       "type":  "object",
+                                                       "additionalProperties":  false,
+                                                       "required":  [
+                                                                        "id",
+                                                                        "domain",
+                                                                        "sourceSheet",
+                                                                        "question",
+                                                                        "choices",
+                                                                        "correctAnswers",
+                                                                        "questionType",
+                                                                        "explanation"
+                                                                    ],
+                                                       "properties":  {
+                                                                          "id":  {
+                                                                                     "type":  "string",
+                                                                                     "pattern":  "^d\\\\d+q\\\\d+$"
+                                                                                 },
+                                                                          "domain":  {
+                                                                                         "type":  "string"
+                                                                                     },
+                                                                          "sourceSheet":  {
+                                                                                              "type":  "string"
+                                                                                          },
+                                                                          "question":  {
+                                                                                           "type":  "string"
+                                                                                       },
+                                                                          "choices":  {
+                                                                                          "type":  "array",
+                                                                                          "minItems":  2,
+                                                                                          "maxItems":  5,
+                                                                                          "items":  {
+                                                                                                        "type":  "object",
+                                                                                                        "additionalProperties":  false,
+                                                                                                        "required":  [
+                                                                                                                         "id",
+                                                                                                                         "text"
+                                                                                                                     ],
+                                                                                                        "properties":  {
+                                                                                                                           "id":  {
+                                                                                                                                      "type":  "string",
+                                                                                                                                      "enum":  [
+                                                                                                                                                   "A",
+                                                                                                                                                   "B",
+                                                                                                                                                   "C",
+                                                                                                                                                   "D",
+                                                                                                                                                   "E"
+                                                                                                                                               ]
+                                                                                                                                  },
+                                                                                                                           "text":  {
+                                                                                                                                        "type":  "string"
+                                                                                                                                    }
+                                                                                                                       }
+                                                                                                    }
+                                                                                      },
+                                                                          "correctAnswers":  {
+                                                                                                 "type":  "array",
+                                                                                                 "minItems":  1,
+                                                                                                 "items":  {
+                                                                                                               "type":  "string",
+                                                                                                               "enum":  [
+                                                                                                                            "A",
+                                                                                                                            "B",
+                                                                                                                            "C",
+                                                                                                                            "D",
+                                                                                                                            "E"
+                                                                                                                        ]
+                                                                                                           }
+                                                                                             },
+                                                                          "questionType":  {
+                                                                                               "type":  "string",
+                                                                                               "enum":  [
+                                                                                                            "single",
+                                                                                                            "multi"
+                                                                                                        ]
+                                                                                           },
+                                                                          "explanation":  {
+                                                                                              "type":  "string"
+                                                                                          }
+                                                                      },
+                                                       "allOf":  [
+                                                                     {
+                                                                         "if":  {
+                                                                                    "properties":  {
+                                                                                                       "questionType":  {
+                                                                                                                            "const":  "single"
+                                                                                                                        }
+                                                                                                   }
+                                                                                },
+                                                                         "then":  {
+                                                                                      "properties":  {
+                                                                                                         "correctAnswers":  {
+                                                                                                                                "maxItems":  1
+                                                                                                                            }
+                                                                                                     }
+                                                                                  }
+                                                                     }
+                                                                 ]
+                                                   }
+                                     }
+                   }
+}

@@ -1,0 +1,34 @@
+
+body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
+fieldset { margin-bottom: 20px; padding: 10px; }
+legend { font-weight: bold; }
+.correct-answer { color: green; display: none; }
+.result { font-size: 1.2em; margin: 20px 0; font-weight: bold; }
+button { padding: 10px 15px; font-size: 1em; margin-top: 20px; }
+body { max-width: 960px; margin: 24px auto; padding: 0 20px; color: #17212b; background: #fff; }
+#studentDetails label { display: block; font-weight: bold; margin-top: 12px; }
+#studentDetails input { display: block; width: min(100%, 28rem); box-sizing: border-box; padding: 8px; font: inherit; }
+:focus-visible { outline: 3px solid #125aa3; outline-offset: 3px; }
+a { color: #164a7b; text-decoration: underline; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+th, td { border: 1px solid #666; padding: 8px; text-align: left; }
+caption { font-weight: bold; text-align: left; }
+dt { font-weight: bold; margin-top: 10px; }
+dd { margin-left: 0; overflow-wrap: anywhere; }
+#savedRecord { padding: 16px; border: 2px solid #164a7b; }
+#recordDetails { overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+.instructor-form label { display: block; font-weight: bold; margin-top: 12px; }
+.instructor-form input, .instructor-form select { font: inherit; padding: 8px; max-width: 100%; box-sizing: border-box; }
+.table-scroll { overflow-x: auto; }
+.table-scroll td, .table-scroll th { overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: -10000px; }
+.skip-link:focus { position: static; }
+nav { margin: 16px 0; }
+nav a { margin-right: 16px; }
+@media print {
+  .no-print, button { display: none !important; }
+  body { margin: 0; max-width: none; font-size: 11pt; }
+  tr { break-inside: avoid; }
+}

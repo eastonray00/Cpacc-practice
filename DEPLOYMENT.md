@@ -1,0 +1,60 @@
+# W3Schools Spaces deployment
+
+This application adapts the Python + SQL template to a quiz and protected gradebook. It does **not** run the template's SQL editor or reset routes. New attempts retain the agreed **80%** pass threshold. Grading and receipt fields are unchanged.
+
+## Upload
+
+1. Use the existing Python + SQL full-stack Space. Keep its generated `w3s-dynamic-storage` directory, `.env`, `SQLITE_PATH`, and database intact.
+2. Upload the contents of `dist/cpacc-w3spaces.zip` into the Space's project root (unzip locally first if necessary). `app.py`, `application.py`, and `requirements.txt` belong at that root, and the four instructor HTML files belong in `templates/`. The existing quiz HTML stays at the root as the question-bank source; Flask removes its answer key before serving it.
+3. The supplied `app.py` replaces the starter entry point. The old sandbox `routes.py`, `sqlite.py`, and CodeMirror assets are unused; do not wire them back into the application. Do not upload the local `template/`, `.venv/`, `data/`, databases, or tests as public assets.
+4. Install dependencies through the Space's package workflow, or run `python -m pip install -r requirements.txt` in its terminal. Python 3.10+ is required. `gunicorn` is installed on Linux.
+5. Use the Space's runtime/start configuration. The production WSGI entry point is `app:app`; a Linux start command is `gunicorn --bind 0.0.0.0:${PORT:-3000} app:app`. If the platform is already configured to run `python app.py`, that entry point is supported too, but use Gunicorn for production where the platform allows it. The application reads `HOST`/`PORT` and always disables Flask debug mode.
+
+The files are ready for adaptation to the provided template, but no upload or live W3Schools deployment is performed by creating the ZIP. Confirm the actual Space's startup configuration before deploying.
+
+## Database and instructor setup
+
+The app loads `w3s-dynamic-storage/.env`, honors `SQLITE_PATH`, and otherwise uses `w3s-dynamic-storage/database.db`. A relative `SQLITE_PATH` is resolved against the project root. Existing sample tables are left alone; the app adds its own tables. No reset or arbitrary SQL endpoint is provided.
+
+The current deployment recognizes `https://deservedly-astounded-treasure.w3spaces.com` as its public origin, so browser submissions work even when the hosting proxy rewrites the internal Host header. For a different deployment address, set `PUBLIC_ORIGIN` to that exact origin (scheme and hostname, no path). Arbitrary forwarded headers and other external origins are not trusted.
+
+Run once in the Space's terminal:
+
+```sh
+python manage.py set-instructor --username instructor
+```
+
+Enter a unique password of at least 12 characters twice. Input is hidden, and the password is stored only as a salted hash in the database. No default login is installed. The same command replaces the instructor account/password and revokes existing instructor sessions. There is one instructor account in this version. Keep the password out of uploaded code and chat messages.
+
+Open `/instructor` on the hosted HTTPS site. Secure, HttpOnly, SameSite cookies protect the login session. Sessions expire after one hour, logout revokes the session, and forms include CSRF tokens. Sign-in is limited to 20 attempts per five-minute window per direct peer address. A hosting proxy may cause visitors to share that limit; forwarded headers are not trusted automatically.
+
+A session-signing key is generated once in the database unless `SECRET_KEY` is provided through the environment. Keep this stable across workers and restarts. The app's database, credentials, environment files, source code, and original template are not exposed by its HTTP routes. Confirm that the hosting platform does not separately publish the entire source directory as static files.
+
+## Existing quiz results
+
+The older local application used `data/results.sqlite3`. Do not lose or overwrite it when switching to the W3Schools database. Import it into the configured database with:
+
+```sh
+python manage.py import-records /private/path/to/results.sqlite3
+```
+
+Import runs in a transaction and preserves original attempt IDs, timestamps, answers, thresholds, snapshots, and receipt contents. Repeating an identical import skips duplicates. Conflicting IDs abort the entire import rather than overwrite results. Both completed and incomplete attempts are imported; only completed attempts appear in the gradebook. The source database is opened read-only. To transfer records to Spaces, upload the source only to private storage, run the import, then remove that temporary transfer copy after verification.
+
+## Instructor workflow
+
+- Open `/instructor` and sign in.
+- Search by student name or ID (literal substring; ordinary ASCII matching is case-insensitive). Leave the search empty to list everyone.
+- Filter All results, Pass, or Fail. All completed retakes remain separate rows.
+- Open a receipt for timestamps, domain scores, threshold, and a printable result.
+- Download CSV exports **all matching attempts**, including pages not currently displayed. Clear filters first to export every completed result. Formula-like student entries are escaped for spreadsheet safety.
+- Sign out when finished, especially on a shared computer.
+
+The interface uses labeled native controls, headings, table captions, row/column headers, descriptive receipt links, and a skip link. Search, filtering, pagination, and export work without JavaScript. Keyboard/browser tests do not substitute for a live JAWS check; verify with JAWS in your hosting browser before student use.
+
+## Persistence check before real student use
+
+Submit a clearly named test student, save the receipt ID, and verify its grade in the dashboard. Restart the Space and verify the same record. Deploy an innocuous file update and verify it again. The template documents the storage location, but this project cannot establish the platform's restart/redeployment guarantees without that live check.
+
+Back up the database with SQLite's backup mechanism or the host's supported backup tools. The template notes that terminal-created/edited files may not be backed up or synced automatically. CSV is useful for reporting but does not replace a full database backup.
+
+Receipts remain bearer links as before: anyone who knows the unguessable URL can view that attempt. The gradebook and bulk export require instructor login. Identity is still self-reported; the record is practice-quiz evidence, not official CPACC certification or proctoring.

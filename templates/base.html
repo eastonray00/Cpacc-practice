@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | default('Instructor gradebook') }} — CPACC practice quiz</title>
+  <link rel="stylesheet" href="/CPACC_Quiz.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav aria-label="Main"><a href="/">Student quiz</a> | <a href="/instructor">Instructor gradebook</a></nav>
+<main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+</body>
+</html>

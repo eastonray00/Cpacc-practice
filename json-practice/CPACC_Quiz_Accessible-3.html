@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>CPACC Accessible Practice Quiz</title>
+<link href="CPACC_Quiz.css" rel="stylesheet"/>
+</head>
+<body>
+<h1>CPACC Accessible Practice Quiz</h1>
+<form>
+<label><input id="shuffleMode" type="checkbox"/> Shuffle questions</label>
+</form>
+<p id="timerDisplay" role="timer">Click start to begin the quiz.</p>
+<button id="startBtn" type="button">Start Quiz</button>
+<h2>CPACC Quiz Area</h2>
+<form id="quizForm">
+<div aria-live="polite" id="quizContainer"></div>
+<div id="navButtons">
+<button disabled="" id="prevBtn" type="button">Previous</button>
+<button id="nextBtn" type="button">Next</button>
+</div>
+<button id="submitBtn" type="button">Submit</button>
+<button id="retryBtn" type="button">Retry</button>
+<button
+  id="domainToggleBtn"
+  aria-controls="domainBreakdown"
+  aria-expanded="false"
+  data-label-show="Show domain breakdown"
+  data-label-hide="Hide domain breakdown"
+  type="button">
+  Show domain breakdown
+</button>
+</form>
+<p aria-live="polite" class="result" id="resultText" tabindex="-1"></p>
+<div id="domainBreakdown"></div>
+<script defer="" src="quiz.js"></script>
+  <script defer="" src="timer.js"></script>
+</body>
+  </html>

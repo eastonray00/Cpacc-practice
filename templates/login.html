@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% set title = 'Instructor sign in' %}
+{% block content %}
+<h1>Instructor sign in</h1>
+<p>Sign in to search saved results and download grades. Sessions expire after one hour.</p>
+{% if error %}<p role="alert" id="loginError">{{ error }}</p>{% endif %}
+<form method="post" class="instructor-form" {% if error %}aria-describedby="loginError"{% endif %}>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username</label>
+  <input id="username" name="username" autocomplete="username" required maxlength="150">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <button type="submit">Sign in</button>
+</form>
+{% endblock %}

@@ -1,0 +1,7 @@
+
+body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
+fieldset { margin-bottom: 20px; padding: 10px; }
+legend { font-weight: bold; }
+.correct-answer { color: green; display: none; }
+.result { font-size: 1.2em; margin: 20px 0; font-weight: bold; }
+button { padding: 10px 15px; font-size: 1em; margin-top: 20px; }

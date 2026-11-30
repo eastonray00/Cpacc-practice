@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CPACC Accessible Practice Quiz</title>
+<link href="CPACC_Quiz.css" rel="stylesheet"/>
+</head>
+<body>
+<h1>CPACC Accessible Practice Quiz</h1>
+<p><a href="/instructor">Instructor sign in</a></p>
+<p>Complete this practice quiz to receive a saved pass or fail record. Student identity is self-reported; this is not an official CPACC certification.</p>
+<p id="passingPolicy">Loading the passing threshold…</p>
+<form id="setupForm">
+<fieldset id="studentDetails"><legend>Student details</legend>
+<label for="studentName">Full name (required)</label>
+<input id="studentName" name="studentName" autocomplete="name" maxlength="150" required/>
+<label for="studentId">Student ID or email (required)</label>
+<input id="studentId" name="studentId" maxlength="150" required/>
+<p>Your details and answers are saved on the quiz server. Anyone with your receipt link can view the result. Share it only with the intended reviewer.</p>
+</fieldset>
+<label><input id="shuffleMode" type="checkbox"/> Shuffle questions</label></form>
+<p id="timerDisplay" role="timer">Click start to begin the quiz.</p>
+<button id="startBtn" type="button" disabled>Start Quiz</button>
+<p id="saveStatus" role="status" aria-live="polite">Connecting to the recording server…</p>
+<noscript>JavaScript is required to take this quiz and save a result.</noscript>
+<h2>CPACC Quiz Area</h2>
+<form id="quizForm">
+<div id="quizContainer">
+<fieldset data-domain="Domain III" id="q0">
+<legend>When purchasing third-party software, a business will BEST mitigate the risk of buying inaccessible software by</legend>
+<label for="q0_opt0"><input id="q0_opt0" name="q0" type="radio" value="D"/> verifying product accessibility.</label><br/>
+<label for="q0_opt1"><input id="q0_opt1" name="q0" type="radio" value="B"/> requesting an accessibility conformance claim in writing.</label><br/>
+<label for="q0_opt2"><input id="q0_opt2" name="q0" type="radio" value="C"/> requiring accessible outcomes in contractual agreements.</label><br/>
+<label for="q0_opt3"><input id="q0_opt3" name="q0" type="radio" value="A"/> including a contractual penalty for inaccessibility.</label><br/>
+<div class="correct-answer" id="correct0">Correct answer: verifying product accessibility.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q1">
+<legend>A read-aloud function which highlights text as it is read, a clear, well-structured, simplified navigation system, diagrams that illustrate the point of the content, and icons to visually reinforce structure are particularly helpful for persons:</legend>
+<label for="q1_opt0"><input id="q1_opt0" name="q1" type="radio" value="C"/> with cognitive disabilities.</label><br/>
+<label for="q1_opt1"><input id="q1_opt1" name="q1" type="radio" value="D"/> with communication disabilities.</label><br/>
+<label for="q1_opt2"><input id="q1_opt2" name="q1" type="radio" value="B"/> who are non-visual.</label><br/>
+<label for="q1_opt3"><input id="q1_opt3" name="q1" type="radio" value="A"/> who are non-verbal.</label><br/>
+<div class="correct-answer" id="correct1">Correct answer: with cognitive disabilities.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q2">
+<legend>Which guideline included in the Universal Design for Learning under Principle II: Multiple Means of Action and Expressions assists students with goal setting?</legend>
+<label for="q2_opt0"><input id="q2_opt0" name="q2" type="radio" value="C"/> Provide for the student to improve perception.</label><br/>
+<label for="q2_opt1"><input id="q2_opt1" name="q2" type="radio" value="D"/> Provide options for executive functions.</label><br/>
+<label for="q2_opt2"><input id="q2_opt2" name="q2" type="radio" value="A"/> Ensure the student's effort is persistent.</label><br/>
+<label for="q2_opt3"><input id="q2_opt3" name="q2" type="radio" value="B"/> Make sure the student understands instructions.</label><br/>
+<div class="correct-answer" id="correct2">Correct answer: Provide options for executive functions.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q3">
+<legend>According to the World Health Organization 2011 World Report on Disability, what percentage of the world's population are estimated to live with some form of disability?</legend>
+<label for="q3_opt0"><input id="q3_opt0" name="q3" type="radio" value="C"/> 30%</label><br/>
+<label for="q3_opt1"><input id="q3_opt1" name="q3" type="radio" value="D"/> 38%</label><br/>
+<label for="q3_opt2"><input id="q3_opt2" name="q3" type="radio" value="B"/> 15%</label><br/>
+<label for="q3_opt3"><input id="q3_opt3" name="q3" type="radio" value="A"/> 5%</label><br/>
+<div class="correct-answer" id="correct3">Correct answer: 15%</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q4">
+<legend>Why is it important to implement a visible focus indicator throughout a website?</legend>
+<label for="q4_opt0"><input id="q4_opt0" name="q4" type="radio" value="B"/> Deaf users need assistance with written content.</label><br/>
+<label for="q4_opt1"><input id="q4_opt1" name="q4" type="radio" value="D"/> Sighted keyboard users have no other indicator of screen location.</label><br/>
+<label for="q4_opt2"><input id="q4_opt2" name="q4" type="radio" value="A"/> Blind users will need it to make their screen reader work.</label><br/>
+<label for="q4_opt3"><input id="q4_opt3" name="q4" type="radio" value="C"/> It makes the site look professional.</label><br/>
+<div class="correct-answer" id="correct4">Correct answer: Sighted keyboard users have no other indicator of screen location.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q5">
+<legend>An example that supports the Web Content Accessibility Guidelines (WCAG) 2.0 principle of Robust on a mobile device is by providing:</legend>
+<label for="q5_opt0"><input id="q5_opt0" name="q5" type="radio" value="B"/> captions and transcripts.</label><br/>
+<label for="q5_opt1"><input id="q5_opt1" name="q5" type="radio" value="C"/> color contrast options.</label><br/>
+<label for="q5_opt2"><input id="q5_opt2" name="q5" type="radio" value="A"/> a virtual keyboard.</label><br/>
+<label for="q5_opt3"><input id="q5_opt3" name="q5" type="radio" value="D"/> limited content.</label><br/>
+<div class="correct-answer" id="correct5">Correct answer: a virtual keyboard.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q6">
+<legend>Supplementing or replacing speech and handwriting (for example, by using facial expressions, symbols, pictures, gestures, and signing) can be achieved with</legend>
+<label for="q6_opt0"><input id="q6_opt0" name="q6" type="radio" value="B"/> reading solutions.</label><br/>
+<label for="q6_opt1"><input id="q6_opt1" name="q6" type="radio" value="D"/> voice recognition software.</label><br/>
+<label for="q6_opt2"><input id="q6_opt2" name="q6" type="radio" value="A"/> augmentative and alternative communications.</label><br/>
+<label for="q6_opt3"><input id="q6_opt3" name="q6" type="radio" value="C"/> screen reader software.</label><br/>
+<div class="correct-answer" id="correct6">Correct answer: augmentative and alternative communications.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q7">
+<legend>Pencil grips, graph paper, mind mapping software, and highlighting pens are ALL examples of assistive devices that can aid students with which type of disability?</legend>
+<label for="q7_opt0"><input id="q7_opt0" name="q7" type="radio" value="D"/> Speech</label><br/>
+<label for="q7_opt1"><input id="q7_opt1" name="q7" type="radio" value="C"/> Mobility</label><br/>
+<label for="q7_opt2"><input id="q7_opt2" name="q7" type="radio" value="A"/> Hearing</label><br/>
+<label for="q7_opt3"><input id="q7_opt3" name="q7" type="radio" value="B"/> Learning</label><br/>
+<div class="correct-answer" id="correct7">Correct answer: Learning</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q8">
+<legend>An individual is developing an upper extremity medical problem that is currently increasing pain and reducing movement in the elbows, while expected to eventually spread into the wrists and hands. Which group of accommodations should be recommended?</legend>
+<label for="q8_opt0"><input id="q8_opt0" name="q8" type="radio" value="B"/> Screen reader software, keyboard shortcuts, and adjustable keyboard/mouse tray</label><br/>
+<label for="q8_opt1"><input id="q8_opt1" name="q8" type="radio" value="A"/> Adjustable keyboard/mouse tray, ergonomic keyboard, and adjustable monitor</label><br/>
+<label for="q8_opt2"><input id="q8_opt2" name="q8" type="radio" value="D"/> Voice recognition software, screen reader software, and ergonomic mouse</label><br/>
+<label for="q8_opt3"><input id="q8_opt3" name="q8" type="radio" value="C"/> Voice recognition software, ergonomic mouse, and adjustable keyboard/mouse tray Most Voted</label><br/>
+<div class="correct-answer" id="correct8">Correct answer: Voice recognition software, ergonomic mouse, and adjustable keyboard/mouse tray Most Voted</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q9">
+<legend>What is a primary goal of the World Health Organization for collecting population data on people with disabilities?</legend>
+<label for="q9_opt0"><input id="q9_opt0" name="q9" type="radio" value="A"/> Enhance national taxation policies</label><br/>
+<label for="q9_opt1"><input id="q9_opt1" name="q9" type="radio" value="D"/> Enhance national population statistics reporting</label><br/>
+<label for="q9_opt2"><input id="q9_opt2" name="q9" type="radio" value="B"/> Identify strategies to improve the well-being of people with disabilities</label><br/>
+<label for="q9_opt3"><input id="q9_opt3" name="q9" type="radio" value="C"/> Develop new immigration policies</label><br/>
+<div class="correct-answer" id="correct9">Correct answer: Identify strategies to improve the well-being of people with disabilities</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q10">
+<legend>A person with which condition benefits MOST from these input methods and tools: Braille keyboard -
+
+Speech recognition -
+
+Standard keyboard -
+Gestures
+</legend>
+<label for="q10_opt0"><input id="q10_opt0" name="q10" type="radio" value="A"/> Autism</label><br/>
+<label for="q10_opt1"><input id="q10_opt1" name="q10" type="radio" value="D"/> Photosensitive epilepsy</label><br/>
+<label for="q10_opt2"><input id="q10_opt2" name="q10" type="radio" value="C"/> Deafness</label><br/>
+<label for="q10_opt3"><input id="q10_opt3" name="q10" type="radio" value="B"/> Blindness</label><br/>
+<div class="correct-answer" id="correct10">Correct answer: Blindness</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q11">
+<legend>Which action helps an organization respond quickly to accessibility concerns from public site users?</legend>
+<label for="q11_opt0"><input id="q11_opt0" name="q11" type="radio" value="C"/> Include a simple way for the public to raise accessibility issues.</label><br/>
+<label for="q11_opt1"><input id="q11_opt1" name="q11" type="radio" value="A"/> Direct the issues through normal customer service channels.</label><br/>
+<label for="q11_opt2"><input id="q11_opt2" name="q11" type="radio" value="D"/> Include issues in product backlogs for future planning.</label><br/>
+<label for="q11_opt3"><input id="q11_opt3" name="q11" type="radio" value="B"/> Ensure all issues from the public are handled with equal priority.</label><br/>
+<div class="correct-answer" id="correct11">Correct answer: Include a simple way for the public to raise accessibility issues.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q12">
+<legend>Which term refers to the requirement to provide or modify equipment or devices to assist a worker with a disability to be able to perform their work requirements?</legend>
+<label for="q12_opt0"><input id="q12_opt0" name="q12" type="radio" value="C"/> Reasonable accommodation/adjustment</label><br/>
+<label for="q12_opt1"><input id="q12_opt1" name="q12" type="radio" value="B"/> Integration</label><br/>
+<label for="q12_opt2"><input id="q12_opt2" name="q12" type="radio" value="D"/> Workplace inclusion</label><br/>
+<label for="q12_opt3"><input id="q12_opt3" name="q12" type="radio" value="A"/> Compliance</label><br/>
+<div class="correct-answer" id="correct12">Correct answer: Reasonable accommodation/adjustment</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q13">
+<legend>According to Web Content Accessibility Guidelines (WCAG) 2.0, when focus cannot be moved away from a web component using only a keyboard, this is known as a</legend>
+<label for="q13_opt0"><input id="q13_opt0" name="q13" type="radio" value="C"/> locked focus.</label><br/>
+<label for="q13_opt1"><input id="q13_opt1" name="q13" type="radio" value="D"/> sticky key.</label><br/>
+<label for="q13_opt2"><input id="q13_opt2" name="q13" type="radio" value="B"/> keyboard trap.</label><br/>
+<label for="q13_opt3"><input id="q13_opt3" name="q13" type="radio" value="A"/> keyboard tab.</label><br/>
+<div class="correct-answer" id="correct13">Correct answer: keyboard trap.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q14">
+<legend>According to the Principles of Universal Design Version 2.0, an example of principle two: Flexibility in Use is</legend>
+<label for="q14_opt0"><input id="q14_opt0" name="q14" type="radio" value="B"/> accommodating left- and right-handed access.</label><br/>
+<label for="q14_opt1"><input id="q14_opt1" name="q14" type="radio" value="C"/> providing compatibility with a variety of devices used by people with sensory limitations.</label><br/>
+<label for="q14_opt2"><input id="q14_opt2" name="q14" type="radio" value="D"/> using different modes (pictorial, verbal, tactile) for redundant presentation of essential information.</label><br/>
+<label for="q14_opt3"><input id="q14_opt3" name="q14" type="radio" value="A"/> accommodating a wide range of literacy and language skills.</label><br/>
+<div class="correct-answer" id="correct14">Correct answer: accommodating left- and right-handed access.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q15">
+<legend>The Web Content Accessibility Guidelines (WCAG) 2.0 principle Perceivable is met when information and user components are available to an individual by</legend>
+<label for="q15_opt0"><input id="q15_opt0" name="q15" type="radio" value="C"/> human senses.</label><br/>
+<label for="q15_opt1"><input id="q15_opt1" name="q15" type="radio" value="B"/> assistive technology.</label><br/>
+<label for="q15_opt2"><input id="q15_opt2" name="q15" type="radio" value="D"/> keyboard functionality.</label><br/>
+<label for="q15_opt3"><input id="q15_opt3" name="q15" type="radio" value="A"/> alternative inputs.</label><br/>
+<div class="correct-answer" id="correct15">Correct answer: human senses.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q16">
+<legend>When adequate clearance is provided, which is the MOST commonly built practice incorporated in the design of a kiosk (e.g., ATM/Cash Machine) that benefits wheelchair users?</legend>
+<label for="q16_opt0"><input id="q16_opt0" name="q16" type="radio" value="C"/> An adjustable height</label><br/>
+<label for="q16_opt1"><input id="q16_opt1" name="q16" type="radio" value="B"/> A sideways approach</label><br/>
+<label for="q16_opt2"><input id="q16_opt2" name="q16" type="radio" value="A"/> A frontal approach</label><br/>
+<label for="q16_opt3"><input id="q16_opt3" name="q16" type="radio" value="D"/> An elevated approach</label><br/>
+<div class="correct-answer" id="correct16">Correct answer: An adjustable height</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q17">
+<legend>A company in Belgium that manufactures IT products is thinking about developing a hardware product for sale throughout Europe. Which standards should the company be MOST concerned with in the design of its product?</legend>
+<label for="q17_opt0"><input id="q17_opt0" name="q17" type="radio" value="C"/> ISO 9001</label><br/>
+<label for="q17_opt1"><input id="q17_opt1" name="q17" type="radio" value="B"/> EN 301-549</label><br/>
+<label for="q17_opt2"><input id="q17_opt2" name="q17" type="radio" value="A"/> BS 88.78</label><br/>
+<label for="q17_opt3"><input id="q17_opt3" name="q17" type="radio" value="D"/> WCAG 2.0 A and AA</label><br/>
+<div class="correct-answer" id="correct17">Correct answer: EN 301-549</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q18">
+<legend>Which is included as a purpose of the UN Convention on the Rights of Persons with Disabilities?</legend>
+<label for="q18_opt0"><input id="q18_opt0" name="q18" type="radio" value="A"/> To assist persons with disabilities in participating on an equal basis</label><br/>
+<label for="q18_opt1"><input id="q18_opt1" name="q18" type="radio" value="C"/> To protect businesses when hiring persons with disabilities</label><br/>
+<label for="q18_opt2"><input id="q18_opt2" name="q18" type="radio" value="D"/> To assist persons with disabilities to receive government benefits</label><br/>
+<label for="q18_opt3"><input id="q18_opt3" name="q18" type="radio" value="B"/> To identify emerging assistive technologies</label><br/>
+<div class="correct-answer" id="correct18">Correct answer: To assist persons with disabilities in participating on an equal basis</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q19">
+<legend>A person who struggles with organization of numbers, has trouble with counting principles, or has difficulty telling time may have which disability?</legend>
+<label for="q19_opt0"><input id="q19_opt0" name="q19" type="radio" value="A"/> Dyscalculia</label><br/>
+<label for="q19_opt1"><input id="q19_opt1" name="q19" type="radio" value="B"/> Dysgraphia</label><br/>
+<label for="q19_opt2"><input id="q19_opt2" name="q19" type="radio" value="C"/> Dysphagia</label><br/>
+<label for="q19_opt3"><input id="q19_opt3" name="q19" type="radio" value="D"/> Dyspraxia</label><br/>
+<div class="correct-answer" id="correct19">Correct answer: Dyscalculia</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q20">
+<legend>According to the Principles of Universal Design Version 2.0, which is an example of principle three: Simple and Intuitive to Use?</legend>
+<label for="q20_opt0"><input id="q20_opt0" name="q20" type="radio" value="C"/> Provide warnings of hazards and errors.</label><br/>
+<label for="q20_opt1"><input id="q20_opt1" name="q20" type="radio" value="D"/> Minimize repetitive actions.</label><br/>
+<label for="q20_opt2"><input id="q20_opt2" name="q20" type="radio" value="A"/> Arrange elements to minimize errors.</label><br/>
+<label for="q20_opt3"><input id="q20_opt3" name="q20" type="radio" value="B"/> Be consistent with user interface elements.</label><br/>
+<div class="correct-answer" id="correct20">Correct answer: Be consistent with user interface elements.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q21">
+<legend>Adaptations made for specific individuals when a product or service is NOT accessible is referred to as</legend>
+<label for="q21_opt0"><input id="q21_opt0" name="q21" type="radio" value="D"/> an accommodation or adjustment.</label><br/>
+<label for="q21_opt1"><input id="q21_opt1" name="q21" type="radio" value="C"/> accessible design.</label><br/>
+<label for="q21_opt2"><input id="q21_opt2" name="q21" type="radio" value="A"/> a special request.</label><br/>
+<label for="q21_opt3"><input id="q21_opt3" name="q21" type="radio" value="B"/> a standard.</label><br/>
+<div class="correct-answer" id="correct21">Correct answer: an accommodation or adjustment.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q22">
+<legend>Which example fully demonstrates Principles of Universal Design Version 2.0?</legend>
+<label for="q22_opt0"><input id="q22_opt0" name="q22" type="radio" value="D"/> Provide a series of alternate options for different types of users.</label><br/>
+<label for="q22_opt1"><input id="q22_opt1" name="q22" type="radio" value="C"/> Provide identical means of use for all users where possible, equivalent when not.</label><br/>
+<label for="q22_opt2"><input id="q22_opt2" name="q22" type="radio" value="B"/> Make available segregated seating area for persons with disabilities.</label><br/>
+<label for="q22_opt3"><input id="q22_opt3" name="q22" type="radio" value="A"/> Design policies that are geared specifically to persons with different disabilities.</label><br/>
+<div class="correct-answer" id="correct22">Correct answer: Provide identical means of use for all users where possible, equivalent when not.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q23">
+<legend>Civil rights laws take their cue from which disability model?</legend>
+<label for="q23_opt0"><input id="q23_opt0" name="q23" type="radio" value="C"/> Medical</label><br/>
+<label for="q23_opt1"><input id="q23_opt1" name="q23" type="radio" value="B"/> Economic</label><br/>
+<label for="q23_opt2"><input id="q23_opt2" name="q23" type="radio" value="A"/> Charity</label><br/>
+<label for="q23_opt3"><input id="q23_opt3" name="q23" type="radio" value="D"/> Social</label><br/>
+<div class="correct-answer" id="correct23">Correct answer: Social</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q24">
+<legend>Universal Design for Learning is a set of principles for</legend>
+<label for="q24_opt0"><input id="q24_opt0" name="q24" type="radio" value="C"/> rehabilitation therapy.</label><br/>
+<label for="q24_opt1"><input id="q24_opt1" name="q24" type="radio" value="D"/> teacher certification.</label><br/>
+<label for="q24_opt2"><input id="q24_opt2" name="q24" type="radio" value="B"/> professional development.</label><br/>
+<label for="q24_opt3"><input id="q24_opt3" name="q24" type="radio" value="A"/> curriculum development.</label><br/>
+<div class="correct-answer" id="correct24">Correct answer: curriculum development.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q25">
+<legend>The purpose of the Universal Design for Learning curriculum is to help students master</legend>
+<label for="q25_opt0"><input id="q25_opt0" name="q25" type="radio" value="C"/> specific sets of skills.</label><br/>
+<label for="q25_opt1"><input id="q25_opt1" name="q25" type="radio" value="B"/> a particular body of knowledge.</label><br/>
+<label for="q25_opt2"><input id="q25_opt2" name="q25" type="radio" value="A"/> a uniform curricula.</label><br/>
+<label for="q25_opt3"><input id="q25_opt3" name="q25" type="radio" value="D"/> learning itself.</label><br/>
+<div class="correct-answer" id="correct25">Correct answer: learning itself.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q26">
+<legend>A bright 18-year-old boy really likes games with repetitive actions and watching music videos on his laptop. He has problems with visual information and recognizing things on the page. He has difficulty concentrating on the page or screen long enough to read and adapting to changes in social environments. He does not normally initiate interactions with others. These characteristics BEST describe which disability?</legend>
+<label for="q26_opt0"><input id="q26_opt0" name="q26" type="radio" value="B"/> Low vision</label><br/>
+<label for="q26_opt1"><input id="q26_opt1" name="q26" type="radio" value="C"/> Autism spectrum</label><br/>
+<label for="q26_opt2"><input id="q26_opt2" name="q26" type="radio" value="A"/> Anxiety</label><br/>
+<label for="q26_opt3"><input id="q26_opt3" name="q26" type="radio" value="D"/> Dyslexia</label><br/>
+<div class="correct-answer" id="correct26">Correct answer: Autism spectrum</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q27">
+<legend>What is an example of Perceivable from the Web Content Accessibility Guidelines (WCAG) 2.0?</legend>
+<label for="q27_opt0"><input id="q27_opt0" name="q27" type="radio" value="A"/> Make all functionality available from a keyboard.</label><br/>
+<label for="q27_opt1"><input id="q27_opt1" name="q27" type="radio" value="D"/> Provide users with enough time to read and use content.</label><br/>
+<label for="q27_opt2"><input id="q27_opt2" name="q27" type="radio" value="C"/> Provide text alternatives for any non-text content.</label><br/>
+<label for="q27_opt3"><input id="q27_opt3" name="q27" type="radio" value="B"/> Make web pages appear and operate in predictable ways.</label><br/>
+<div class="correct-answer" id="correct27">Correct answer: Provide text alternatives for any non-text content.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q28">
+<legend>Assuming that people have access to the Internet, which is a social factor in building a business case for web accessibility?</legend>
+<label for="q28_opt0"><input id="q28_opt0" name="q28" type="radio" value="C"/> Reduction of digital divide</label><br/>
+<label for="q28_opt1"><input id="q28_opt1" name="q28" type="radio" value="B"/> Reduction in legal risk</label><br/>
+<label for="q28_opt2"><input id="q28_opt2" name="q28" type="radio" value="D"/> Search engine optimization</label><br/>
+<label for="q28_opt3"><input id="q28_opt3" name="q28" type="radio" value="A"/> Direct cost savings</label><br/>
+<div class="correct-answer" id="correct28">Correct answer: Reduction of digital divide</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q29">
+<legend>Which of the following is the MOST accessible?</legend>
+<label for="q29_opt0"><input id="q29_opt0" name="q29" type="radio" value="B"/> All wrong answers are preceded by the word 'incorrect' In red.</label><br/>
+<label for="q29_opt1"><input id="q29_opt1" name="q29" type="radio" value="D"/> All wrong answers are in italics.</label><br/>
+<label for="q29_opt2"><input id="q29_opt2" name="q29" type="radio" value="A"/> All wrong answers are shown in red.</label><br/>
+<label for="q29_opt3"><input id="q29_opt3" name="q29" type="radio" value="C"/> All wrong answers have a graphic of an 'X' alongside them.</label><br/>
+<div class="correct-answer" id="correct29">Correct answer: All wrong answers have a graphic of an 'X' alongside them.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q30">
+<legend>Screen magnification software is MOST LIKELY to be used for input and output by a person with which type of condition?</legend>
+<label for="q30_opt0"><input id="q30_opt0" name="q30" type="radio" value="B"/> Dyslexia</label><br/>
+<label for="q30_opt1"><input id="q30_opt1" name="q30" type="radio" value="A"/> Colorblindness</label><br/>
+<label for="q30_opt2"><input id="q30_opt2" name="q30" type="radio" value="D"/> Memory loss</label><br/>
+<label for="q30_opt3"><input id="q30_opt3" name="q30" type="radio" value="C"/> Low vision</label><br/>
+<div class="correct-answer" id="correct30">Correct answer: Low vision</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q31">
+<legend>What is a common first approach in website design that could assist a person with a working-memory deficit when accessing a multi-page website?</legend>
+<label for="q31_opt0"><input id="q31_opt0" name="q31" type="radio" value="D"/> Simplified and consistent navigation</label><br/>
+<label for="q31_opt1"><input id="q31_opt1" name="q31" type="radio" value="A"/> Embedded contrast /color controls</label><br/>
+<label for="q31_opt2"><input id="q31_opt2" name="q31" type="radio" value="C"/> Page magnification</label><br/>
+<label for="q31_opt3"><input id="q31_opt3" name="q31" type="radio" value="B"/> Embedded screen reader</label><br/>
+<div class="correct-answer" id="correct31">Correct answer: Simplified and consistent navigation</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q32">
+<legend>Which statement is TRUE regarding the Japan Industrial Standards (JIS) requirements for accessibility (JIS X 8341)?</legend>
+<label for="q32_opt0"><input id="q32_opt0" name="q32" type="radio" value="B"/> JIS X 8341 requires government IT procurements to be accessible.</label><br/>
+<label for="q32_opt1"><input id="q32_opt1" name="q32" type="radio" value="C"/> JIS X 8341 permits lawsuits against Japanese companies that fail to develop accessible IT products.</label><br/>
+<label for="q32_opt2"><input id="q32_opt2" name="q32" type="radio" value="D"/> JIS X 8341 is a standard followed on a consensual basis by industry.</label><br/>
+<label for="q32_opt3"><input id="q32_opt3" name="q32" type="radio" value="A"/> JIS X 8341 follows WCAG 2.0.</label><br/>
+<div class="correct-answer" id="correct32">Correct answer: JIS X 8341 is a standard followed on a consensual basis by industry.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q33">
+<legend>Difficulty with navigating, sensitivity to noise and visual stimuli, impaired ability to screen out background noise and/or movement, and sensations of overload are all psychomotor perceptions mostly associated to which type of disability?</legend>
+<label for="q33_opt0"><input id="q33_opt0" name="q33" type="radio" value="D"/> Learning</label><br/>
+<label for="q33_opt1"><input id="q33_opt1" name="q33" type="radio" value="A"/> Dementia</label><br/>
+<label for="q33_opt2"><input id="q33_opt2" name="q33" type="radio" value="B"/> Deafness</label><br/>
+<label for="q33_opt3"><input id="q33_opt3" name="q33" type="radio" value="C"/> Dyslexia</label><br/>
+<div class="correct-answer" id="correct33">Correct answer: Learning</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q34">
+<legend>Which example BEST illustrates the principle of equitable use within the Universal Design framework?</legend>
+<label for="q34_opt0"><input id="q34_opt0" name="q34" type="radio" value="B"/> Document feeders</label><br/>
+<label for="q34_opt1"><input id="q34_opt1" name="q34" type="radio" value="A"/> Curb cuts</label><br/>
+<label for="q34_opt2"><input id="q34_opt2" name="q34" type="radio" value="D"/> Public bathrooms</label><br/>
+<label for="q34_opt3"><input id="q34_opt3" name="q34" type="radio" value="C"/> Headwands</label><br/>
+<div class="correct-answer" id="correct34">Correct answer: Curb cuts</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q35">
+<legend>To minimize the cost to a business, accessibility should be first brought into the software development process at which stage?</legend>
+<label for="q35_opt0"><input id="q35_opt0" name="q35" type="radio" value="A"/> Design</label><br/>
+<label for="q35_opt1"><input id="q35_opt1" name="q35" type="radio" value="D"/> Testing</label><br/>
+<label for="q35_opt2"><input id="q35_opt2" name="q35" type="radio" value="C"/> Planning</label><br/>
+<label for="q35_opt3"><input id="q35_opt3" name="q35" type="radio" value="B"/> Development</label><br/>
+<div class="correct-answer" id="correct35">Correct answer: Planning</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q36">
+<legend>Color Contrast (Minimum) is associated to which Web Content Accessibility Guidelines (WCAG) 2.0 principle?</legend>
+<label for="q36_opt0"><input id="q36_opt0" name="q36" type="radio" value="D"/> Understandable</label><br/>
+<label for="q36_opt1"><input id="q36_opt1" name="q36" type="radio" value="B"/> Perceivable</label><br/>
+<label for="q36_opt2"><input id="q36_opt2" name="q36" type="radio" value="C"/> Robust</label><br/>
+<label for="q36_opt3"><input id="q36_opt3" name="q36" type="radio" value="A"/> Operable</label><br/>
+<div class="correct-answer" id="correct36">Correct answer: Perceivable</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q37">
+<legend>Eye tracking technology is MOST HELPFUL to persons with</legend>
+<label for="q37_opt0"><input id="q37_opt0" name="q37" type="radio" value="B"/> Deafblindness.</label><br/>
+<label for="q37_opt1"><input id="q37_opt1" name="q37" type="radio" value="D"/> Seizures.</label><br/>
+<label for="q37_opt2"><input id="q37_opt2" name="q37" type="radio" value="C"/> Mobility disabilities.</label><br/>
+<label for="q37_opt3"><input id="q37_opt3" name="q37" type="radio" value="A"/> Cognitive disabilities.</label><br/>
+<div class="correct-answer" id="correct37">Correct answer: Mobility disabilities.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q38">
+<legend>Which set of assistive technologies and adaptive strategies is BEST suited for a person with hearing/auditory disabilities?</legend>
+<label for="q38_opt0"><input id="q38_opt0" name="q38" type="radio" value="C"/> Screen magnifiers, color and contrast controls, magnified pointers and cursors</label><br/>
+<label for="q38_opt1"><input id="q38_opt1" name="q38" type="radio" value="B"/> Haptic alerts, captions, transcripts</label><br/>
+<label for="q38_opt2"><input id="q38_opt2" name="q38" type="radio" value="A"/> Augmentative and Alternative Communication (AAC) devices, highlighting, simplified content</label><br/>
+<label for="q38_opt3"><input id="q38_opt3" name="q38" type="radio" value="D"/> Screen reader, Braille keyboard, speech input</label><br/>
+<div class="correct-answer" id="correct38">Correct answer: Haptic alerts, captions, transcripts</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q39">
+<legend>According to the World Wide Web Consortium (W3C), which outcome is a result of involving users with disabilities early in web development projects?</legend>
+<label for="q39_opt0"><input id="q39_opt0" name="q39" type="radio" value="C"/> Understanding how stakeholders can influence users</label><br/>
+<label for="q39_opt1"><input id="q39_opt1" name="q39" type="radio" value="D"/> Understanding unforeseen accessibility issues</label><br/>
+<label for="q39_opt2"><input id="q39_opt2" name="q39" type="radio" value="B"/> Identifying the best assistive technologies to use</label><br/>
+<label for="q39_opt3"><input id="q39_opt3" name="q39" type="radio" value="A"/> Identifying color combinations that are most appealing to users</label><br/>
+<div class="correct-answer" id="correct39">Correct answer: Understanding unforeseen accessibility issues</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q40">
+<legend>Which syndrome is now widely recognized as being a specific learning disability of neurological origin?</legend>
+<label for="q40_opt0"><input id="q40_opt0" name="q40" type="radio" value="C"/> Dementia</label><br/>
+<label for="q40_opt1"><input id="q40_opt1" name="q40" type="radio" value="A"/> Anxiety</label><br/>
+<label for="q40_opt2"><input id="q40_opt2" name="q40" type="radio" value="B"/> Autism Spectrum</label><br/>
+<label for="q40_opt3"><input id="q40_opt3" name="q40" type="radio" value="D"/> Dyslexia</label><br/>
+<div class="correct-answer" id="correct40">Correct answer: Dyslexia</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q41">
+<legend>Persons with which type of disabilities/impairments benefit MOST from these input methods and tools: Word prediction/lookup -
+
+Simplified interface -
+Augmentative aids, such as picture and symbol communication boards
+</legend>
+<label for="q41_opt0"><input id="q41_opt0" name="q41" type="radio" value="A"/> Auditory</label><br/>
+<label for="q41_opt1"><input id="q41_opt1" name="q41" type="radio" value="B"/> Cognitive</label><br/>
+<label for="q41_opt2"><input id="q41_opt2" name="q41" type="radio" value="C"/> Mobility</label><br/>
+<label for="q41_opt3"><input id="q41_opt3" name="q41" type="radio" value="D"/> Visual</label><br/>
+<div class="correct-answer" id="correct41">Correct answer: Cognitive</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q42">
+<legend>Ergonomic design and engineering of equipment and furniture can</legend>
+<label for="q42_opt0"><input id="q42_opt0" name="q42" type="radio" value="D"/> eliminate the need for accommodation.</label><br/>
+<label for="q42_opt1"><input id="q42_opt1" name="q42" type="radio" value="C"/> remove structural barriers.</label><br/>
+<label for="q42_opt2"><input id="q42_opt2" name="q42" type="radio" value="A"/> enable people with physical disabilities to perform tasks more easily.</label><br/>
+<label for="q42_opt3"><input id="q42_opt3" name="q42" type="radio" value="B"/> Help people with physical disabilities perform tasks without any barriers.</label><br/>
+<div class="correct-answer" id="correct42">Correct answer: Help people with physical disabilities perform tasks without any barriers.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q43">
+<legend>In the Principles of Universal Design Version 2.0, which definition defines principle one: Equitable Use?</legend>
+<label for="q43_opt0"><input id="q43_opt0" name="q43" type="radio" value="C"/> design is useful and marketable to people with diverse abilities.</label><br/>
+<label for="q43_opt1"><input id="q43_opt1" name="q43" type="radio" value="D"/> of the design is easy to understand, regardless of the user’s experience.</label><br/>
+<label for="q43_opt2"><input id="q43_opt2" name="q43" type="radio" value="B"/> design communicates necessary information effectively to the user regardless of sensory abilities.</label><br/>
+<label for="q43_opt3"><input id="q43_opt3" name="q43" type="radio" value="A"/> design accommodates a wide range of individual preferences.</label><br/>
+<div class="correct-answer" id="correct43">Correct answer: design is useful and marketable to people with diverse abilities.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q44">
+<legend>Voice recognition software is MOST LIKELY to be used as an input device by a person with which type of disability?</legend>
+<label for="q44_opt0"><input id="q44_opt0" name="q44" type="radio" value="D"/> Speech</label><br/>
+<label for="q44_opt1"><input id="q44_opt1" name="q44" type="radio" value="A"/> Hard of Hearing</label><br/>
+<label for="q44_opt2"><input id="q44_opt2" name="q44" type="radio" value="C"/> Psychological</label><br/>
+<label for="q44_opt3"><input id="q44_opt3" name="q44" type="radio" value="B"/> Mobility</label><br/>
+<div class="correct-answer" id="correct44">Correct answer: Mobility</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q45">
+<legend>An impairment in the ability to receive, send, process, and comprehend concepts or verbal, nonverbal, and graphic symbol systems is MOST commonly associated with which type of disorder?</legend>
+<label for="q45_opt0"><input id="q45_opt0" name="q45" type="radio" value="A"/> Communication</label><br/>
+<label for="q45_opt1"><input id="q45_opt1" name="q45" type="radio" value="D"/> Visual</label><br/>
+<label for="q45_opt2"><input id="q45_opt2" name="q45" type="radio" value="C"/> Dysphagia</label><br/>
+<label for="q45_opt3"><input id="q45_opt3" name="q45" type="radio" value="B"/> Perceptual</label><br/>
+<div class="correct-answer" id="correct45">Correct answer: Communication</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q46">
+<legend>Which is the BEST example of the Principles of Universal Design Version 2.0 principle six: Low Physical Effort?</legend>
+<label for="q46_opt0"><input id="q46_opt0" name="q46" type="radio" value="B"/> Lamp with round switch</label><br/>
+<label for="q46_opt1"><input id="q46_opt1" name="q46" type="radio" value="D"/> Stationary escalator steps</label><br/>
+<label for="q46_opt2"><input id="q46_opt2" name="q46" type="radio" value="A"/> Automatic soap dispensers</label><br/>
+<label for="q46_opt3"><input id="q46_opt3" name="q46" type="radio" value="C"/> Round door handles</label><br/>
+<div class="correct-answer" id="correct46">Correct answer: Automatic soap dispensers</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q47">
+<legend>Which type of assistance would specifically help a person with a psychological disability?</legend>
+<label for="q47_opt0"><input id="q47_opt0" name="q47" type="radio" value="B"/> Screen magnification software</label><br/>
+<label for="q47_opt1"><input id="q47_opt1" name="q47" type="radio" value="A"/> Ergonomic chair</label><br/>
+<label for="q47_opt2"><input id="q47_opt2" name="q47" type="radio" value="D"/> Service animal</label><br/>
+<label for="q47_opt3"><input id="q47_opt3" name="q47" type="radio" value="C"/> Screen reader</label><br/>
+<div class="correct-answer" id="correct47">Correct answer: Service animal</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q48">
+<legend>A reference that is used to provide a comprehensive online resource for all stakeholders implementing the digital accessibility agenda of the United Nations Convention on the Rights of Persons with Disabilities (UN CRPD) is the</legend>
+<label for="q48_opt0"><input id="q48_opt0" name="q48" type="radio" value="A"/> E-Policy Toolkit (The ITU toolkit).</label><br/>
+<label for="q48_opt1"><input id="q48_opt1" name="q48" type="radio" value="C"/> New Zealand Guidelines.</label><br/>
+<label for="q48_opt2"><input id="q48_opt2" name="q48" type="radio" value="D"/> Web Experience Toolkit (WET).</label><br/>
+<label for="q48_opt3"><input id="q48_opt3" name="q48" type="radio" value="B"/> Section 225 Guidelines.</label><br/>
+<div class="correct-answer" id="correct48">Correct answer: E-Policy Toolkit (The ITU toolkit).</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q49">
+<legend>Text resizing supports which Web Content Accessibility Guidelines (WCAG) 2.0 principle?</legend>
+<label for="q49_opt0"><input id="q49_opt0" name="q49" type="radio" value="B"/> Perceivable</label><br/>
+<label for="q49_opt1"><input id="q49_opt1" name="q49" type="radio" value="C"/> Robust</label><br/>
+<label for="q49_opt2"><input id="q49_opt2" name="q49" type="radio" value="A"/> Operable</label><br/>
+<label for="q49_opt3"><input id="q49_opt3" name="q49" type="radio" value="D"/> Understandable</label><br/>
+<div class="correct-answer" id="correct49">Correct answer: Perceivable</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q50">
+<legend>Which principle in the Principles of Universal Design Version 2.0 considers a wide spectrum of a user’s abilities in addition to personal preference?</legend>
+<label for="q50_opt0"><input id="q50_opt0" name="q50" type="radio" value="B"/> Low Physical Effort</label><br/>
+<label for="q50_opt1"><input id="q50_opt1" name="q50" type="radio" value="C"/> Simple and Intuitive Use</label><br/>
+<label for="q50_opt2"><input id="q50_opt2" name="q50" type="radio" value="A"/> Flexibility in Use</label><br/>
+<label for="q50_opt3"><input id="q50_opt3" name="q50" type="radio" value="D"/> Tolerance for Error</label><br/>
+<div class="correct-answer" id="correct50">Correct answer: Flexibility in Use</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q51">
+<legend>Which is an example of providing multiple means of engagement in a classroom situation?</legend>
+<label for="q51_opt0"><input id="q51_opt0" name="q51" type="radio" value="B"/> Posting lectures online</label><br/>
+<label for="q51_opt1"><input id="q51_opt1" name="q51" type="radio" value="A"/> Assigning one group multiple projects</label><br/>
+<label for="q51_opt2"><input id="q51_opt2" name="q51" type="radio" value="C"/> Providing feedback online twice a semester</label><br/>
+<label for="q51_opt3"><input id="q51_opt3" name="q51" type="radio" value="D"/> Using a different crossword puzzle for each vocabulary unit</label><br/>
+<div class="correct-answer" id="correct51">Correct answer: Using a different crossword puzzle for each vocabulary unit</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q52">
+<legend>What aspect of learning is addressed when an instructor utilizes multiple means of action and expression in the learning experience?</legend>
+<label for="q52_opt0"><input id="q52_opt0" name="q52" type="radio" value="D"/> The "why" of teaming</label><br/>
+<label for="q52_opt1"><input id="q52_opt1" name="q52" type="radio" value="A"/> The "how" of learning</label><br/>
+<label for="q52_opt2"><input id="q52_opt2" name="q52" type="radio" value="C"/> The "when" of learning</label><br/>
+<label for="q52_opt3"><input id="q52_opt3" name="q52" type="radio" value="B"/> The "what" of learning</label><br/>
+<div class="correct-answer" id="correct52">Correct answer: The "how" of learning</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q53">
+<legend>Which reason describes why providing vocabulary and symbol definitions is an important checkpoint in the Universal Design for Learning Principle I: Provide Multiple Means of Representation?</legend>
+<label for="q53_opt0"><input id="q53_opt0" name="q53" type="radio" value="B"/> Maps and charts should be a part of every student's experience.</label><br/>
+<label for="q53_opt1"><input id="q53_opt1" name="q53" type="radio" value="D"/> Vocabulary drills are an essential part of every lesson plan.</label><br/>
+<label for="q53_opt2"><input id="q53_opt2" name="q53" type="radio" value="C"/> QWERTY keyboards are used around the world.</label><br/>
+<label for="q53_opt3"><input id="q53_opt3" name="q53" type="radio" value="A"/> Culturally exclusive phrases may not make sense to some students.</label><br/>
+<div class="correct-answer" id="correct53">Correct answer: Culturally exclusive phrases may not make sense to some students.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q54">
+<legend>A web page uses headings and simplified language. This is an example of which type of solution?</legend>
+<label for="q54_opt0"><input id="q54_opt0" name="q54" type="radio" value="A"/> Flexibility in use</label><br/>
+<label for="q54_opt1"><input id="q54_opt1" name="q54" type="radio" value="B"/> Low physical effort</label><br/>
+<label for="q54_opt2"><input id="q54_opt2" name="q54" type="radio" value="C"/> Multiple means of engagement</label><br/>
+<label for="q54_opt3"><input id="q54_opt3" name="q54" type="radio" value="D"/> Usability and accessibility</label><br/>
+<div class="correct-answer" id="correct54">Correct answer: Usability and accessibility</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q55">
+<legend>Which is the BEST example of an individualized accommodation or adjustment for a student?</legend>
+<label for="q55_opt0"><input id="q55_opt0" name="q55" type="radio" value="D"/> Study groups</label><br/>
+<label for="q55_opt1"><input id="q55_opt1" name="q55" type="radio" value="B"/> Projected lessons on a large screen</label><br/>
+<label for="q55_opt2"><input id="q55_opt2" name="q55" type="radio" value="A"/> Extra time on a test</label><br/>
+<label for="q55_opt3"><input id="q55_opt3" name="q55" type="radio" value="C"/> Spell-checker for tests</label><br/>
+<div class="correct-answer" id="correct55">Correct answer: Extra time on a test</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q56">
+<legend>As the average lifespan increases worldwide, so does the number of older, disabled persons. This impacts society MOST SIGNIFICANTLY in</legend>
+<label for="q56_opt0"><input id="q56_opt0" name="q56" type="radio" value="C"/> population growth.</label><br/>
+<label for="q56_opt1"><input id="q56_opt1" name="q56" type="radio" value="D"/> voter turnout.</label><br/>
+<label for="q56_opt2"><input id="q56_opt2" name="q56" type="radio" value="A"/> healthcare costs.</label><br/>
+<label for="q56_opt3"><input id="q56_opt3" name="q56" type="radio" value="B"/> low-cost housing.</label><br/>
+<div class="correct-answer" id="correct56">Correct answer: healthcare costs.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q57">
+<legend>The identification of systemic barriers, negative attitudes, and exclusion by people as the main contributory factor in disabling people is known as</legend>
+<label for="q57_opt0"><input id="q57_opt0" name="q57" type="radio" value="B"/> the Economic Model.</label><br/>
+<label for="q57_opt1"><input id="q57_opt1" name="q57" type="radio" value="C"/> the Legal Model.</label><br/>
+<label for="q57_opt2"><input id="q57_opt2" name="q57" type="radio" value="D"/> the Social Model.</label><br/>
+<label for="q57_opt3"><input id="q57_opt3" name="q57" type="radio" value="A"/> the Charity Model.</label><br/>
+<div class="correct-answer" id="correct57">Correct answer: the Social Model.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q58">
+<legend>Products that are designed with the specific intent of standardization, ease of access, efficiency, and satisfaction are based on the principles of</legend>
+<label for="q58_opt0"><input id="q58_opt0" name="q58" type="radio" value="D"/> usability design</label><br/>
+<label for="q58_opt1"><input id="q58_opt1" name="q58" type="radio" value="A"/> accessible design</label><br/>
+<label for="q58_opt2"><input id="q58_opt2" name="q58" type="radio" value="B"/> innovative design</label><br/>
+<label for="q58_opt3"><input id="q58_opt3" name="q58" type="radio" value="C"/> functional design</label><br/>
+<div class="correct-answer" id="correct58">Correct answer: usability design</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q59">
+<legend>Which is an example of the Principles of Universal Design Version 2.0, principle seven: Size and Space for Approach and Use?</legend>
+<label for="q59_opt0"><input id="q59_opt0" name="q59" type="radio" value="B"/> Clear area around an automatic cash machine/dispenser (ATM)</label><br/>
+<label for="q59_opt1"><input id="q59_opt1" name="q59" type="radio" value="A"/> A standard revolving turnstyle</label><br/>
+<label for="q59_opt2"><input id="q59_opt2" name="q59" type="radio" value="C"/> Level floor seating for a presentation</label><br/>
+<label for="q59_opt3"><input id="q59_opt3" name="q59" type="radio" value="D"/> Tables fixed to the floor</label><br/>
+<div class="correct-answer" id="correct59">Correct answer: Clear area around an automatic cash machine/dispenser (ATM)</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q60">
+<legend>Which of the following options is considered a psychological disability?</legend>
+<label for="q60_opt0"><input id="q60_opt0" name="q60" type="radio" value="C"/> Dyscalculia</label><br/>
+<label for="q60_opt1"><input id="q60_opt1" name="q60" type="radio" value="D"/> Dyslexia</label><br/>
+<label for="q60_opt2"><input id="q60_opt2" name="q60" type="radio" value="B"/> Autism spectrum disorder</label><br/>
+<label for="q60_opt3"><input id="q60_opt3" name="q60" type="radio" value="A"/> Anxiety disorder</label><br/>
+<div class="correct-answer" id="correct60">Correct answer: Anxiety disorder</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q61">
+<legend>A Web site designed for optimal use considers what factor that is NOT directly related to disability?</legend>
+<label for="q61_opt0"><input id="q61_opt0" name="q61" type="radio" value="A"/> Age-related disease</label><br/>
+<label for="q61_opt1"><input id="q61_opt1" name="q61" type="radio" value="C"/> Dyslexia</label><br/>
+<label for="q61_opt2"><input id="q61_opt2" name="q61" type="radio" value="B"/> Color blindness</label><br/>
+<label for="q61_opt3"><input id="q61_opt3" name="q61" type="radio" value="D"/> Lack of computer skills</label><br/>
+<div class="correct-answer" id="correct61">Correct answer: Lack of computer skills</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q62">
+<legend>The Web Content Accessibility Guidelines (WCAG) 2.0 principle Operable includes requirements related to</legend>
+<label for="q62_opt0"><input id="q62_opt0" name="q62" type="radio" value="D"/> resizable text.</label><br/>
+<label for="q62_opt1"><input id="q62_opt1" name="q62" type="radio" value="A"/> consistent navigation.</label><br/>
+<label for="q62_opt2"><input id="q62_opt2" name="q62" type="radio" value="C"/> keyboard functionality.</label><br/>
+<label for="q62_opt3"><input id="q62_opt3" name="q62" type="radio" value="B"/> error prevention.</label><br/>
+<div class="correct-answer" id="correct62">Correct answer: keyboard functionality.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q63">
+<legend>A new employee who is blind asks where there is a bathroom. Which initial response is MOST APPROPRIATE to the employee?</legend>
+<label for="q63_opt0"><input id="q63_opt0" name="q63" type="radio" value="B"/> Offer your arm to assist them.</label><br/>
+<label for="q63_opt1"><input id="q63_opt1" name="q63" type="radio" value="A"/> Tell them to follow the signs.</label><br/>
+<label for="q63_opt2"><input id="q63_opt2" name="q63" type="radio" value="D"/> Put your hand on their cane and help guide them.</label><br/>
+<label for="q63_opt3"><input id="q63_opt3" name="q63" type="radio" value="C"/> Grab the person and lead them.</label><br/>
+<div class="correct-answer" id="correct63">Correct answer: Offer your arm to assist them.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q64">
+<legend>Which model defines disability by a person's inability to participate in work and the financial consequences for the individual, employer, and the state?</legend>
+<label for="q64_opt0"><input id="q64_opt0" name="q64" type="radio" value="C"/> Employment Model</label><br/>
+<label for="q64_opt1"><input id="q64_opt1" name="q64" type="radio" value="B"/> Economic Model</label><br/>
+<label for="q64_opt2"><input id="q64_opt2" name="q64" type="radio" value="D"/> Social Model</label><br/>
+<label for="q64_opt3"><input id="q64_opt3" name="q64" type="radio" value="A"/> Charity Model</label><br/>
+<div class="correct-answer" id="correct64">Correct answer: Economic Model</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q65">
+<legend>Persons with a disability are MOST LIKELY to experience what major factor that could lead to poverty?</legend>
+<label for="q65_opt0"><input id="q65_opt0" name="q65" type="radio" value="C"/> Lower marriage prospects</label><br/>
+<label for="q65_opt1"><input id="q65_opt1" name="q65" type="radio" value="D"/> Lower participation in social activities</label><br/>
+<label for="q65_opt2"><input id="q65_opt2" name="q65" type="radio" value="B"/> Lower employment rates</label><br/>
+<label for="q65_opt3"><input id="q65_opt3" name="q65" type="radio" value="A"/> Fewer skills</label><br/>
+<div class="correct-answer" id="correct65">Correct answer: Lower employment rates</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q66">
+<legend>What are the testable statements of the Web Content Accessibility Guidelines (WCAG) 2.0?</legend>
+<label for="q66_opt0"><input id="q66_opt0" name="q66" type="radio" value="A"/> Principles</label><br/>
+<label for="q66_opt1"><input id="q66_opt1" name="q66" type="radio" value="B"/> Guidelines</label><br/>
+<label for="q66_opt2"><input id="q66_opt2" name="q66" type="radio" value="D"/> Techniques</label><br/>
+<label for="q66_opt3"><input id="q66_opt3" name="q66" type="radio" value="C"/> Success Criteria</label><br/>
+<div class="correct-answer" id="correct66">Correct answer: Success Criteria</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q67">
+<legend>Screen readers, first developed for those with vision impairments, are now a widely recommended solution for individuals with</legend>
+<label for="q67_opt0"><input id="q67_opt0" name="q67" type="radio" value="D"/> seizure disabilities.</label><br/>
+<label for="q67_opt1"><input id="q67_opt1" name="q67" type="radio" value="A"/> cognitive disabilities.</label><br/>
+<label for="q67_opt2"><input id="q67_opt2" name="q67" type="radio" value="B"/> mobility disabilities.</label><br/>
+<label for="q67_opt3"><input id="q67_opt3" name="q67" type="radio" value="C"/> psychological disabilities.</label><br/>
+<div class="correct-answer" id="correct67">Correct answer: cognitive disabilities.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q68">
+<legend>Using directional signs in an airport that accommodate a wide range of literacy and language skills is an example of which principle of Universal Design 2.0?</legend>
+<label for="q68_opt0"><input id="q68_opt0" name="q68" type="radio" value="B"/> Principle Six: Low Physical Effort</label><br/>
+<label for="q68_opt1"><input id="q68_opt1" name="q68" type="radio" value="C"/> Principle Three: Simple and Intuitive Use</label><br/>
+<label for="q68_opt2"><input id="q68_opt2" name="q68" type="radio" value="D"/> Principle Two: Flexibility of Use</label><br/>
+<label for="q68_opt3"><input id="q68_opt3" name="q68" type="radio" value="A"/> Principle Five: Tolerance for Error</label><br/>
+<div class="correct-answer" id="correct68">Correct answer: Principle Three: Simple and Intuitive Use</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q69">
+<legend>Which is the biggest business benefit of designing an accessible website?</legend>
+<label for="q69_opt0"><input id="q69_opt0" name="q69" type="radio" value="D"/> Web site availability</label><br/>
+<label for="q69_opt1"><input id="q69_opt1" name="q69" type="radio" value="C"/> Search engine optimization</label><br/>
+<label for="q69_opt2"><input id="q69_opt2" name="q69" type="radio" value="A"/> Data integrity</label><br/>
+<label for="q69_opt3"><input id="q69_opt3" name="q69" type="radio" value="B"/> Information security</label><br/>
+<div class="correct-answer" id="correct69">Correct answer: Web site availability</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q70">
+<legend>Using simplified text that is supplemented by images, graphs, and other illustrations is a good strategy when targeting content for users with which type of disability?</legend>
+<label for="q70_opt0"><input id="q70_opt0" name="q70" type="radio" value="A"/> Psychological</label><br/>
+<label for="q70_opt1"><input id="q70_opt1" name="q70" type="radio" value="D"/> Visual</label><br/>
+<label for="q70_opt2"><input id="q70_opt2" name="q70" type="radio" value="B"/> Cognitive</label><br/>
+<label for="q70_opt3"><input id="q70_opt3" name="q70" type="radio" value="C"/> Mobility</label><br/>
+<div class="correct-answer" id="correct70">Correct answer: Cognitive</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q71">
+<legend>Visual alerts (e.g., flashing lights in railway stations) and notifications (e.g., text message alerts in airports) are MOST HELPFUL to people with which condition?</legend>
+<label for="q71_opt0"><input id="q71_opt0" name="q71" type="radio" value="B"/> Deafness</label><br/>
+<label for="q71_opt1"><input id="q71_opt1" name="q71" type="radio" value="D"/> Low Vision</label><br/>
+<label for="q71_opt2"><input id="q71_opt2" name="q71" type="radio" value="C"/> Epilepsy</label><br/>
+<label for="q71_opt3"><input id="q71_opt3" name="q71" type="radio" value="A"/> Autism</label><br/>
+<div class="correct-answer" id="correct71">Correct answer: Epilepsy</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q72">
+<legend>EN 301 549 (EU) and Section 508 of the Rehabilitation Act (U.S.) include accessibility procurement requirements for information technology purchased by</legend>
+<label for="q72_opt0"><input id="q72_opt0" name="q72" type="radio" value="C"/> governments.</label><br/>
+<label for="q72_opt1"><input id="q72_opt1" name="q72" type="radio" value="A"/> businesses.</label><br/>
+<label for="q72_opt2"><input id="q72_opt2" name="q72" type="radio" value="D"/> students.</label><br/>
+<label for="q72_opt3"><input id="q72_opt3" name="q72" type="radio" value="B"/> consumers.</label><br/>
+<div class="correct-answer" id="correct72">Correct answer: governments.</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q73">
+<legend>Images and icons that can explain content, navigational elements that are clear and large enough to touch, integrated speech output, and total keyboard accessibility that can be translated to switch access are ALL design practices that can facilitate the use of which type of assistive devices?</legend>
+<label for="q73_opt0"><input id="q73_opt0" name="q73" type="radio" value="A"/> Augmentative and alternative communication devices</label><br/>
+<label for="q73_opt1"><input id="q73_opt1" name="q73" type="radio" value="D"/> Screen readers</label><br/>
+<label for="q73_opt2"><input id="q73_opt2" name="q73" type="radio" value="C"/> Magnification devices</label><br/>
+<label for="q73_opt3"><input id="q73_opt3" name="q73" type="radio" value="B"/> Listening devices</label><br/>
+<div class="correct-answer" id="correct73">Correct answer: Screen readers</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q74">
+<legend>How well an organization has embedded its understanding of accessibility into its business culture, policies, and practices is a sign of</legend>
+<label for="q74_opt0"><input id="q74_opt0" name="q74" type="radio" value="C"/> maturity.</label><br/>
+<label for="q74_opt1"><input id="q74_opt1" name="q74" type="radio" value="D"/> scalability.</label><br/>
+<label for="q74_opt2"><input id="q74_opt2" name="q74" type="radio" value="A"/> agility.</label><br/>
+<label for="q74_opt3"><input id="q74_opt3" name="q74" type="radio" value="B"/> development.</label><br/>
+<div class="correct-answer" id="correct74">Correct answer: maturity.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q75">
+<legend>An employee who is blind and has been successfully performing computer-based work (i.e., word processing and email correspondence) for several years, has recently developed carpal tunnel syndrome. What would be the MOST appropriate solution for maintaining optimal job performance?</legend>
+<label for="q75_opt0"><input id="q75_opt0" name="q75" type="radio" value="B"/> Eliminating keyboard entry tasks from the job duties</label><br/>
+<label for="q75_opt1"><input id="q75_opt1" name="q75" type="radio" value="A"/> Adding voice-recognition software</label><br/>
+<label for="q75_opt2"><input id="q75_opt2" name="q75" type="radio" value="D"/> Reassignment to a different role</label><br/>
+<label for="q75_opt3"><input id="q75_opt3" name="q75" type="radio" value="C"/> Introducing screen-reader software</label><br/>
+<div class="correct-answer" id="correct75">Correct answer: Adding voice-recognition software</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q76">
+<legend>Which is a systemic benefit of sharing accessibility successes within an organization?</legend>
+<label for="q76_opt0"><input id="q76_opt0" name="q76" type="radio" value="C"/> Leveraging the successes in annual performance reviews</label><br/>
+<label for="q76_opt1"><input id="q76_opt1" name="q76" type="radio" value="B"/> Ensuring practical knowledge can be used for the next project</label><br/>
+<label for="q76_opt2"><input id="q76_opt2" name="q76" type="radio" value="A"/> Ensuring management budgets for additional resources</label><br/>
+<label for="q76_opt3"><input id="q76_opt3" name="q76" type="radio" value="D"/> Publicizing accessibility in public relations campaigns and activities</label><br/>
+<div class="correct-answer" id="correct76">Correct answer: Ensuring practical knowledge can be used for the next project</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q77">
+<legend>Which government generated statement should a vendor complete that provides information on how a product or service complies with Section 508 standards?</legend>
+<label for="q77_opt0"><input id="q77_opt0" name="q77" type="radio" value="D"/> Voluntary Product Assessment Template (VPAT)</label><br/>
+<label for="q77_opt1"><input id="q77_opt1" name="q77" type="radio" value="C"/> Product Social Impact Assessment (PSIA)</label><br/>
+<label for="q77_opt2"><input id="q77_opt2" name="q77" type="radio" value="B"/> Product Development Accessibility Template (PDAT)</label><br/>
+<label for="q77_opt3"><input id="q77_opt3" name="q77" type="radio" value="A"/> Impact Accessibility for Validation (IAV)</label><br/>
+<div class="correct-answer" id="correct77">Correct answer: Voluntary Product Assessment Template (VPAT)</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q78">
+<legend>How is Deaf with an uppercase "D" different than deaf with a lowercase "d"?</legend>
+<label for="q78_opt0"><input id="q78_opt0" name="q78" type="radio" value="B"/> It is considered a culture rather than an impairment.</label><br/>
+<label for="q78_opt1"><input id="q78_opt1" name="q78" type="radio" value="A"/> It is a more polite way to refer to someone with profound hearing loss.</label><br/>
+<label for="q78_opt2"><input id="q78_opt2" name="q78" type="radio" value="C"/> The hearing loss is due to injury or illness rather than congenital.</label><br/>
+<label for="q78_opt3"><input id="q78_opt3" name="q78" type="radio" value="D"/> The level of hearing loss is clinically considered more severe.</label><br/>
+<div class="correct-answer" id="correct78">Correct answer: It is considered a culture rather than an impairment.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q79">
+<legend>When making accessibility accommodations or adjustments for a person using a wheelchair within a workstation, what component of his/her wheelchair use is recommended to be addressed first?</legend>
+<label for="q79_opt0"><input id="q79_opt0" name="q79" type="radio" value="D"/> Telephone and headphone access</label><br/>
+<label for="q79_opt1"><input id="q79_opt1" name="q79" type="radio" value="C"/> Posture and stability</label><br/>
+<label for="q79_opt2"><input id="q79_opt2" name="q79" type="radio" value="B"/> Comfort</label><br/>
+<label for="q79_opt3"><input id="q79_opt3" name="q79" type="radio" value="A"/> Bathroom access</label><br/>
+<div class="correct-answer" id="correct79">Correct answer: Posture and stability</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q80">
+<legend>What process BEST assists in determining individualized accommodations or adjustments?</legend>
+<label for="q80_opt0"><input id="q80_opt0" name="q80" type="radio" value="D"/> Touring other facilities</label><br/>
+<label for="q80_opt1"><input id="q80_opt1" name="q80" type="radio" value="C"/> Performing needs assessment</label><br/>
+<label for="q80_opt2"><input id="q80_opt2" name="q80" type="radio" value="A"/> Asking family members</label><br/>
+<label for="q80_opt3"><input id="q80_opt3" name="q80" type="radio" value="B"/> Asking in a job interview</label><br/>
+<div class="correct-answer" id="correct80">Correct answer: Performing needs assessment</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q81">
+<legend>What are standard communication methods for a person who is Deafblind?</legend>
+<label for="q81_opt0"><input id="q81_opt0" name="q81" type="radio" value="A"/> Navigation aids, tactile sign language, Braille, tactile marking/sign</label><br/>
+<label for="q81_opt1"><input id="q81_opt1" name="q81" type="radio" value="B"/> Simplified environmental design, visual and audio alternatives to text</label><br/>
+<label for="q81_opt2"><input id="q81_opt2" name="q81" type="radio" value="C"/> Standard/consistent physical positioning and visual presentation, visual filters</label><br/>
+<label for="q81_opt3"><input id="q81_opt3" name="q81" type="radio" value="D"/> Visual labels/notifications/alerts, assistive listening devices, voice carryover</label><br/>
+<div class="correct-answer" id="correct81">Correct answer: Navigation aids, tactile sign language, Braille, tactile marking/sign</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q82">
+<legend>The majority of persons who are Deafblind</legend>
+<label for="q82_opt0"><input id="q82_opt0" name="q82" type="radio" value="C"/> have total loss of both senses of vision and hearing.</label><br/>
+<label for="q82_opt1"><input id="q82_opt1" name="q82" type="radio" value="D"/> have some residual use of either or both senses of vision and hearing.</label><br/>
+<label for="q82_opt2"><input id="q82_opt2" name="q82" type="radio" value="B"/> have a total loss of vision with residual use of hearing.</label><br/>
+<label for="q82_opt3"><input id="q82_opt3" name="q82" type="radio" value="A"/> have a total loss of hearing with residual use of vision.</label><br/>
+<div class="correct-answer" id="correct82">Correct answer: have some residual use of either or both senses of vision and hearing.</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q83">
+<legend>Which statement BEST describes a way the U.N. Convention on the Rights of Persons with Disabilities (CRPD) is being used to open opportunities for people with disabilities in information technology?</legend>
+<label for="q83_opt0"><input id="q83_opt0" name="q83" type="radio" value="B"/> The CRPD relies on partnerships between the private and public sector to encourage better accessibility standards.</label><br/>
+<label for="q83_opt1"><input id="q83_opt1" name="q83" type="radio" value="C"/> The CRPD requires member states to enact tough laws that adopt WCAG 2.0.</label><br/>
+<label for="q83_opt2"><input id="q83_opt2" name="q83" type="radio" value="A"/> The CRPD defers to the W3C for policy guidance on website accessibility and how to best promote its adoption.</label><br/>
+<label for="q83_opt3"><input id="q83_opt3" name="q83" type="radio" value="D"/> The CRPD urges member states to take appropriate measures to ensure people with disabilities are not excluded.</label><br/>
+<div class="correct-answer" id="correct83">Correct answer: The CRPD urges member states to take appropriate measures to ensure people with disabilities are not excluded.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q84">
+<legend>Which technique is MOST beneficial to blind and partially-sighted consumers of web and broadcast video content?</legend>
+<label for="q84_opt0"><input id="q84_opt0" name="q84" type="radio" value="C"/> Sign language interpretation</label><br/>
+<label for="q84_opt1"><input id="q84_opt1" name="q84" type="radio" value="B"/> Captioning</label><br/>
+<label for="q84_opt2"><input id="q84_opt2" name="q84" type="radio" value="D"/> Transcripts</label><br/>
+<label for="q84_opt3"><input id="q84_opt3" name="q84" type="radio" value="A"/> Audio description</label><br/>
+<div class="correct-answer" id="correct84">Correct answer: Audio description</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q85">
+<legend>A user with an attention impairment will MOST benefit when an auto-updating slideshow provides</legend>
+<label for="q85_opt0"><input id="q85_opt0" name="q85" type="radio" value="B"/> images that don't use embedded text.</label><br/>
+<label for="q85_opt1"><input id="q85_opt1" name="q85" type="radio" value="D"/> the ability to tab to control buttons using a keyboard alone.</label><br/>
+<label for="q85_opt2"><input id="q85_opt2" name="q85" type="radio" value="A"/> descriptive alternative text.</label><br/>
+<label for="q85_opt3"><input id="q85_opt3" name="q85" type="radio" value="C"/> a method to pause or stop movement.</label><br/>
+<div class="correct-answer" id="correct85">Correct answer: a method to pause or stop movement.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q86">
+<legend>The broad-spectrum ideas meant to produce buildings, products, and environments that are inherently accessible to older people, people without disabilities, and people with disabilities is known as</legend>
+<label for="q86_opt0"><input id="q86_opt0" name="q86" type="radio" value="A"/> Accessible Design.</label><br/>
+<label for="q86_opt1"><input id="q86_opt1" name="q86" type="radio" value="C"/> Universal Design.</label><br/>
+<label for="q86_opt2"><input id="q86_opt2" name="q86" type="radio" value="D"/> Usable Design.</label><br/>
+<label for="q86_opt3"><input id="q86_opt3" name="q86" type="radio" value="B"/> Functional Design.</label><br/>
+<div class="correct-answer" id="correct86">Correct answer: Universal Design.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q87">
+<legend>For persons using a wheelchair due to paraplegia, what could be added to the individual's work computer to support a fundamental health-related need?</legend>
+<label for="q87_opt0"><input id="q87_opt0" name="q87" type="radio" value="C"/> Periodic alerts for vision breaks</label><br/>
+<label for="q87_opt1"><input id="q87_opt1" name="q87" type="radio" value="D"/> Slide-out keyboard with height adjustment</label><br/>
+<label for="q87_opt2"><input id="q87_opt2" name="q87" type="radio" value="A"/> Adjustable monitor, with height and angle adjustment</label><br/>
+<label for="q87_opt3"><input id="q87_opt3" name="q87" type="radio" value="B"/> Periodic alerts for pressure relief</label><br/>
+<div class="correct-answer" id="correct87">Correct answer: Slide-out keyboard with height adjustment</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q88">
+<legend>Which is the name of a principle from the Principles of Universal Design Version 2.0?</legend>
+<label for="q88_opt0"><input id="q88_opt0" name="q88" type="radio" value="B"/> Perceivable</label><br/>
+<label for="q88_opt1"><input id="q88_opt1" name="q88" type="radio" value="D"/> Timing Adjustable</label><br/>
+<label for="q88_opt2"><input id="q88_opt2" name="q88" type="radio" value="A"/> Keyboard Accessible</label><br/>
+<label for="q88_opt3"><input id="q88_opt3" name="q88" type="radio" value="C"/> Perceptible Information</label><br/>
+<div class="correct-answer" id="correct88">Correct answer: Perceptible Information</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q89">
+<legend>Individuals who have a functional limitation and cannot control the use of their arms and/or legs are described as having which type of disability?</legend>
+<label for="q89_opt0"><input id="q89_opt0" name="q89" type="radio" value="A"/> Auditory</label><br/>
+<label for="q89_opt1"><input id="q89_opt1" name="q89" type="radio" value="C"/> Mobility</label><br/>
+<label for="q89_opt2"><input id="q89_opt2" name="q89" type="radio" value="B"/> Cognitive</label><br/>
+<label for="q89_opt3"><input id="q89_opt3" name="q89" type="radio" value="D"/> Psychological</label><br/>
+<div class="correct-answer" id="correct89">Correct answer: Mobility</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q90">
+<legend>Which example BEST illustrates how accessibility solutions can be incorporated into user experience design?</legend>
+<label for="q90_opt0"><input id="q90_opt0" name="q90" type="radio" value="A"/> Adding accessibility to a web site when a user asks for accommodation or adjustment</label><br/>
+<label for="q90_opt1"><input id="q90_opt1" name="q90" type="radio" value="C"/> Designing a web site for people who use assistive technology</label><br/>
+<label for="q90_opt2"><input id="q90_opt2" name="q90" type="radio" value="D"/> Redirecting the user to another accessible site</label><br/>
+<label for="q90_opt3"><input id="q90_opt3" name="q90" type="radio" value="B"/> Attaching an accessibility statement to a web site</label><br/>
+<div class="correct-answer" id="correct90">Correct answer: Designing a web site for people who use assistive technology</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q91">
+<legend>What management strategy removes barriers that prevent inclusive information sharing in an organization?</legend>
+<label for="q91_opt0"><input id="q91_opt0" name="q91" type="radio" value="D"/> Stakeholder management</label><br/>
+<label for="q91_opt1"><input id="q91_opt1" name="q91" type="radio" value="C"/> Risk management</label><br/>
+<label for="q91_opt2"><input id="q91_opt2" name="q91" type="radio" value="B"/> Quality management</label><br/>
+<label for="q91_opt3"><input id="q91_opt3" name="q91" type="radio" value="A"/> Communication management</label><br/>
+<div class="correct-answer" id="correct91">Correct answer: Communication management</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q92">
+<legend>Increases in which category of health conditions account for the largest percentage of disabilities in all parts of the world?</legend>
+<label for="q92_opt0"><input id="q92_opt0" name="q92" type="radio" value="A"/> Infectious diseases</label><br/>
+<label for="q92_opt1"><input id="q92_opt1" name="q92" type="radio" value="C"/> Non-communicable chronic diseases</label><br/>
+<label for="q92_opt2"><input id="q92_opt2" name="q92" type="radio" value="B"/> Mental health conditions</label><br/>
+<label for="q92_opt3"><input id="q92_opt3" name="q92" type="radio" value="D"/> Traumatic injuries</label><br/>
+<div class="correct-answer" id="correct92">Correct answer: Non-communicable chronic diseases</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q93">
+<legend>When making accessible pre-recorded video content with audio for people with hearing impairments, the video needs to include</legend>
+<label for="q93_opt0"><input id="q93_opt0" name="q93" type="radio" value="D"/> keyboard accessible controls.</label><br/>
+<label for="q93_opt1"><input id="q93_opt1" name="q93" type="radio" value="B"/> captions and transcript.</label><br/>
+<label for="q93_opt2"><input id="q93_opt2" name="q93" type="radio" value="C"/> high contrast mode.</label><br/>
+<label for="q93_opt3"><input id="q93_opt3" name="q93" type="radio" value="A"/> audio description.</label><br/>
+<div class="correct-answer" id="correct93">Correct answer: captions and transcript.</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q94">
+<legend>The types of European ICT accessibility legislation which are applicable within the entire EU are</legend>
+<label for="q94_opt0"><input id="q94_opt0" name="q94" type="radio" value="C"/> procurement and accessibility acts.</label><br/>
+<label for="q94_opt1"><input id="q94_opt1" name="q94" type="radio" value="A"/> discrimination and accessibility acts.</label><br/>
+<label for="q94_opt2"><input id="q94_opt2" name="q94" type="radio" value="B"/> discrimination and web accessibility directives.</label><br/>
+<label for="q94_opt3"><input id="q94_opt3" name="q94" type="radio" value="D"/> procurement and web accessibility directives.</label><br/>
+<div class="correct-answer" id="correct94">Correct answer: procurement and web accessibility directives.</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q95">
+<legend>Why is government procurement law an important driver in making accessible ICT commercially available?</legend>
+<label for="q95_opt0"><input id="q95_opt0" name="q95" type="radio" value="A"/> Governments are the largest purchaser of ICT, which moves industry to build accessible ICT.</label><br/>
+<label for="q95_opt1"><input id="q95_opt1" name="q95" type="radio" value="D"/> Regional disability lobbyists can apply pressure to government procurement.</label><br/>
+<label for="q95_opt2"><input id="q95_opt2" name="q95" type="radio" value="C"/> Industry trends are leading indicators of government practices, which lowers costs.</label><br/>
+<label for="q95_opt3"><input id="q95_opt3" name="q95" type="radio" value="B"/> Industry must conform to government laws.</label><br/>
+<div class="correct-answer" id="correct95">Correct answer: Governments are the largest purchaser of ICT, which moves industry to build accessible ICT.</div>
+</fieldset>
+<fieldset data-domain="Domain I" id="q96">
+<legend>A person with which type of disability can benefit MOST from the use of flicker-free monitors or flat screens?</legend>
+<label for="q96_opt0"><input id="q96_opt0" name="q96" type="radio" value="A"/> Autism spectrum</label><br/>
+<label for="q96_opt1"><input id="q96_opt1" name="q96" type="radio" value="C"/> Mobility</label><br/>
+<label for="q96_opt2"><input id="q96_opt2" name="q96" type="radio" value="D"/> Visual</label><br/>
+<label for="q96_opt3"><input id="q96_opt3" name="q96" type="radio" value="B"/> Epilepsy</label><br/>
+<div class="correct-answer" id="correct96">Correct answer: Epilepsy</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q97">
+<legend>A large organization is developing a single intake process for new hires with disabilities. Which plan is BEST suited to implement the process?</legend>
+<label for="q97_opt0"><input id="q97_opt0" name="q97" type="radio" value="C"/> Integration management plan</label><br/>
+<label for="q97_opt1"><input id="q97_opt1" name="q97" type="radio" value="B"/> Facilities management plan</label><br/>
+<label for="q97_opt2"><input id="q97_opt2" name="q97" type="radio" value="A"/> Cost management plan</label><br/>
+<label for="q97_opt3"><input id="q97_opt3" name="q97" type="radio" value="D"/> management plan</label><br/>
+<div class="correct-answer" id="correct97">Correct answer: Integration management plan</div>
+</fieldset>
+<fieldset data-domain="Domain II" id="q98">
+<legend>Which usability practice could result in poor accessibility?</legend>
+<label for="q98_opt0"><input id="q98_opt0" name="q98" type="radio" value="A"/> Captioning</label><br/>
+<label for="q98_opt1"><input id="q98_opt1" name="q98" type="radio" value="D"/> Plain language content</label><br/>
+<label for="q98_opt2"><input id="q98_opt2" name="q98" type="radio" value="C"/> Contextual links</label><br/>
+<label for="q98_opt3"><input id="q98_opt3" name="q98" type="radio" value="B"/> Color coding</label><br/>
+<div class="correct-answer" id="correct98">Correct answer: Color coding</div>
+</fieldset>
+<fieldset data-domain="Domain III" id="q99">
+<legend>Which action BEST sustains an organizational culture shift toward accessibility?</legend>
+<label for="q99_opt0"><input id="q99_opt0" name="q99" type="radio" value="C"/> Introducing changes to business processes</label><br/>
+<label for="q99_opt1"><input id="q99_opt1" name="q99" type="radio" value="D"/> Requiring outside training for employees</label><br/>
+<label for="q99_opt2"><input id="q99_opt2" name="q99" type="radio" value="A"/> Delivering internal sensitivity training</label><br/>
+<label for="q99_opt3"><input id="q99_opt3" name="q99" type="radio" value="B"/> Injecting accessibility into a one-time project</label><br/>
+<div class="correct-answer" id="correct99">Correct answer: Introducing changes to business processes</div>
+</fieldset>
+</div>
+<div id="navButtons">
+<button disabled="" id="prevBtn" type="button">Previous</button>
+<button id="nextBtn" type="button" disabled>Next</button>
+</div>
+ <button id="submitBtn" type="button" disabled>Submit</button>
+ <button id="retryBtn" type="button" disabled>Start another attempt</button>
+<!-- Toggle button: native <button> for correct semantics and keyboard support -->
+<button
+  id="domainToggleBtn"
+  type="button" disabled
+  aria-controls="domainBreakdown"
+  aria-expanded="false"
+  data-label-show="Show domain breakdown"
+  data-label-hide="Hide domain breakdown">
+  Show domain breakdown
+</button>
+</form>
+
+<p aria-live="polite" class="result" id="resultText" tabindex="-1"></p><div id="domainBreakdown" ></div>
+<button id="saveRetryBtn" type="button" hidden>Retry saving</button>
+<section id="savedRecord" aria-labelledby="recordHeading" hidden>
+<h2 id="recordHeading">Saved completion record</h2>
+<p id="recordDetails"></p>
+<p><a id="receiptLink" target="_blank" rel="noopener">View or print receipt (opens a new tab)</a></p>
+<p><a id="downloadLink" download>Download result as JSON</a></p>
+<p>Save your receipt before starting another attempt. The server keeps all completed attempts.</p>
+</section>
+
+<script defer="" src="quiz.js"></script>
+<script defer="" src="timer.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+# CPACC quiz and instructor gradebook
+
+For browser-based development from another computer, see [Cloud development](CLOUD_DEVELOPMENT.md). The original JSON practice app and question banks are preserved in `json-practice/` for the planned integration; they do not yet save grades.
+
+The quiz now runs through Flask, using the W3Schools Python + SQL template's database configuration. New attempts still require **80%** to pass. The original grading, immutable completion records, JSON/printable receipts, shuffling, keyboard shortcuts, retries, domain scores, and advisory two-hour timer are retained.
+
+## Local setup
+
+Python 3.10+ is required. From this folder:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py set-instructor --username instructor
+.\.venv\Scripts\python.exe server.py
+```
+
+If `python` is the unavailable Windows Store alias on this computer, use the bundled Python to create the virtual environment:
+
+```powershell
+& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -m venv .venv
+```
+
+Open http://127.0.0.1:8000 for the quiz or http://127.0.0.1:8000/instructor for the gradebook. The local launcher allows cookies on HTTP for localhost testing. The hosted `app.py` entry point requires HTTPS cookies and defaults to port 3000. There is no default instructor password. Setup prompts for a password without displaying it; only its hash is stored. Credentials can be set later if only the student quiz is needed initially.
+
+## Existing results
+
+The old `data/results.sqlite3` file is preserved. The new default location is `w3s-dynamic-storage/database.db`, overridden by the host's `SQLITE_PATH`. Import existing results once before switching students to the new application:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py import-records data/results.sqlite3
+```
+
+Skip this command if there is no old database. Imports preserve original IDs, thresholds, timestamps, answer snapshots, and receipts. Repeated imports skip identical records; conflicting IDs abort without overwriting data. You can also use `server.py --database data/results.sqlite3` and `manage.py --database data/results.sqlite3 set-instructor` to keep using the old file locally. Both commands must point at the same database.
+
+## Check grades
+
+Sign in at `/instructor`. Search a student's name or ID, choose All results/Pass/Fail, and select Search grades. Retakes appear as separate rows, newest completion first. Open a receipt for details. The CSV download exports all matching completed attempts, including other pages. Clear filters to export everything. Sign out when finished. Instructor pages use native labeled controls and semantic tables and do not require JavaScript.
+
+The existing command-line export is also available:
+
+```powershell
+.\.venv\Scripts\python.exe server.py --export-csv results.csv
+```
+
+Receipts remain accessible to people who possess their unguessable link. The searchable gradebook and bulk CSV require instructor login. Student identity is still self-reported. These are practice-quiz results, not official CPACC certification.
+
+## W3Schools upload
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for files to upload, the production entry point, database configuration, instructor setup, existing-record import, and the required live persistence check.
+
+```powershell
+.\.venv\Scripts\python.exe build_deployment.py
+```
+
+This creates `dist/cpacc-w3spaces.zip` with an explicit file allowlist. No databases, credentials, tests, or original sandbox routes are included. The downloaded original `template/` remains unchanged as a reference. No batch files have been added.
+
+## Verification
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest -v test_server.py test_application.py
+node --check quiz.js
+node --check timer.js
+```
+
+Optional browser regression checks use Playwright (`node test_browser.cjs`). Set `QUIZ_PYTHON` to the project virtual environment's Python; set `QUIZ_BROWSER_CHANNEL=msedge` to use installed Edge. Tests use temporary databases. Browser tests cover the quiz, save recovery, instructor login/search/filter/export, and logout. These automated checks do not replace a direct JAWS session or the hosted restart/redeployment persistence check.
+
+Question content remains in `CPACC_Quiz_Accessible-3.html`. Retain unique question/choice IDs and exactly one matching correct-answer text per question; restart after editing. Answers are removed from the served HTML and grading remains server-side.
