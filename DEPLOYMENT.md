@@ -4,6 +4,8 @@ This application adapts the Python + SQL template to a quiz and protected gradeb
 
 ## Upload
 
+The deployment ZIP places `domain1Quiz1.json` and `domain2Quiz1.json` at the project root, alongside `quiz_catalog.json`. This avoids W3's disabled operations on newly created empty folders. The repository keeps its banks organized under `question_banks/`; the loader also accepts the flat upload layout. Both locations remain outside the app's public static-file allowlist. Upload the files inside `templates/` to the existing W3 `templates` folder. In a Windows file picker, open the package directory first and select short filenames; a long list of full paths can be truncated.
+
 1. Use the existing Python + SQL full-stack Space. Keep its generated `w3s-dynamic-storage` directory, `.env`, `SQLITE_PATH`, and database intact.
 2. Upload the contents of `dist/cpacc-w3spaces.zip` into the Space's project root (unzip locally first if necessary). `app.py`, `application.py`, and `requirements.txt` belong at that root, and the four instructor HTML files belong in `templates/`. The existing quiz HTML stays at the root as the question-bank source; Flask removes its answer key before serving it.
 3. The supplied `app.py` replaces the starter entry point. The old sandbox `routes.py`, `sqlite.py`, and CodeMirror assets are unused; do not wire them back into the application. Do not upload the local `template/`, `.venv/`, `data/`, databases, or tests as public assets.

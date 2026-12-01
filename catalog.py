@@ -88,8 +88,12 @@ def load_catalog(root, final_questions):
             raise ValueError(f'{qid}: invalid category or quiz designation.')
         name = text(spec.get('file'), 'Question bank filename', 200)
         if Path(name).name != name or not name.endswith('.json'):
-            raise ValueError('Question banks must be JSON filenames within question_banks.')
-        data = json.loads((root / 'question_banks' / name).read_text(encoding='utf-8-sig'))
+            raise ValueError('Question banks must be plain JSON filenames.')
+        bank_path = root / 'question_banks' / name
+        if not bank_path.is_file():
+            # W3's upload package keeps banks at the root to avoid folder operations.
+            bank_path = root / name
+        data = json.loads(bank_path.read_text(encoding='utf-8-sig'))
         bank = validate_bank(data)
         if data['quizId'] != qid:
             raise ValueError(f'{qid}: quizId does not match the catalog.')

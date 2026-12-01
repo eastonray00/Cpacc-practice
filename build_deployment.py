@@ -12,5 +12,6 @@ target = root / 'dist' / 'cpacc-w3spaces.zip'
 target.parent.mkdir(exist_ok=True)
 with ZipFile(target, 'w', ZIP_DEFLATED) as archive:
     for file in files:
-        archive.write(root / file, str(Path(file)).replace('\\', '/'))
+        archive_name = Path(file).name if Path(file).parts[0] == 'question_banks' else str(Path(file)).replace('\\', '/')
+        archive.write(root / file, archive_name)
 print(f'Created {target}')

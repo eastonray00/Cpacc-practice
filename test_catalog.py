@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from application import create_app
-from catalog import FINAL_ID, validate_bank
+from catalog import FINAL_ID, validate_bank, load_catalog
 from records import ROOT, RecordStore, receipt_page
 
 class CatalogTest(unittest.TestCase):
@@ -42,9 +42,19 @@ class CatalogTest(unittest.TestCase):
             self.assertNotIn('Correct answer:', self.client.get('/quizzes/' + quiz_id).text)
         for quiz_id in ('domain-3', 'other-at', 'missing', None, [], {}):
             self.assertEqual(self.start(quiz_id).status_code, 404)
-        for path in ('/question_banks/domain1Quiz1.json', '/json-practice/domain1Quiz1.json', '/quiz_catalog.json'):
+        for path in ('/question_banks/domain1Quiz1.json', '/domain1Quiz1.json', '/domain2Quiz1.json', '/json-practice/domain1Quiz1.json', '/quiz_catalog.json'):
             self.assertEqual(self.client.get(path).status_code, 404)
         self.assertEqual(self.client.get('/CPACC_Quiz_Accessible-3.html').status_code, 200)
+
+    def test_flat_hosting_package_loads_identical_banks(self):
+        root = Path(self.temp.name)
+        (root / 'quiz_catalog.json').write_bytes((ROOT / 'quiz_catalog.json').read_bytes())
+        for source in (ROOT / 'question_banks').glob('*.json'):
+            (root / source.name).write_bytes(source.read_bytes())
+        # Empty folders created in W3 must not hide the uploaded root files.
+        (root / 'question_banks').mkdir()
+        loaded = load_catalog(root, self.quizzes[FINAL_ID]['questions'])
+        self.assertEqual(loaded, self.quizzes)
 
     def test_practice_boundaries_and_immutable_retry(self):
         bank = self.quizzes['domain1Quiz1']['questions']
