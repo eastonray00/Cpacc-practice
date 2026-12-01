@@ -31,3 +31,11 @@ Direct JAWS acceptance testing remains to be done with the user. The optional No
 
 The test for W3 proxy origin now explicitly sets its expected origin, so the Codespaces preview environment does not change the test's meaning.
 
+# W3 hosted verification — December 1, 2026
+
+The integrated catalog is deployed at https://deservedly-astounded-treasure.w3spaces.com/. All three quiz configuration endpoints report server version `2026-12-01.2` and an 80% passing threshold. Domain 3 and Other / Assistive Technology remain placeholders.
+
+A browser submission for `W3-STEP2-TEST` saved Domain 2 as 1/16 (6.25%), FAIL. The separately retrieved HTML receipt and JSON receipt both confirmed the record. The practice answer review rendered after saving. Root bank JSON files, catalog JSON, and Python source returned HTTP 404. No database or environment settings were replaced. Existing instructor login and a direct JAWS walkthrough still need user verification; this check does not establish database persistence across a future host restart.
+
+The flat-upload compatibility test brings the backend suite to 24 passing tests. Cloud compute remained stopped during deployment. The current package supports root-level bank uploads to avoid W3's disabled empty-folder operations.
+

@@ -14,6 +14,8 @@ The deployment ZIP places `domain1Quiz1.json` and `domain2Quiz1.json` at the pro
 
 The files are ready for adaptation to the provided template, but no upload or live W3Schools deployment is performed by creating the ZIP. Confirm the actual Space's startup configuration before deploying.
 
+On the December 1, 2026 deployment, uploading modules alone left the previous Python process running. Opening `app.py` in W3's editor, updating its release marker, and choosing Save loaded the new application. Verify `/api/config` reports the intended `serverVersion`; a successful file upload alone does not prove the new backend is running. W3's single-file upload also created `app-copy.py` instead of replacing `app.py`; use the editor for the final entry-point save and verify names after uploads.
+
 ## Database and instructor setup
 
 The app loads `w3s-dynamic-storage/.env`, honors `SQLITE_PATH`, and otherwise uses `w3s-dynamic-storage/database.db`. A relative `SQLITE_PATH` is resolved against the project root. Existing sample tables are left alone; the app adds its own tables. No reset or arbitrary SQL endpoint is provided.
