@@ -58,3 +58,9 @@ Submit a clearly named test student, save the receipt ID, and verify its grade i
 Back up the database with SQLite's backup mechanism or the host's supported backup tools. The template notes that terminal-created/edited files may not be backed up or synced automatically. CSV is useful for reporting but does not replace a full database backup.
 
 Receipts remain bearer links as before: anyone who knows the unguessable URL can view that attempt. The gradebook and bulk export require instructor login. Identity is still self-reported; the record is practice-quiz evidence, not official CPACC certification or proctoring.
+
+## Step 2 package additions
+
+The deployment builder now includes catalog.py, quiz_catalog.json, question_banks/*.json, templates/catalog.html and templates/quiz.html. Upload the complete generated package, not only an updated app.py. The public root becomes the catalog; /CPACC_Quiz_Accessible-3.html still opens the final quiz. Do not upload the standalone json-practice reference folder to the student site, since its original JSON includes answer keys.
+
+This step was verified only in Codespaces and has not been deployed to W3. Preserve the hosted database and credentials during eventual deployment. New versioned attempt snapshots require this release or later when grading; old receipts remain readable.

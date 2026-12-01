@@ -18,6 +18,7 @@ from flask import Flask, Response, abort, jsonify, redirect, render_template, re
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.exceptions import HTTPException
 
+from catalog import CATEGORIES, FINAL_ID, load_catalog, version
 from records import ROOT, QUIZ, QuestionParser, RecordStore, receipt_page
 
 
@@ -40,7 +41,7 @@ def create_app(overrides=None):
     load_dotenv(ROOT / 'w3s-dynamic-storage' / '.env')
     app = Flask(__name__, static_folder=None)
     app.config.update(
-        SERVER_VERSION='2026-09-29.2',
+        SERVER_VERSION='2026-12-01.2',
         DATABASE=os.environ.get('SQLITE_PATH') or str(ROOT / 'w3s-dynamic-storage' / 'database.db'),
         PUBLIC_ORIGIN=os.environ.get('PUBLIC_ORIGIN', 'https://deservedly-astounded-treasure.w3spaces.com').rstrip('/'),
         MAX_CONTENT_LENGTH=64000,
@@ -58,6 +59,8 @@ def create_app(overrides=None):
         raise ValueError('SQLITE_PATH must point to a database, not the .env file.')
     store = RecordStore(database, QuestionParser(QUIZ.read_text(encoding='utf-8')).questions, 80)
     app.extensions['records'] = store
+    quizzes = load_catalog(ROOT, store.questions)
+    app.extensions['quizzes'] = quizzes
     with store.connect() as db:
         db.executescript('''
             CREATE TABLE IF NOT EXISTS instructor (username TEXT PRIMARY KEY, password_hash TEXT NOT NULL);
@@ -116,11 +119,22 @@ def create_app(overrides=None):
             return jsonify(error=error.description), error.code
         return render_template('message.html', title=error.name, message=error.description), error.code
 
+    def selected_quiz(quiz_id):
+        if not isinstance(quiz_id, str) or quiz_id not in quizzes:
+            abort(404, description='Quiz not found or not yet published.')
+        return quizzes[quiz_id]
+
     @app.get('/')
+    def catalog():
+        return render_template('catalog.html', title='Choose a quiz', categories=CATEGORIES, quizzes=list(quizzes.values()))
+
     @app.get('/CPACC_Quiz_Accessible-3.html')
     def quiz():
-        source = QUIZ.read_text(encoding='utf-8')
-        return re.sub(r'<div class="correct-answer"[^>]*>.*?</div>', '', source, flags=re.S)
+        return render_template('quiz.html', quiz=quizzes[FINAL_ID])
+
+    @app.get('/quizzes/<quiz_id>')
+    def take_quiz(quiz_id):
+        return render_template('quiz.html', quiz=selected_quiz(quiz_id))
 
     @app.get('/<asset>')
     def asset(asset):
@@ -131,7 +145,8 @@ def create_app(overrides=None):
 
     @app.get('/api/config')
     def config():
-        return jsonify(passPercent=80, quizVersion=store.version, serverVersion=app.config['SERVER_VERSION'])
+        chosen = selected_quiz(request.args.get('quizId', FINAL_ID))
+        return jsonify(passPercent=80, quizId=chosen['id'], quizTitle=chosen['title'], quizKind=chosen['kind'], quizVersion=version({'schemaVersion': 2, 'quiz': {k: chosen[k] for k in ('id', 'title', 'category', 'kind')}, 'questions': chosen['questions']}), serverVersion=app.config['SERVER_VERSION'])
 
     def json_body():
         if request.mimetype != 'application/json':
@@ -148,7 +163,8 @@ def create_app(overrides=None):
     def start():
         body = json_body()
         try:
-            return jsonify(store.start(body.get('student'))), 201
+            chosen = selected_quiz(body.get('quizId', FINAL_ID))
+            return jsonify(store.start(body.get('student'), chosen)), 201
         except ValueError as error:
             abort(400, description=str(error))
 

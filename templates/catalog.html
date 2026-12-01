@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Choose a quiz</h1>
+<p>Practice by domain or take the final practice quiz. Both save your results for instructor review. Passing requires 80%.</p>
+{% for category in categories %}
+<section aria-labelledby="category-{{ category.id }}">
+<h2 id="category-{{ category.id }}">{{ category.title }}</h2>
+{% if category.description %}<p>{{ category.description }}</p>{% endif %}
+{% set available = quizzes | selectattr('category', 'equalto', category.id) | list %}
+{% if available %}<ul>
+{% for quiz in available %}
+<li><a href="{{ url_for('take_quiz', quiz_id=quiz.id) }}">{{ quiz.title }}</a> — {{ quiz.questions | length }} questions; {{ quiz.kind }}.</li>
+{% endfor %}
+</ul>{% else %}<p>Coming soon. No quizzes have been published in this category yet.</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}
+

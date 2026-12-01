@@ -1,6 +1,6 @@
 # CPACC quiz and instructor gradebook
 
-For browser-based development from another computer, see [Cloud development](CLOUD_DEVELOPMENT.md). The original JSON practice app and question banks are preserved in `json-practice/` for the planned integration; they do not yet save grades.
+For browser-based development from another computer, see [Cloud development](CLOUD_DEVELOPMENT.md). The original browser-only prototype remains in `json-practice/` as a reference. Integrated practice quizzes use the server-owned `question_banks/` files and save results through the Python application.
 
 The quiz now runs through Flask, using the W3Schools Python + SQL template's database configuration. New attempts still require **80%** to pass. The original grading, immutable completion records, JSON/printable receipts, shuffling, keyboard shortcuts, retries, domain scores, and advisory two-hour timer are retained.
 
@@ -58,7 +58,7 @@ This creates `dist/cpacc-w3spaces.zip` with an explicit file allowlist. No datab
 ## Verification
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest -v test_server.py test_application.py
+.\.venv\Scripts\python.exe -m unittest -v test_server.py test_application.py test_catalog.py
 node --check quiz.js
 node --check timer.js
 ```
@@ -66,3 +66,15 @@ node --check timer.js
 Optional browser regression checks use Playwright (`node test_browser.cjs`). Set `QUIZ_PYTHON` to the project virtual environment's Python; set `QUIZ_BROWSER_CHANNEL=msedge` to use installed Edge. Tests use temporary databases. Browser tests cover the quiz, save recovery, instructor login/search/filter/export, and logout. These automated checks do not replace a direct JAWS session or the hosted restart/redeployment persistence check.
 
 Question content remains in `CPACC_Quiz_Accessible-3.html`. Retain unique question/choice IDs and exactly one matching correct-answer text per question; restart after editing. Answers are removed from the served HTML and grading remains server-side.
+
+## Integrated quizzes
+
+The home page is now a quiz catalog. Domain 1 and Domain 2 practice and the original final quiz save results on the server. Domain 3 and Other / Assistive Technology are empty categories marked Coming soon. Practice/final designation is separate from category.
+
+The catalog is configured in quiz_catalog.json. Question banks in question_banks/ are validated at startup and are never served as static files. To add a quiz before instructor upload tools are built, add a valid JSON bank and a catalog entry, then restart. Invalid data stops startup with a validation error. Do not list an empty placeholder as a published quiz.
+
+Each new attempt captures its quiz metadata and questions. Practice questions use arrays of selected choice IDs; a multi-answer question earns one point only for the complete correct set, with no extra choices. All quizzes require 80%. Practice explanations become available after saving. The final question content and grading remain unchanged. Old final URLs, pending submissions, receipts, and stored attempts remain supported.
+
+The current gradebook lists both types with quiz titles. Detailed quiz filters, student histories, and unfinished-attempt views are stage 3; instructor imports and authoring are stage 4. Identity remains self-reported.
+
+New attempt snapshots use a versioned envelope in the existing SQLite bank column, so no destructive database migration is needed. Older application releases cannot grade these new snapshots: finish pending attempts before any rollback and preserve the database.

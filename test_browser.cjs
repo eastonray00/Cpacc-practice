@@ -24,7 +24,7 @@ const assert = require('node:assert/strict');
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('dialog', dialog => dialog.accept());
-    await page.goto('http://127.0.0.1:8765');
+    await page.goto('http://127.0.0.1:8765/quizzes/cpacc-final');
     await page.waitForFunction(() => !document.getElementById('startBtn').disabled);
     assert.equal(await page.locator('.correct-answer').count(), 0);
     await page.locator('#studentName').fill('Browser Test');

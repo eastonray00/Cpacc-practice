@@ -4,6 +4,7 @@ import csv
 import hashlib
 import html
 from html.parser import HTMLParser
+from catalog import FINAL_ID, public_questions, version
 import json
 from pathlib import Path
 import re
@@ -88,7 +89,7 @@ class RecordStore:
         finally:
             db.close()
 
-    def start(self, student):
+    def start(self, student, quiz=None):
         if not isinstance(student, dict):
             raise ValueError("Student details are required.")
         if any(not isinstance(student.get(key), str) for key in ("name", "studentId")):
@@ -96,12 +97,21 @@ class RecordStore:
         student = {key: student[key].strip() for key in ("name", "studentId")}
         if any(not value or len(value) > 150 for value in student.values()):
             raise ValueError("Enter a name and student ID, each at most 150 characters.")
+        bank = self.questions if quiz is None else quiz['questions']
+        if not bank:
+            raise ValueError("This quiz has no published questions.")
+        snapshot = bank if quiz is None else {'schemaVersion': 2, 'quiz': {
+            key: quiz[key] for key in ('id', 'title', 'category', 'kind')}, 'questions': bank}
         attempt_id = secrets.token_urlsafe(24)
         started = now()
         with self.connect() as db:
             db.execute("INSERT INTO attempts VALUES (?, ?, ?, ?, ?, NULL)",
-                       (attempt_id, json.dumps(student), started, json.dumps(self.questions), self.threshold))
-        return {"attemptId": attempt_id, "startedAt": started, "passPercent": self.threshold}
+                       (attempt_id, json.dumps(student), started, json.dumps(snapshot), self.threshold))
+        result = {"attemptId": attempt_id, "startedAt": started, "passPercent": self.threshold}
+        if quiz is not None:
+            result.update(quizId=quiz['id'], quizTitle=quiz['title'], quizKind=quiz['kind'],
+                          quizVersion=version(snapshot), questions=public_questions(bank))
+        return result
 
     def submit(self, attempt_id, answers):
         with self.connect() as db:
@@ -110,38 +120,63 @@ class RecordStore:
             if not row:
                 raise KeyError("Attempt not found. Start a new quiz.")
             if row[4]:
-                return json.loads(row[4])  # Duplicate/network retries return the original record.
-            bank = json.loads(row[2])
+                return json.loads(row[4])
+            snapshot = json.loads(row[2])
+            modern = snapshot.get('schemaVersion') == 2
+            bank = snapshot['questions'] if modern else snapshot
+            metadata = snapshot['quiz'] if modern else {
+                'id': FINAL_ID, 'title': 'CPACC Accessible Practice Quiz', 'kind': 'final', 'category': 'final'}
             if not isinstance(answers, dict) or set(answers) - set(bank):
                 raise ValueError("Invalid question IDs.")
-            for key, value in answers.items():
-                if value is not None and (not isinstance(value, str) or value not in bank[key]["choices"]):
-                    raise ValueError("Invalid answer choice.")
+            selected = {}
+            for key, question in bank.items():
+                value = answers.get(key)
+                if 'correctAnswers' in question:
+                    if value is None:
+                        value = []
+                    if (not isinstance(value, list) or
+                            any(not isinstance(v, str) or v not in question['choices'] for v in value) or
+                            len(value) != len(set(value)) or
+                            (question['questionType'] == 'single' and len(value) > 1)):
+                        raise ValueError("Invalid answer choices.")
+                    selected[key] = sorted(value)
+                else:
+                    if value is not None and (not isinstance(value, str) or value not in question['choices']):
+                        raise ValueError("Invalid answer choice.")
+                    selected[key] = value
             domains = {}
+            review = []
             score = 0
             for key, question in bank.items():
-                correct = answers.get(key) == question["correctChoice"]
+                correct = (set(selected[key]) == set(question['correctAnswers']) if 'correctAnswers' in question
+                           else selected[key] == question['correctChoice'])
                 score += correct
-                domain = domains.setdefault(question["domain"], {"domain": question["domain"], "correct": 0, "total": 0})
-                domain["total"] += 1
-                domain["correct"] += correct
+                domain = domains.setdefault(question['domain'], {'domain': question['domain'], 'correct': 0, 'total': 0})
+                domain['total'] += 1
+                domain['correct'] += correct
+                if metadata['kind'] == 'practice':
+                    review.append({'id': key, 'question': question['prompt'], 'choices': question['choices'],
+                                   'selectedAnswers': selected[key], 'correctAnswers': question['correctAnswers'],
+                                   'correct': correct, 'explanation': question.get('explanation', '')})
             for domain in domains.values():
-                domain["pct"] = int(domain["correct"] / domain["total"] * 100 + .5)
+                domain['pct'] = int(domain['correct'] / domain['total'] * 100 + .5)
             finished = now()
             receipt = {
-                "schemaVersion": 1, "attemptId": attempt_id,
-                "quizTitle": "CPACC Accessible Practice Quiz",
-                "quizVersion": hashlib.sha256(json.dumps(bank, sort_keys=True).encode()).hexdigest()[:16],
-                "student": json.loads(row[0]), "startedAt": row[1], "completedAt": finished,
-                "durationSeconds": max(0, int((datetime.fromisoformat(finished) - datetime.fromisoformat(row[1])).total_seconds())),
-                "correct": score, "total": len(bank), "percent": round(score / len(bank) * 100, 2),
-                "passPercent": row[3], "passed": score * 100 >= row[3] * len(bank),
-                "unanswered": sum(answers.get(key) is None for key in bank),
-                "domains": sorted(domains.values(), key=lambda item: item["domain"]),
-                "answers": {key: answers.get(key) for key in bank}, "notice": NOTICE,
-                "verificationPath": f"/receipts/{attempt_id}",
+                'schemaVersion': 2 if modern else 1, 'attemptId': attempt_id,
+                'quizId': metadata['id'], 'quizTitle': metadata['title'],
+                'quizKind': metadata['kind'], 'quizCategory': metadata['category'],
+                'quizVersion': version(snapshot), 'student': json.loads(row[0]),
+                'startedAt': row[1], 'completedAt': finished,
+                'durationSeconds': max(0, int((datetime.fromisoformat(finished) - datetime.fromisoformat(row[1])).total_seconds())),
+                'correct': score, 'total': len(bank), 'percent': round(score / len(bank) * 100, 2),
+                'passPercent': row[3], 'passed': score * 100 >= row[3] * len(bank),
+                'unanswered': sum(not value for value in selected.values()),
+                'domains': sorted(domains.values(), key=lambda item: item['domain']),
+                'answers': selected, 'notice': NOTICE, 'verificationPath': f'/receipts/{attempt_id}',
             }
-            db.execute("UPDATE attempts SET receipt = ? WHERE id = ?", (json.dumps(receipt), attempt_id))
+            if review:
+                receipt['review'] = review
+            db.execute('UPDATE attempts SET receipt = ? WHERE id = ?', (json.dumps(receipt), attempt_id))
             return receipt
 
     def receipt(self, attempt_id):
@@ -154,7 +189,7 @@ class RecordStore:
 
 def receipt_page(record):
     escape = lambda value: html.escape(str(value))
-    pairs = [("Student", record["student"]["name"]), ("Student ID", record["student"]["studentId"]),
+    pairs = [("Quiz", record.get("quizTitle", "CPACC Accessible Practice Quiz")), ("Quiz type", record.get("quizKind", "final")), ("Student", record["student"]["name"]), ("Student ID", record["student"]["studentId"]),
              ("Result", "PASS" if record["passed"] else "FAIL"),
              ("Score", f"{record['correct']} / {record['total']} ({record['percent']}%)"),
              ("Passing threshold", f"{record['passPercent']}%"), ("Started (UTC)", record["startedAt"]),

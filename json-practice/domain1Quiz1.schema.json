@@ -42,7 +42,7 @@
                                                        "properties":  {
                                                                           "id":  {
                                                                                      "type":  "string",
-                                                                                     "pattern":  "^d\\\\d+q\\\\d+$"
+                                                                                     "pattern":  "^d[0-9]+q[0-9]+$"
                                                                                  },
                                                                           "domain":  {
                                                                                          "type":  "string"

@@ -25,11 +25,11 @@
 <div class="table-scroll" role="region" aria-label="Student grades table" tabindex="0">
 <table>
   <caption>Saved quiz attempts, newest completion first. Dates are UTC.</caption>
-  <thead><tr><th scope="col">Student</th><th scope="col">Student ID</th><th scope="col">Result</th><th scope="col">Score</th><th scope="col">Completed (UTC)</th><th scope="col">Details</th></tr></thead>
+  <thead><tr><th scope="col">Student</th><th scope="col">Student ID</th><th scope="col">Quiz</th><th scope="col">Result</th><th scope="col">Score</th><th scope="col">Completed (UTC)</th><th scope="col">Details</th></tr></thead>
   <tbody>{% for record in records %}
     <tr>
       <th scope="row">{{ record.student.name }}</th>
-      <td>{{ record.student.studentId }}</td>
+      <td>{{ record.student.studentId }}</td><td>{{ record.quizTitle }} ({{ record.get("quizKind", "final") }})</td>
       <td>{{ 'PASS' if record.passed else 'FAIL' }}</td>
       <td>{{ record.correct }}/{{ record.total }} ({{ record.percent }}%)</td>
       <td><time datetime="{{ record.completedAt }}">{{ record.completedAt[:19] | replace('T', ' ') }}</time></td>

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "domain1Quiz1",
+    "title": "Domain 1 Practice Quiz",
+    "category": "domain-1",
+    "kind": "practice",
+    "file": "domain1Quiz1.json"
+  },
+  {
+    "id": "domain2Quiz1",
+    "title": "Domain 2 Practice Quiz",
+    "category": "domain-2",
+    "kind": "practice",
+    "file": "domain2Quiz1.json"
+  }
+]

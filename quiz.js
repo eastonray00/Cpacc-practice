@@ -1,5 +1,7 @@
 // The server grades answers and owns the saved completion record.
 const quizState = { questions: [], currentIndex: 0, phase: 'loading', attempt: null, answers: null };
+const quizId = document.body.dataset.quizId || 'cpacc-final';
+const pendingKey = 'cpacc.pending.v2.' + quizId;
 const el = id => document.getElementById(id);
 const status = message => { el('saveStatus').textContent = message; };
 
@@ -34,6 +36,7 @@ function updateControls() {
 }
 
 function renderQuestion() {
+  el('questionProgress').textContent = 'Question ' + (quizState.currentIndex + 1) + ' of ' + quizState.questions.length;
   quizState.questions.forEach((fs, idx) => { fs.style.display = idx === quizState.currentIndex ? 'block' : 'none'; });
   el('prevBtn').textContent = 'Previous (Alt+Shift+P)';
   el('nextBtn').textContent = quizState.currentIndex === quizState.questions.length - 1 ? 'Submit (Alt+Shift+N)' : 'Next (Alt+Shift+N)';
@@ -69,9 +72,10 @@ function renderDomainBreakdown(rows) {
 
 function showReceipt(receipt) {
   quizState.phase = 'complete';
-  try { sessionStorage.removeItem('cpacc.pending.v1'); } catch { /* optional cache */ }
+  renderReview(receipt.review || []);
+  try { sessionStorage.removeItem(pendingKey); if (quizId === 'cpacc-final') sessionStorage.removeItem('cpacc.pending.v1'); } catch { /* optional cache */ }
   el('resultText').textContent = `${receipt.passed ? 'PASS' : 'FAIL'} — You got ${receipt.correct} out of ${receipt.total} correct (${receipt.percent}%). Passing threshold: ${receipt.passPercent}%.`;
-  el('recordDetails').textContent = `Student: ${receipt.student.name} • ID: ${receipt.student.studentId} • Completed: ${new Date(receipt.completedAt).toLocaleString()} • Record: ${receipt.attemptId}`;
+  el('recordDetails').textContent = receipt.quizTitle + ' (' + (receipt.quizKind || 'final') + ') • ' + `Student: ${receipt.student.name} • ID: ${receipt.student.studentId} • Completed: ${new Date(receipt.completedAt).toLocaleString()} • Record: ${receipt.attemptId}`;
   el('receiptLink').href = receipt.verificationPath;
   el('downloadLink').href = `${receipt.verificationPath}.json`;
   el('savedRecord').hidden = false;
@@ -104,9 +108,9 @@ function submitQuiz() {
   const unanswered = quizState.questions.filter(fs => !fs.querySelector('input:checked')).length;
   if (!window.confirm(`Submit your answers now? ${unanswered} unanswered question(s) will count as incorrect. You will not be able to change your answers.`)) return;
   stopTimer();
-  quizState.answers = Object.fromEntries(quizState.questions.map(fs => [fs.id, fs.querySelector('input:checked')?.id || null]));
+  quizState.answers = Object.fromEntries(quizState.questions.map(fs => [fs.id, fs.dataset.answerFormat === 'array' ? Array.from(fs.querySelectorAll('input:checked'), input => input.value) : fs.querySelector('input:checked')?.value || null]));
   try {
-    sessionStorage.setItem('cpacc.pending.v1', JSON.stringify({ attempt: quizState.attempt, answers: quizState.answers }));
+    sessionStorage.setItem(pendingKey, JSON.stringify({ attempt: quizState.attempt, answers: quizState.answers }));
   } catch { /* Server saving still works when browser storage is unavailable. */ }
   quizState.questions.forEach(fs => {
     fs.style.display = 'none';
@@ -126,7 +130,8 @@ async function startQuiz() {
   updateControls();
   status('Creating your attempt…');
   try {
-    quizState.attempt = await request('/api/attempts', { student });
+    quizState.attempt = await request('/api/attempts', { student, quizId });
+    buildQuestions(quizState.attempt.questions);
     quizState.phase = 'active';
     quizState.answers = null;
     quizState.currentIndex = 0;
@@ -140,6 +145,7 @@ async function startQuiz() {
     quizState.questions.forEach(fs => fs.querySelectorAll('input').forEach(input => { input.disabled = false; input.checked = false; }));
     el('resultText').textContent = '';
     el('savedRecord').hidden = true;
+    renderReview([]);
     el('domainBreakdown').replaceChildren();
     el('domainToggleBtn').disabled = true;
     setDomainBreakdownState(false);
@@ -179,13 +185,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
   try {
-    const config = await request('/api/config');
+    const config = await request('/api/config?quizId=' + encodeURIComponent(quizId));
     el('passingPolicy').textContent = `Passing threshold: ${config.passPercent}%. Unanswered questions count as incorrect. The 120-minute timer is a practice aid; it does not automatically submit the quiz.`;
     quizState.phase = 'ready';
     status('Ready. Enter your student details, then start the quiz.');
     try {
-      const pending = JSON.parse(sessionStorage.getItem('cpacc.pending.v1'));
-      if (pending?.attempt?.attemptId && pending.answers) {
+      const pending = JSON.parse(sessionStorage.getItem(pendingKey) || (quizId === 'cpacc-final' ? sessionStorage.getItem('cpacc.pending.v1') : null));
+      if (pending?.attempt?.attemptId && pending.answers && (!pending.attempt.quizId || pending.attempt.quizId === quizId)) {
         quizState.attempt = pending.attempt;
         quizState.answers = pending.answers;
         quizState.phase = 'save-failed';
@@ -193,7 +199,65 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     } catch { /* Storage is optional. */ }
   } catch {
-    status('Recording server unavailable. Run python server.py in the project folder, then open http://127.0.0.1:8000. If the server is already running, restore the connection and reload this page.');
+    status('Recording server unavailable. Please check your connection and reload this page, or contact your instructor.');
   }
   updateControls();
+});
+
+function buildQuestions(questions) {
+  const fieldsets = questions.map(question => {
+    const fs = document.createElement('fieldset');
+    fs.id = question.id;
+    fs.dataset.domain = question.domain;
+    fs.dataset.answerFormat = question.answerFormat;
+    const legend = document.createElement('legend');
+    legend.textContent = question.question;
+    fs.appendChild(legend);
+    if (question.questionType === 'multi') {
+      const hint = document.createElement('p');
+      hint.id = question.id + '-hint';
+      hint.textContent = 'Select all that apply. All correct choices and no incorrect choices are required for credit.';
+      fs.setAttribute('aria-describedby', hint.id);
+      fs.appendChild(hint);
+    }
+    question.choices.forEach((choice, index) => {
+      const input = document.createElement('input');
+      input.id = fs.dataset.answerFormat === 'legacy' ? choice.id : question.id + '_opt' + index;
+      input.name = question.id;
+      input.value = choice.id;
+      input.type = question.questionType === 'multi' ? 'checkbox' : 'radio';
+      const label = document.createElement('label');
+      label.htmlFor = input.id;
+      label.append(input, document.createTextNode(' ' + choice.text));
+      fs.append(label, document.createElement('br'));
+    });
+    fs.style.display = 'none';
+    return fs;
+  });
+  el('quizContainer').replaceChildren(...fieldsets);
+}
+
+function renderReview(questions) {
+  const reviews = questions.map(question => {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = (question.correct ? 'Correct: ' : 'Incorrect: ') + question.question;
+    const selected = document.createElement('p');
+    selected.textContent = 'Your answer: ' + (question.selectedAnswers.map(id => question.choices[id]).join('; ') || 'Unanswered');
+    const correct = document.createElement('p');
+    correct.textContent = 'Correct answer: ' + question.correctAnswers.map(id => question.choices[id]).join('; ');
+    const explanation = document.createElement('p');
+    explanation.textContent = question.explanation;
+    details.append(summary, selected, correct, explanation);
+    return details;
+  });
+  el('reviewQuestions').replaceChildren(...reviews);
+  el('answerReview').hidden = reviews.length === 0;
+}
+
+window.addEventListener('beforeunload', event => {
+  if (['active', 'starting'].includes(quizState.phase)) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
 });

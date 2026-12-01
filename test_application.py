@@ -118,6 +118,7 @@ class ApplicationTest(unittest.TestCase):
 
     def test_public_origin_behind_hosting_proxy(self):
         public = 'https://deservedly-astounded-treasure.w3spaces.com'
+        self.app.config['PUBLIC_ORIGIN'] = public
         body = {'student': {'name': 'Proxy test', 'studentId': 'TEST'}}
         response = self.client.post('/api/attempts', base_url='http://internal-proxy:3000', json=body, headers={'Origin': public})
         self.assertEqual(response.status_code, 201)

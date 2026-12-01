@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{{ quiz.title }}</title>
+<link href="/CPACC_Quiz.css" rel="stylesheet"/>
+</head>
+<body data-quiz-id="{{ quiz.id }}"><main>
+<h1>{{ quiz.title }}</h1>
+<p><a href="/">Choose another quiz</a> | <a href="/instructor">Instructor sign in</a></p>
+<p>Complete this practice quiz to receive a saved pass or fail record. Student identity is self-reported; this is not an official CPACC certification.</p>
+<p id="passingPolicy">Loading the passing threshold…</p>
+<form id="setupForm">
+<fieldset id="studentDetails"><legend>Student details</legend>
+<label for="studentName">Full name (required)</label>
+<input id="studentName" name="studentName" autocomplete="name" maxlength="150" required/>
+<label for="studentId">Student ID or email (required)</label>
+<input id="studentId" name="studentId" maxlength="150" required/>
+<p>Your details and answers are saved on the quiz server. Anyone with your receipt link can view the result. Share it only with the intended reviewer.</p>
+</fieldset>
+<label><input id="shuffleMode" type="checkbox"/> Shuffle questions</label></form>
+<p id="timerDisplay" role="timer">Click start to begin the quiz.</p>
+<button id="startBtn" type="button" disabled>Start Quiz</button>
+<p id="saveStatus" role="status" aria-live="polite">Connecting to the recording server…</p>
+<noscript>JavaScript is required to take this quiz and save a result.</noscript>
+<h2>Quiz questions</h2><p id="questionProgress" aria-live="polite"></p>
+<form id="quizForm">
+<div id="quizContainer"></div>
+<div id="navButtons">
+<button disabled="" id="prevBtn" type="button">Previous</button>
+<button id="nextBtn" type="button" disabled>Next</button>
+</div>
+ <button id="submitBtn" type="button" disabled>Submit</button>
+ <button id="retryBtn" type="button" disabled>Start another attempt</button>
+<!-- Toggle button: native <button> for correct semantics and keyboard support -->
+<button
+  id="domainToggleBtn"
+  type="button" disabled
+  aria-controls="domainBreakdown"
+  aria-expanded="false"
+  data-label-show="Show domain breakdown"
+  data-label-hide="Hide domain breakdown">
+  Show domain breakdown
+</button>
+</form>
+
+<p aria-live="polite" class="result" id="resultText" tabindex="-1"></p><div id="domainBreakdown" ></div>
+<button id="saveRetryBtn" type="button" hidden>Retry saving</button>
+<section id="savedRecord" aria-labelledby="recordHeading" hidden>
+<h2 id="recordHeading">Saved completion record</h2>
+<p id="recordDetails"></p>
+<p><a id="receiptLink" target="_blank" rel="noopener">View or print receipt (opens a new tab)</a></p>
+<p><a id="downloadLink" download>Download result as JSON</a></p>
+<p>Save your receipt before starting another attempt. The server keeps all completed attempts.</p>
+</section>
+
+<script defer="" src="/quiz.js"></script>
+<script defer="" src="/timer.js"></script>
+<section id="answerReview" hidden aria-labelledby="reviewHeading"><h2 id="reviewHeading">Practice answer review</h2><p>Review the answers and explanations after your result has been saved.</p><div id="reviewQuestions"></div></section></main></body>
+</html>

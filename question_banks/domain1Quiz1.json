@@ -1,0 +1,1452 @@
+{
+    "quizId":  "domain1Quiz1",
+    "domain":  "Domain 1",
+    "sourceFile":  "domain1Quiz1_refactored.csv",
+    "questionCount":  50,
+    "questions":  [
+                      {
+                          "id":  "d1q001",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which of the following best reflects the social model of disability?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "A person with a hearing impairment cannot attend concerts due to their condition."
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "A student who uses a wheelchair cannot attend class because the elevator is broken."
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "A person with dyslexia requires medication to function in the workplace."
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "A blind person cannot read print because of a medical diagnosis."
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Broken elevator as the barrier"
+                      },
+                      {
+                          "id":  "d1q002",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "The medical model of disability emphasizes removing environmental and societal barriers to participation.",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "True."
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "FALSE"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Medical model = “Fix the person.”"
+                      },
+                      {
+                          "id":  "d1q003",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which of the following are core elements of accessibility? (Select all that apply)",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Usability by people with a broad range of abilities"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Equivalent access without the need for specialized assistive technology"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Content that is understandable, perceivable, and operable"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Legal compliance with anti-discrimination laws"
+                                          },
+                                          {
+                                              "id":  "E",
+                                              "text":  "Functionality that supports alternative input and output methods"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "A",
+                                                 "C",
+                                                 "E"
+                                             ],
+                          "questionType":  "multi",
+                          "explanation":  "Usability , functionality, and understandability of content are all related to accessibility."
+                      },
+                      {
+                          "id":  "d1q004",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which of the following statements best aligns with the functional solutions model?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Disability is a fixed trait that must be cured through medicine."
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Technology and tools should be used to help individuals overcome challenges in specific contexts."
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "All environments should be universally accessible to eliminate the concept of disability."
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Society must adapt to people’s needs regardless of cost."
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Tech/tools to help people overcome challenges"
+                      },
+                      {
+                          "id":  "d1q005",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Universal design assumes that separate accommodations are required for people with disabilities in most scenarios.",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "True."
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "FALSE"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "UD is the “bake it in” philosophy. It assumes you shouldn’t need separate setups unless necessary."
+                      },
+                      {
+                          "id":  "d1q006",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which of the following are true about the interaction model of disability? (Select all that apply)",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "It combines elements from both the medical and social models."
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "It emphasizes that disability results from the interaction between the individual and the environment."
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "It focuses exclusively on physical disabilities."
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "It supports the idea that disability is dynamic, not static."
+                                          },
+                                          {
+                                              "id":  "E",
+                                              "text":  "It sees assistive technology as a cure."
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "A",
+                                                 "B",
+                                                 "D"
+                                             ],
+                          "questionType":  "multi",
+                          "explanation":  "This model of disability takes a dynamic view of disability including combined elements from both the medical and social modelsand the interaction between the disabled individual and their environment."
+                      },
+                      {
+                          "id":  "d1q007",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which of the following most accurately describes the goal of accessibility?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "To meet WCAG guidelines as closely as possible"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "To make digital environments visually appealing for all users"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "To create equivalent user experiences for people of all abilities"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "To ensure products work with all screen sizes and device types"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Equivalent experience for all abilities"
+                      },
+                      {
+                          "id":  "d1q008",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "People with the same medical diagnosis will always have the same accessibility needs.",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "True."
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "FALSE"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "People with the same label can vary wildly in needs. Two blind users may prefer totally different tech stacks."
+                      },
+                      {
+                          "id":  "d1q009",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which of the following statements about inclusive design are true? (Select all that apply)",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "It is a one-time process done during early design phases"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "It involves creating products that are usable by as many people as possible"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "It values user feedback from people with disabilities"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "It replaces the need for accessibility standards"
+                                          },
+                                          {
+                                              "id":  "E",
+                                              "text":  "It benefits a broad range of users, not just those with disabilities"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B",
+                                                 "C",
+                                                 "E"
+                                             ],
+                          "questionType":  "multi",
+                          "explanation":  "It doesn\u0027t replace accessibility, it enhances it."
+                      },
+                      {
+                          "id":  "d1q010",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which of the following best illustrates the difference between accessibility and usability?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Accessibility is optional, while usability is legally required"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Usability focuses on screen readers, while accessibility does not"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Accessibility is about making a system usable by people with disabilities, usability is about effectiveness and satisfaction for all"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Usability only applies to mobile apps"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Accessibility = usable by PWD; Usability = effectiveness/satisfaction for all"
+                      },
+                      {
+                          "id":  "d1q011",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A person with an auditory processing disorder finds it difficult to understand spoken instructions in a classroom. This is an example of a:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Technological barrier"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Learning disability"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Physical impairment"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Visual limitation"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Auditory processing disorder is a learning disability that affects how the brain processes spoken language, despite normal hearing."
+                      },
+                      {
+                          "id":  "d1q012",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which model of disability would most support a policy that funds assistive devices for personal independence?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Charity Model"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Medical Model"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Functional Solutions Model"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Social Identity Model"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The Functional Solutions Model focuses on practical tools and interventions to support individuals in overcoming impairments, such as"
+                      },
+                      {
+                          "id":  "d1q013",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "According to global disability data, approximately how many people worldwide live with a disability?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "400 million"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Over 1 billion"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "250 million"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "800 million"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The World Health Organization reports that over 1 billion people, or roughly 15–16% of the global population, live with a disability."
+                      },
+                      {
+                          "id":  "d1q014",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A student with dyscalculia will most likely struggle with:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Writing coherent essays"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Reading comprehension"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Basic arithmetic and numerical reasoning"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Auditory discrimination"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Dyscalculia is a learning disability that affects the ability to understand and manipulate numbers and perform mathematical operations."
+                      },
+                      {
+                          "id":  "d1q015",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which disability model views disability as a natural part of identity and culture, such as in Deaf culture?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Medical Model"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Social Model"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Social Identity or Cultural Affiliation Model"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Biopsychosocial Model"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The Social Identity or Cultural Affiliation Model sees disability as a community or cultural identity, such as Deafness, rather than a deficit."
+                      },
+                      {
+                          "id":  "d1q016",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A website that works with a screen reader but has confusing navigation and labeling is an example of:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Technological inaccessibility"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Poor usability despite technical accessibility"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Total compliance with WCAG"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "An attitudinal barrier"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Usability refers to how easy and effective a system is to use. A site may be technically accessible but difficult to use in practice."
+                      },
+                      {
+                          "id":  "d1q017",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "What is the main limitation of the Medical Model of disability?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "It focuses only on cultural narratives"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "It ignores personal impairments"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "It overlooks social and environmental barriers"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "It promotes universal design"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The Medical Model treats disability as a problem within the person, failing to recognize external barriers that disable individuals."
+                      },
+                      {
+                          "id":  "d1q018",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which assistive technology is most appropriate for a user with dysgraphia?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Speech-to-text software"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Screen magnifier"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Braille embosser"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Tactile maps"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "A"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Speech-to-text tools support individuals with dysgraphia, who have difficulty expressing ideas through writing."
+                      },
+                      {
+                          "id":  "d1q019",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "What is a functional limitation of someone with aphasia?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Inability to hear instructions"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Difficulty forming coherent spoken or written language"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Impaired limb movement"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Inability to see fine details"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Aphasia affects language expression and comprehension, often after brain injury, even though cognition may remain intact."
+                      },
+                      {
+                          "id":  "d1q020",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which disability model most aligns with budgetary analysis and workforce participation concerns?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Social Identity Model"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Economic Model"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Social Model"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Biopsychosocial Model"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The Economic Model focuses on the financial implications of disability, such as productivity, healthcare costs, and benefits."
+                      },
+                      {
+                          "id":  "d1q021",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A person with low vision using a screen reader is still unable to complete an online application due to unlabeled buttons. This is a:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Functional limitation"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Technological barrier"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Personal preference"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Cultural misunderstanding"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "This is a technological barrier—the system lacks proper code to interact with assistive tech like screen readers."
+                      },
+                      {
+                          "id":  "d1q022",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which model of disability incorporates both physical impairments and social factors in understanding disability?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Social Identity Model"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Biopsychosocial Model"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Charity Model"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Economic Model"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The Biopsychosocial Model blends biological, psychological, and social factors to understand disability comprehensively."
+                      },
+                      {
+                          "id":  "d1q023",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which of the following is true about dyslexia?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "It results from visual impairment"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "It affects number comprehension"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "It impacts reading and spelling due to language processing issues"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "It can be cured with medication"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Dyslexia is a language-based learning disability that affects reading, decoding, and spelling due to how the brain processes language."
+                      },
+                      {
+                          "id":  "d1q024",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which global trend is contributing to the rise in disability prevalence?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Reduced access to technology"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Decreased health care spending"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Aging populations and chronic diseases"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Lower birth rates"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Longer life expectancy and higher rates of chronic illness are increasing global disability prevalence."
+                      },
+                      {
+                          "id":  "d1q025",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A student with dysgraphia is graded down for messy handwriting despite clear verbal responses. This reflects a failure to:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Accommodate learning styles"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Provide auditory input"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Acknowledge visual impairment"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Apply universal design"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "A"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "This shows a failure to accommodate learning disabilities—the assessment method discriminates against students with writing impairments."
+                      },
+                      {
+                          "id":  "d1q026",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "What kind of disability would a cochlear implant be used to address?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Cognitive disability"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Neurological disorder"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Hearing impairment"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Motor coordination disorder"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Cochlear implants are designed to restore hearing function in individuals with severe or profound hearing loss."
+                      },
+                      {
+                          "id":  "d1q027",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "An inaccessible bus system that prevents wheelchair users from boarding independently is an example of:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "A personal limitation"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "An attitudinal bias"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "A physical or environmental barrier"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "A functional solution"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "This is a physical/environmental barrier that limits equal access to public transportation."
+                      },
+                      {
+                          "id":  "d1q028",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Why might someone with dyscalculia struggle in everyday tasks?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "They can’t speak clearly"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "They lack interest in academics"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "They have difficulty managing time, counting change, or reading clocks"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "They are visually impaired"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Dyscalculia impacts math-related functioning, which includes money handling and time management."
+                      },
+                      {
+                          "id":  "d1q029",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "What is a key limitation of the Charity Model of disability?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "It focuses too much on cultural identity"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "It emphasizes justice and rights"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "It treats disabled people as passive recipients of help"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "It prioritizes environmental barriers"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The Charity Model portrays people with disabilities as needing pity, reinforcing dependency and reducing autonomy."
+                      },
+                      {
+                          "id":  "d1q030",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A blind person navigating independently with a white cane is practicing:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Self-advocacy"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Functional limitation"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Use of a mobility aid"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Cognitive adaptation"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The white cane is a form of assistive technology that supports independent mobility."
+                      },
+                      {
+                          "id":  "d1q031",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A child with autism is overwhelmed by loud school assemblies and bright lighting. These reactions are primarily the result of:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Attitudinal bias"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Sensory processing challenges"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Physical disability"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Visual impairment"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Many individuals on the autism spectrum experience sensory sensitivities, especially to light and sound, which affect their ability to function in certain environments."
+                      },
+                      {
+                          "id":  "d1q032",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "An individual with dyslexia is able to complete tasks independently when given audio formats instead of printed text. This demonstrates:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Visual impairment"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "The use of assistive tech to bypass a cognitive barrier"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Inadequate system design"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Economic limitations"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Audio formats help users with dyslexia process content more efficiently, reducing the cognitive strain of decoding written language."
+                      },
+                      {
+                          "id":  "d1q033",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A person with multiple sclerosis uses a voice-controlled smart home system to control lights and doors. What model of disability is best reflected?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Medical Model"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Social Model"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Functional Solutions Model"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Charity Model"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The Functional Solutions Model focuses on adaptive tools—like voice tech—to reduce the impact of impairments and restore function."
+                      },
+                      {
+                          "id":  "d1q034",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which barrier type is most responsible when hiring managers assume that people with intellectual disabilities cannot handle professional responsibilities?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Technological"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Environmental"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Attitudinal"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Institutional"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Stereotypes and assumptions create attitudinal barriers, limiting opportunity regardless of actual capability."
+                      },
+                      {
+                          "id":  "d1q035",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "What does the Social Model argue is the true source of disability?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "An individual’s diagnosis"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Cultural beliefs and religious norms"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Society’s failure to accommodate differences"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "The cost of healthcare"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The Social Model views disability as a product of external barriers, not internal impairments."
+                      },
+                      {
+                          "id":  "d1q036",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which type of assistive technology might benefit a person with dyscalculia in a workplace?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Braille display"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Digital calculator with voice output"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Audio amplifier"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Magnification lens"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "A talking calculator or math-specific voice app supports individuals with dyscalculia by easing the processing of numbers."
+                      },
+                      {
+                          "id":  "d1q037",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Inaccessibility in healthcare services is a major issue for people with disabilities because:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Healthcare systems always prioritize profit"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Many facilities lack appropriate equipment, communication access, or trained staff"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "People with disabilities avoid healthcare by choice"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Most medical facilities are not technologically advanced"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Many systems fail to provide accessible care, including communication methods, diagnostic tools, and attitude training."
+                      },
+                      {
+                          "id":  "d1q038",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A person with cerebral palsy needs more time to complete a digital form due to motor limitations. What accommodation would address this?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "High contrast display"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Keyboard-only navigation"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Extended time for input"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Audio description"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Extended time is a common, effective accommodation for individuals with motor impairments who type or interact more slowly."
+                      },
+                      {
+                          "id":  "d1q039",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "What differentiates the Biopsychosocial Model from the Medical and Social Models alone?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "It eliminates the need for intervention"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "It focuses solely on social context"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "It balances physical impairments and social environment"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "It rejects assistive technology"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The Biopsychosocial Model integrates biological, psychological, and social factors, acknowledging the complex causes of disability."
+                      },
+                      {
+                          "id":  "d1q040",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A student with dysgraphia is forced to complete handwritten essays for timed exams. This practice most clearly reflects:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "The use of AT"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "A physical barrier"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "An attitudinal and institutional barrier"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Cultural accommodation"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "When institutions fail to adjust standardized methods, it creates attitudinal and systemic exclusion for students with learning disabilities."
+                      },
+                      {
+                          "id":  "d1q041",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which assistive technology would best help a person with aphasia express themselves?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Screen reader"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Speech-generating device"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Audio transcription app"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Tactile display"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "For individuals who struggle to speak, a speech-generating device (SGD) provides a vital means of verbal communication."
+                      },
+                      {
+                          "id":  "d1q042",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "What percentage of people with disabilities globally live in low- and middle-income countries?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "About 10%"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "35%"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Over 80%"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Less than 50%"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Over 80% of disabled individuals live in low- and middle-income countries, where access to services is severely limited."
+                      },
+                      {
+                          "id":  "d1q043",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "A child with an intellectual disability is denied admission to a public school despite meeting age and residency requirements. This reflects a:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Functional limitation"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Technological barrier"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Rights violation and systemic barrier"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Temporary accessibility issue"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Exclusion based on disability, despite meeting legal criteria, is a rights violation rooted in institutional discrimination."
+                      },
+                      {
+                          "id":  "d1q044",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which disability type involves challenges with self-regulation, communication, and social interaction, often in non-obvious ways?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Visual"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Physical"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Autism spectrum disorder"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Intellectual disability"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Autism includes varied challenges in social cues, routines, and sensory regulation, and is often not visible externally."
+                      },
+                      {
+                          "id":  "d1q045",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "What is the best way to describe assistive technology for cognitive disabilities like memory impairment?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Expensive and difficult to use"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Only helpful for physical disabilities"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Tools like reminder apps and visual schedules that aid daily function"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Limited to institutional settings"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Cognitive AT includes timers, apps, and organizers that help users with memory, attention, or executive functioning."
+                      },
+                      {
+                          "id":  "d1q046",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which disability model most directly supports the use of community-driven advocacy and policy change?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Charity Model"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Economic Model"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Social Model"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Functional Solutions Model"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "The Social Model leads to advocacy movements that seek to change laws, environments, and attitudes."
+                      },
+                      {
+                          "id":  "d1q047",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which term refers to how a disability limits performance in specific activities or contexts?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Cultural identity"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Functional limitation"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Diagnosis"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Comorbidity"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Functional limitation is about how a disability affects specific tasks, like walking, speaking, or focusing."
+                      },
+                      {
+                          "id":  "d1q048",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "The emotional impact of long-term exclusion from public life often results in:",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Improved resilience"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Stronger community bonds"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Internalized stigma and mental health challenges"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Reduced risk of discrimination"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Being excluded leads many individuals to internalize negative messages, contributing to depression, anxiety, and isolation."
+                      },
+                      {
+                          "id":  "d1q049",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "Which of the following is most likely to affect someone with dysgraphia during testing?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Difficulty remembering verbal information"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "Inability to sit still"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "Struggling to put thoughts into writing"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "Reversing numbers and symbols"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "C"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Dysgraphia causes difficulty in written expression, even when the individual knows the content."
+                      },
+                      {
+                          "id":  "d1q050",
+                          "domain":  "Domain 1",
+                          "sourceSheet":  "domain1Quiz1",
+                          "question":  "What does it mean for a person to have an invisible disability?",
+                          "choices":  [
+                                          {
+                                              "id":  "A",
+                                              "text":  "Their disability cannot be diagnosed"
+                                          },
+                                          {
+                                              "id":  "B",
+                                              "text":  "They experience barriers that are not visible to others"
+                                          },
+                                          {
+                                              "id":  "C",
+                                              "text":  "They are exempt from ADA protections"
+                                          },
+                                          {
+                                              "id":  "D",
+                                              "text":  "They do not use assistive technology"
+                                          }
+                                      ],
+                          "correctAnswers":  [
+                                                 "B"
+                                             ],
+                          "questionType":  "single",
+                          "explanation":  "Invisible disabilities (e.g., dyslexia, PTSD, aphasia) are not apparent but still cause real challenges, often misunderstood or dismissed by others."
+                      }
+                  ]
+}
