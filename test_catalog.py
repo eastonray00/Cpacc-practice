@@ -15,7 +15,7 @@ class CatalogTest(unittest.TestCase):
         self.client = self.app.test_client()
         self.store = self.app.extensions['records']
         self.quizzes = self.app.extensions['quizzes']
-        self.data = json.loads((ROOT / 'question_banks/domain1Quiz1.json').read_text())
+        self.data = json.loads((ROOT / 'question_banks/domain1Quiz1.json').read_text(encoding='utf-8'))
 
     def tearDown(self):
         self.temp.cleanup()
