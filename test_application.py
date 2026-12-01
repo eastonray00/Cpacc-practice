@@ -108,7 +108,8 @@ class ApplicationTest(unittest.TestCase):
         self.assertEqual(self.store.receipt(saved['attemptId']), saved)
 
     def test_no_sandbox_routes_and_bad_api_requests(self):
-        self.assertEqual(self.client.post('/reset').status_code, 404)
+        self.assertEqual(self.client.get('/reset').status_code, 404)
+        self.assertEqual(self.client.post('/reset').status_code, 405)
         self.assertEqual(self.client.post('/', data={'statement': 'DELETE FROM attempts'}).status_code, 405)
         self.assertEqual(self.client.post('/api/attempts', json=[], headers={'Origin': 'https://evil.example'}).status_code, 403)
         self.assertEqual(self.client.post('/api/attempts', json=[]).status_code, 400)
