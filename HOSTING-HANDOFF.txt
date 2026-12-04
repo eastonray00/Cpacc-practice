@@ -1,0 +1,103 @@
+CPACC PRACTICE — MOVING THE APPLICATION TO ANOTHER HOST
+========================================================
+
+For the person maintaining the quiz and instructor gradebook.
+Applies to the Flask and SQLite version on the cloud-development branch.
+
+A deployment brings the application files to a host. A migration also
+brings the live database and recreates the host settings. To move the same
+gradebook, plan for all three. A fresh deployment can show the quizzes
+even when it is using a new, empty database.
+
+WHAT COMES WITH THE APPLICATION FILES
+
+- The Flask application, quiz pages and scripts, instructor screens,
+  grading rules, quiz catalog, and question banks come from the repository.
+  The GitHub checkout is the source for those files. Use the corresponding
+  release or commit when preparing the new host. Older releases may be
+  unable to finish attempts created with a newer question snapshot format.
+- The W3Schools upload ZIP contains a selected set of source files. It
+  excludes the live database and secrets. For another host, start from
+  the repository unless that host also needs the W3Schools package layout.
+- Install the dependencies from requirements.txt on the new host. Recreate
+  the Python environment there. The local .venv belongs to the machine
+  where it was built.
+
+WHAT COMES WITH A FULL BACKUP OF THE LIVE DATABASE
+
+- Student names and IDs, completed and unfinished server-side attempts,
+  scores, saved answers, question snapshots, and receipt IDs.
+- The instructor username and salted password hash. After a full restore,
+  the existing instructor can use the same credentials. The app supports
+  one instructor account per database. Running manage.py set-instructor
+  again replaces that login and revokes its existing sessions.
+- Database-backed settings, including the app's generated session-signing
+  key. If the host supplies SECRET_KEY, that external value takes
+  precedence and has to be configured separately.
+
+Find the database that the running app actually uses. It is selected by
+SQLITE_PATH or defaults to w3s-dynamic-storage/database.db under the
+application folder. Older installations may have data/results.sqlite3.
+Confirm the file against known gradebook records before backing it up.
+Use SQLite's backup mechanism or a host backup that produces a consistent
+SQLite snapshot. Transfer and restore the backup through private storage.
+The database contains student records and authentication data.
+
+If the destination database already has real records, keep backups of
+both databases before deciding which one to use. The command below merges
+attempts into the configured destination, leaving its instructor account
+and settings in place. It skips identical records and rolls back the
+import if an attempt ID has different contents.
+
+    python manage.py import-records /private/path/to/source.sqlite3
+
+A gradebook CSV is a reporting export. Use SQLite for a restore or import.
+
+WHAT TO SET UP AGAIN ON THE NEW HOST
+
+- A supported Python runtime (3.10 or newer for this release), the process
+  start command, and HTTPS. The production WSGI entry point is app:app.
+  Use the host's required PORT and bind address when applicable.
+- A private, writable, persistent location for the restored database.
+  Set SQLITE_PATH to that file. Confirm its storage survives a restart
+  and a redeploy. The app can create an empty database if the configured
+  path points to a missing file.
+- PUBLIC_ORIGIN set to the exact public origin, for example
+  https://quiz.example.org. Include the scheme and any nonstandard port.
+  Leave off the path. This setting matters for browser submissions when
+  a hosting proxy rewrites the Host header.
+- Any externally supplied secrets, such as SECRET_KEY, from the old host's
+  secret store. Use a stable signing key across processes and restarts.
+  If you rotate the key, expect users to sign in again. Keep secrets and
+  the database out of GitHub and outside publicly served directories.
+- Any custom domain, DNS, TLS settings, and redirects. Students and
+  instructors may have bookmarked the old site. Restoring the database
+  preserves receipt paths such as /receipts/<id>. Existing links still
+  point to the old hostname, so keep the domain or arrange redirects
+  that preserve the full path. Tell instructors to sign in again at the
+  new address. Quiz answers still held in an open tab or its browser
+  storage stay with the old site.
+
+BEFORE SWITCHING STUDENTS TO THE NEW HOST
+
+1. Record the source release, active database path, public URL, startup
+   settings, and where the secrets are managed. Keep secret values in the
+   secret store. Make a backup and try restoring it on the new host.
+2. Check /api/config for the expected serverVersion. Sign in as instructor
+   and confirm that a known existing result appears and its receipt opens.
+   Verify a historical receipt using the new URL, and also from the old
+   URL if a redirect is part of the move.
+3. Submit a clearly labeled test attempt. Confirm it appears in the
+   gradebook and that the receipt and CSV export work. Restart and
+   redeploy, then check that the result and instructor login still work.
+4. Before the final copy, let students finish and submit open quizzes.
+   Stop new writes on the old host, take a final consistent backup, and
+   restore it on the new host. Repeat the key checks, then point students
+   to the new host. Keep the old app from accepting further submissions
+   so records stay together.
+5. Keep the final backup and previous deployment details until the move
+   is confirmed. If rollback is needed after new submissions arrive,
+   preserve those records before sending students back.
+
+For W3Schools-specific upload steps, see DEPLOYMENT.md. For local
+development, see README.md.
