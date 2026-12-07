@@ -73,4 +73,6 @@ Receipts remain bearer links as before: anyone who knows the unguessable URL can
 
 The deployment builder now includes catalog.py, quiz_catalog.json, question_banks/*.json, templates/catalog.html and templates/quiz.html. Upload the complete generated package, not only an updated app.py. The public root becomes the catalog; /CPACC_Quiz_Accessible-3.html still opens the final quiz. Do not upload the standalone json-practice reference folder to the student site, since its original JSON includes answer keys.
 
-This step was verified only in Codespaces and has not been deployed to W3. Preserve the hosted database and credentials during eventual deployment. New versioned attempt snapshots require this release or later when grading; old receipts remain readable.
+Step 2 was deployed to W3 on December 1, 2026; Step 3 followed on December 7, 2026. Preserve the hosted database and credentials during eventual deployment. New versioned attempt snapshots require this release or later when grading; old receipts remain readable.
+
+On December 7, uploaded files and the entry-point save took several minutes to reach the running backend. W3 eventually replaced the old process automatically; an attempted PID-guarded stop found the old process already gone and made no change. Check the live release marker before attempting a manual restart.

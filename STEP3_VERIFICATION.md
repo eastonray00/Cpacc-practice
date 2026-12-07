@@ -10,4 +10,6 @@ Implemented December 7, 2026; prepared server version `2026-12-07.1`.
 
 Verification: 27 backend tests passed. Added coverage combines filters, distinguishes similar IDs, checks retakes/name changes and authentication, verifies filtered pagination and full CSV exports, includes retired quizzes and old receipts, and checks formula escaping and unchanged stored receipts. Existing 80% grading and receipt tests also pass.
 
-The package includes the previously added sign-in recovery help. W3 deployment and the user's JAWS walkthrough of the new instructor controls are pending. No production database was used during these tests. The optional Playwright suite was not run because Playwright is not installed in this checkout.
+The package includes the previously added sign-in recovery help. W3 deployment completed December 7, 2026. The user's JAWS walkthrough of the new instructor controls remains pending. No production database was used during these tests. The optional Playwright suite was not run because Playwright is not installed in this checkout.
+
+Hosted verification: `/api/config` reports `2026-12-07.1` with `passPercent: 80`. The existing December 1 dummy receipt remains available with its original 1/16 score. Signed-out student-history and CSV requests redirect to instructor sign-in, which displays the recovery help. Authenticated hosted filters/history/export still require a sign-in walkthrough.
