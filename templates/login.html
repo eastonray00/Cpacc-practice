@@ -12,4 +12,18 @@
   <input id="password" name="password" type="password" autocomplete="current-password" required>
   <button type="submit">Sign in</button>
 </form>
+<section aria-labelledby="recoveryHeading">
+  <h2 id="recoveryHeading">Forgot username or password?</h2>
+  <p>The usual username is <strong>instructor</strong>, unless the site administrator changed it.</p>
+  <p>If you cannot sign in, contact the person who manages this quiz's W3Schools Space. They can set a new instructor username and password. Saved quiz results and receipts will be kept.</p>
+  <p>Passwords cannot be displayed or emailed. This site does not currently offer an email reset link.</p>
+  <details>
+    <summary>I manage this site. How do I reset the instructor login?</summary>
+    <p>Sign in to the W3Schools account that manages this Space, open its editor, and open the Terminal. Run this command on the hosted server:</p>
+    <pre><code>python manage.py set-instructor --username instructor</code></pre>
+    <p>Enter a new password of at least 12 characters twice. The terminal hides password input. This sets the username to <strong>instructor</strong> and signs out existing instructor sessions. It does not delete student results.</p>
+    <p>If the terminal is inaccessible or will not connect, ask someone with access to the hosting account to help, or contact W3Schools support. Do not reset or delete the Space to recover a quiz password.</p>
+    <p>The W3Schools hosting account and this quiz's instructor login are separate accounts.</p>
+  </details>
+</section>
 {% endblock %}

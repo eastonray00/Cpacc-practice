@@ -30,6 +30,8 @@ python manage.py set-instructor --username instructor
 
 Enter a unique password of at least 12 characters twice. Input is hidden, and the password is stored only as a salted hash in the database. No default login is installed. The same command replaces the instructor account/password and revokes existing instructor sessions. There is one instructor account in this version. Keep the password out of uploaded code and chat messages.
 
+The instructor sign-in page includes a "Forgot username or password?" section. It reminds users of the usual `instructor` username and provides expandable instructions for the hosting administrator to run the reset command above. This is recovery guidance, not an email reset service. The command preserves saved attempts and receipts; never use W3's Reset space or Delete space actions to recover this login.
+
 Open `/instructor` on the hosted HTTPS site. Secure, HttpOnly, SameSite cookies protect the login session. Sessions expire after one hour, logout revokes the session, and forms include CSRF tokens. Sign-in is limited to 20 attempts per five-minute window per direct peer address. A hosting proxy may cause visitors to share that limit; forwarded headers are not trusted automatically.
 
 A session-signing key is generated once in the database unless `SECRET_KEY` is provided through the environment. Keep this stable across workers and restarts. The app's database, credentials, environment files, source code, and original template are not exposed by its HTTP routes. Confirm that the hosting platform does not separately publish the entire source directory as static files.
