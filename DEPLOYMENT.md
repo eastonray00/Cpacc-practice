@@ -48,6 +48,10 @@ Import runs in a transaction and preserves original attempt IDs, timestamps, ans
 
 ## Instructor workflow
 
+The gradebook supports combined filters for student name/ID substring, pass/fail, quiz, category, and practice/final type. Category and quiz filters combine: selecting a Domain 1 quiz with Domain 2 returns no results. Quiz options include retired quizzes that have saved results. Older receipts without quiz metadata appear as the original final practice quiz; their stored contents are not rewritten.
+
+Choose **View student history** beside an attempt to see all completed attempts for that exact student ID across quizzes, including retakes and name changes. IDs are case-sensitive; a shared or mistyped ID can group different people or split one student's history. Clear filters keeps the selected student; **Back to all students** returns to the full gradebook. CSV links preserve every selected filter and include all matching pages. Both browser and command-line CSV exports append `quizId`, `quizTitle`, `quizCategory`, and `quizKind` to the existing fields.
+
 - Open `/instructor` and sign in.
 - Search by student name or ID (literal substring; ordinary ASCII matching is case-insensitive). Leave the search empty to list everyone.
 - Filter All results, Pass, or Fail. All completed retakes remain separate rows.

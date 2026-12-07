@@ -86,6 +86,85 @@ class ApplicationTest(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(self.client.get('/instructor/export.csv').data.decode('utf-8-sig'))))
         self.assertEqual(len(rows), 26)
 
+    def practice_record(self, quiz_id='domain1Quiz1', student_id='ID-A', name='Alice', passed=False):
+        quiz = self.app.extensions['quizzes'][quiz_id]
+        attempt = self.store.start({'name': name, 'studentId': student_id}, quiz)
+        answers = {key: q['correctAnswers'] for key, q in quiz['questions'].items()} if passed else {}
+        return self.store.submit(attempt['attemptId'], answers)
+
+    def csv_rows(self, **filters):
+        response = self.client.get('/instructor/export.csv', query_string=filters)
+        self.assertEqual(response.status_code, 200)
+        return list(csv.DictReader(io.StringIO(response.data.decode('utf-8-sig'))))
+
+    def test_combined_quiz_filters_and_exact_student_history(self):
+        passed = self.practice_record(passed=True)
+        failed = self.practice_record(name='Alice changed name')
+        self.practice_record('domain2Quiz1')
+        final = self.record('Alice', 'ID-A', 80)
+        self.practice_record(student_id='ID-A-OTHER')
+        self.practice_record(student_id='id-a')
+        self.login()
+        selected = dict(student='ID-A', quiz='domain1Quiz1', category='domain-1', kind='practice', outcome='pass')
+        rows = self.csv_rows(**selected)
+        self.assertEqual([r['attemptId'] for r in rows], [passed['attemptId']])
+        self.assertEqual(rows[0]['quizCategory'], 'domain-1')
+        page = self.client.get('/instructor', query_string=selected)
+        self.assertIn('Student attempt history', page.text)
+        self.assertIn('1 completed attempt', page.text)
+        self.assertIn('kind=practice', page.text)
+        history = self.csv_rows(student='ID-A')
+        self.assertEqual(len(history), 4)
+        self.assertEqual({r['quizKind'] for r in history}, {'practice', 'final'})
+        self.assertIn(failed['attemptId'], {r['attemptId'] for r in history})
+        self.assertIn(final['attemptId'], {r['attemptId'] for r in history})
+        self.assertEqual(self.csv_rows(quiz='domain1Quiz1', category='domain-2'), [])
+        self.assertEqual(self.csv_rows(student="ID-A' OR 1=1 --"), [])
+        for path in ('/instructor', '/instructor/export.csv'):
+            self.assertEqual(self.client.get(path, query_string={'kind':'invalid'}).status_code, 400)
+        self.client.post('/instructor/logout', data={'csrf_token':self.token(page)})
+        self.assertEqual(self.client.get('/instructor?student=ID-A').status_code, 302)
+
+    def test_legacy_and_retired_quiz_reporting_preserves_receipts(self):
+        legacy = self.record()
+        for key in ('quizId', 'quizTitle', 'quizKind', 'quizCategory'):
+            legacy.pop(key, None)
+        with self.store.connect() as db:
+            db.execute('UPDATE attempts SET receipt=? WHERE id=?', (json.dumps(legacy), legacy['attemptId']))
+        retired = self.practice_record()
+        retired.update(quizId='retired-quiz', quizTitle='=Retired quiz', quizCategory='retired-category')
+        with self.store.connect() as db:
+            db.execute('UPDATE attempts SET receipt=? WHERE id=?', (json.dumps(retired), retired['attemptId']))
+        self.login()
+        rows = self.csv_rows(quiz='cpacc-final', kind='final', category='final')
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['quizTitle'], 'CPACC Final Practice Quiz')
+        page = self.client.get('/instructor').text
+        self.assertIn('value="retired-quiz"', page)
+        self.assertIn('value="retired-category"', page)
+        self.assertEqual(self.csv_rows(quiz='retired-quiz')[0]['quizTitle'], "'=Retired quiz")
+        self.assertEqual(self.store.receipt(legacy['attemptId']), legacy)
+        from records import export_csv
+        target = Path(self.temp.name) / 'export.csv'
+        export_csv(self.store, target)
+        with target.open(encoding='utf-8-sig', newline='') as stream:
+            exported = list(csv.DictReader(stream))
+        self.assertEqual({r['quizId'] for r in exported}, {'cpacc-final', 'retired-quiz'})
+
+    def test_filtered_history_pagination_and_full_export(self):
+        for _ in range(26):
+            self.practice_record(student_id='A&B + 1')
+        self.practice_record('domain2Quiz1', student_id='A&B + 1')
+        self.login()
+        filters = dict(student='A&B + 1', quiz='domain1Quiz1', kind='practice', category='domain-1', outcome='fail')
+        page = self.client.get('/instructor', query_string=filters)
+        self.assertIn('Page 1 of 2', page.text)
+        self.assertIn('category=domain-1', page.text)
+        self.assertIn('student=A%26B+%2B+1', page.text)
+        last = self.client.get('/instructor', query_string={**filters, 'page':2})
+        self.assertEqual(last.text.count('View receipt'), 1)
+        self.assertEqual(len(self.csv_rows(**filters)), 26)
+
     def test_sqlite_path_and_restart(self):
         record = self.record()
         with patch.dict(os.environ, {'SQLITE_PATH': self.database}):

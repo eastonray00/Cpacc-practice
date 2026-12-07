@@ -1,12 +1,17 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1>Instructor gradebook</h1>
+<h1>{{ 'Student attempt history' if filters.student else 'Instructor gradebook' }}</h1>
+{% if filters.student %}
+<p>History for student ID <strong>{{ filters.student }}</strong>. Matches this exact ID across quizzes, even if the student entered a different name. Students who share an ID will share this history.</p>
+<p><a href="{{ url_for('gradebook') }}">Back to all students</a></p>
+{% endif %}
 <form method="post" action="{{ url_for('logout') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <button type="submit">Sign out</button>
 </form>
 <p>Completed attempts only. All attempts are retained, including failures and retakes. Student identity is self-reported.</p>
 <form method="get" class="instructor-form" aria-label="Filter grades">
+  {% if filters.student %}<input type="hidden" name="student" value="{{ filters.student }}">{% endif %}
   <label for="studentSearch">Student name or ID contains</label>
   <input id="studentSearch" name="q" value="{{ query }}" maxlength="150">
   <label for="outcome">Result</label>
@@ -15,32 +20,50 @@
     <option value="pass" {% if outcome == 'pass' %}selected{% endif %}>Pass</option>
     <option value="fail" {% if outcome == 'fail' %}selected{% endif %}>Fail</option>
   </select>
+  <label for="quizFilter">Quiz</label>
+  <select id="quizFilter" name="quiz">
+    <option value="">All quizzes</option>
+    {% for id, label in quiz_options.items() %}<option value="{{ id }}" {% if filters.quiz == id %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <label for="categoryFilter">Category</label>
+  <select id="categoryFilter" name="category">
+    <option value="">All categories</option>
+    {% for id, label in categories.items() %}<option value="{{ id }}" {% if filters.category == id %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <label for="kindFilter">Quiz type</label>
+  <select id="kindFilter" name="kind">
+    <option value="">Practice and final</option>
+    <option value="practice" {% if filters.kind == 'practice' %}selected{% endif %}>Practice</option>
+    <option value="final" {% if filters.kind == 'final' %}selected{% endif %}>Final</option>
+  </select>
   <button type="submit">Search grades</button>
-  <a href="{{ url_for('gradebook') }}">Clear filters</a>
+  <a href="{{ url_for('gradebook', student=filters.student) }}">Clear filters</a>
 </form>
 <h2>Results</h2>
 <p>{{ count }} completed attempt{{ '' if count == 1 else 's' }} match these filters. Page {{ page }} of {{ pages }}.</p>
-<p><a href="{{ url_for('download_csv', q=query, outcome=outcome) }}">Download CSV of all matching attempts</a> (includes every page)</p>
+<p><a href="{{ url_for('download_csv', **filters) }}">Download CSV of all matching attempts</a> (includes every page)</p>
 {% if records %}
 <div class="table-scroll" role="region" aria-label="Student grades table" tabindex="0">
 <table>
   <caption>Saved quiz attempts, newest completion first. Dates are UTC.</caption>
-  <thead><tr><th scope="col">Student</th><th scope="col">Student ID</th><th scope="col">Quiz</th><th scope="col">Result</th><th scope="col">Score</th><th scope="col">Completed (UTC)</th><th scope="col">Details</th></tr></thead>
+  <thead><tr><th scope="col">Student</th><th scope="col">Student ID</th><th scope="col">Quiz</th><th scope="col">Category</th><th scope="col">Result</th><th scope="col">Score</th><th scope="col">Completed (UTC)</th><th scope="col">Details</th></tr></thead>
   <tbody>{% for record in records %}
     <tr>
       <th scope="row">{{ record.student.name }}</th>
       <td>{{ record.student.studentId }}</td><td>{{ record.quizTitle }} ({{ record.get("quizKind", "final") }})</td>
+      <td>{{ categories.get(record.quizCategory, record.quizCategory) }}</td>
       <td>{{ 'PASS' if record.passed else 'FAIL' }}</td>
       <td>{{ record.correct }}/{{ record.total }} ({{ record.percent }}%)</td>
       <td><time datetime="{{ record.completedAt }}">{{ record.completedAt[:19] | replace('T', ' ') }}</time></td>
-      <td><a href="{{ url_for('receipt', token=record.attemptId) }}">View receipt<span class="sr-only"> for {{ record.student.name }}, {{ record.completedAt }}</span></a></td>
+      <td><a href="{{ url_for('receipt', token=record.attemptId) }}">View receipt<span class="sr-only"> for {{ record.student.name }}, {{ record.completedAt }}</span></a>
+      <a href="{{ url_for('gradebook', student=record.student.studentId) }}">View student history<span class="sr-only"> for {{ record.student.name }}, ID {{ record.student.studentId }}</span></a></td>
     </tr>
   {% endfor %}</tbody>
 </table>
 </div>
 <nav aria-label="Results pages">
-{% if page > 1 %}<a href="{{ url_for('gradebook', q=query, outcome=outcome, page=page-1) }}">Previous page</a>{% endif %}
-{% if page < pages %}<a href="{{ url_for('gradebook', q=query, outcome=outcome, page=page+1) }}">Next page</a>{% endif %}
+{% if page > 1 %}<a href="{{ url_for('gradebook', page=page-1, **filters) }}">Previous page</a>{% endif %}
+{% if page < pages %}<a href="{{ url_for('gradebook', page=page+1, **filters) }}">Next page</a>{% endif %}
 </nav>
-{% else %}<p>No completed attempts found. Try a different name, ID, or result filter.</p>{% endif %}
+{% else %}<p>No completed attempts found. Try different filters or clear them.</p>{% endif %}
 {% endblock %}

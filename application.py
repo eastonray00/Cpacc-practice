@@ -19,7 +19,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.exceptions import HTTPException
 
 from catalog import CATEGORIES, FINAL_ID, load_catalog, version
-from records import ROOT, QUIZ, QuestionParser, RecordStore, receipt_page
+from records import ROOT, QUIZ, QuestionParser, RecordStore, receipt_page, reporting_record, CSV_FIELDS, csv_record
 
 
 def allowed_request_origin(origin, host, public_origin):
@@ -41,7 +41,7 @@ def create_app(overrides=None):
     load_dotenv(ROOT / 'w3s-dynamic-storage' / '.env')
     app = Flask(__name__, static_folder=None)
     app.config.update(
-        SERVER_VERSION='2026-12-01.2',
+        SERVER_VERSION='2026-12-07.1',
         DATABASE=os.environ.get('SQLITE_PATH') or str(ROOT / 'w3s-dynamic-storage' / 'database.db'),
         PUBLIC_ORIGIN=os.environ.get('PUBLIC_ORIGIN', 'https://deservedly-astounded-treasure.w3spaces.com').rstrip('/'),
         MAX_CONTENT_LENGTH=64000,
@@ -244,25 +244,40 @@ def create_app(overrides=None):
         outcome = request.args.get('outcome', 'all')
         if outcome not in ('all', 'pass', 'fail'):
             abort(400, description='Choose All results, Pass, or Fail.')
-        return query, outcome
+        values = dict(q=query, outcome=outcome)
+        for key in ('quiz', 'category', 'kind', 'student'):
+            values[key] = request.args.get(key, '')
+            if len(values[key]) > 150:
+                abort(400, description='Filter value is too long.')
+        if values['kind'] not in ('', 'practice', 'final'):
+            abort(400, description='Choose practice or final.')
+        return values
 
-    def matching_records(query, outcome):
+    def matching_records(values):
         # Parameterized filtering uses literal substring search; % and _ are not wildcards.
         where = 'receipt IS NOT NULL'
         params = []
+        query, outcome = values['q'], values['outcome']
         if query:
             where += " AND (instr(lower(json_extract(student, '$.name')), lower(?)) > 0 OR instr(lower(json_extract(student, '$.studentId')), lower(?)) > 0)"
             params += [query, query]
         if outcome != 'all':
             where += " AND json_extract(receipt, '$.passed') = ?"
             params.append(1 if outcome == 'pass' else 0)
+        for key, field, fallback in [('quiz', 'quizId', 'cpacc-final'), ('category', 'quizCategory', 'final'), ('kind', 'quizKind', 'final')]:
+            if values[key]:
+                where += f" AND coalesce(json_extract(receipt, '$.{field}'), ?) = ?"
+                params += [fallback, values[key]]
+        if values['student']:
+            where += " AND json_extract(student, '$.studentId') = ?"
+            params.append(values['student'])
         return where, params
 
     @app.get('/instructor')
     @instructor_only
     def gradebook():
-        query, outcome = filters()
-        where, params = matching_records(query, outcome)
+        values = filters()
+        where, params = matching_records(values)
         try:
             page = max(1, int(request.args.get('page', '1')))
         except ValueError:
@@ -272,25 +287,33 @@ def create_app(overrides=None):
             pages = max(1, (count + 24) // 25)
             page = min(page, pages)
             rows = db.execute(f"SELECT receipt FROM attempts WHERE {where} ORDER BY json_extract(receipt, '$.completedAt') DESC, id LIMIT 25 OFFSET ?", [*params, (page - 1)*25]).fetchall()
-        return render_template('gradebook.html', records=[json.loads(row[0]) for row in rows], query=query, outcome=outcome, count=count, page=page, pages=pages)
+            # Include retired quizzes from saved records, not only today's catalog.
+            historical = db.execute("SELECT DISTINCT coalesce(json_extract(receipt, '$.quizId'), 'cpacc-final'), coalesce(json_extract(receipt, '$.quizTitle'), 'CPACC Final Practice Quiz'), coalesce(json_extract(receipt, '$.quizCategory'), 'final') FROM attempts WHERE receipt IS NOT NULL ORDER BY 1, 2").fetchall()
+        quiz_options = {row[0]: row[1] for row in historical}
+        quiz_options.update({key: quiz['title'] for key, quiz in app.extensions['quizzes'].items()})
+        categories = {category['id']: category['title'] for category in CATEGORIES}
+        for row in historical:
+            categories.setdefault(row[2], row[2])
+        if values['quiz']:
+            quiz_options.setdefault(values['quiz'], values['quiz'])
+        if values['category']:
+            categories.setdefault(values['category'], values['category'])
+        return render_template('gradebook.html', records=[reporting_record(json.loads(row[0])) for row in rows],
+                               title='Student attempt history' if values['student'] else 'Instructor gradebook',
+                               filters=values, query=values['q'], outcome=values['outcome'],
+                               quiz_options=quiz_options, categories=categories, count=count, page=page, pages=pages)
 
     @app.get('/instructor/export.csv')
     @instructor_only
     def download_csv():
-        query, outcome = filters()
-        where, params = matching_records(query, outcome)
-        fields = ['attemptId', 'name', 'studentId', 'passed', 'correct', 'total', 'percent', 'passPercent', 'startedAt', 'completedAt', 'durationSeconds', 'quizVersion']
+        values = filters()
+        where, params = matching_records(values)
         buffer = io.StringIO(newline='')
-        writer = csv.DictWriter(buffer, fieldnames=fields)
+        writer = csv.DictWriter(buffer, fieldnames=CSV_FIELDS)
         writer.writeheader()
         with store.connect() as db:
             for row in db.execute(f'SELECT receipt FROM attempts WHERE {where} ORDER BY started, id', params):
-                record = json.loads(row[0])
-                record.update(record['student'])
-                def safe(value):
-                    text = str(value)
-                    return "'" + text if text.lstrip().startswith(('=', '+', '-', '@')) or text.startswith(('\t', '\r', '\n')) else text
-                writer.writerow({key: safe(record[key]) for key in fields})
+                writer.writerow(csv_record(json.loads(row[0])))
         return Response('\ufeff' + buffer.getvalue(), mimetype='text/csv', headers={'Content-Disposition': 'attachment; filename="cpacc-grades.csv"'})
 
     return app

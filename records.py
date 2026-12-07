@@ -204,18 +204,32 @@ def receipt_page(record):
 <p class="no-print">Use your browser’s Print command to print or save as PDF. <a href="{escape(record['verificationPath'])}.json" download>Download JSON record</a></p></main></body></html>"""
 
 
-def export_csv(store, target):
-    fields = ["attemptId", "name", "studentId", "passed", "correct", "total", "percent", "passPercent", "startedAt", "completedAt", "durationSeconds", "quizVersion"]
+CSV_FIELDS = ['attemptId', 'name', 'studentId', 'passed', 'correct', 'total', 'percent',
+              'passPercent', 'startedAt', 'completedAt', 'durationSeconds', 'quizVersion',
+              'quizId', 'quizTitle', 'quizCategory', 'quizKind']
+
+
+def reporting_record(record):
+    """Supply legacy metadata for reporting without modifying saved receipts."""
+    return {'quizId': 'cpacc-final', 'quizTitle': 'CPACC Final Practice Quiz',
+            'quizCategory': 'final', 'quizKind': 'final', **record}
+
+
+def csv_record(record):
+    record = reporting_record(record)
+    record = {**record, **record['student']}
     def safe(value):
         text = str(value)
-        return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) or text.startswith(("\t", "\r", "\n")) else text
+        return "'" + text if text.lstrip().startswith(('=', '+', '-', '@')) or text.startswith(('\t', '\r', '\n')) else text
+    return {key: safe(record[key]) for key in CSV_FIELDS}
+
+
+def export_csv(store, target):
     with store.connect() as db, open(target, "w", newline="", encoding="utf-8-sig") as output:
-        writer = csv.DictWriter(output, fieldnames=fields)
+        writer = csv.DictWriter(output, fieldnames=CSV_FIELDS)
         writer.writeheader()
         for row in db.execute("SELECT receipt FROM attempts WHERE receipt IS NOT NULL ORDER BY started"):
-            record = json.loads(row[0])
-            record.update(record["student"])
-            writer.writerow({key: safe(record[key]) for key in fields})
+            writer.writerow(csv_record(json.loads(row[0])))
 
 
 
