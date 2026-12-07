@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Import a quiz draft</h1>
+<p><a href="{{ url_for('drafts') }}">Back to quiz drafts</a></p>
+<p>Upload a JSON bank from the quiz generator. It will be checked and saved privately for instructor review. This does not publish a quiz or change student grades.</p>
+{% if error %}
+<section role="alert" aria-labelledby="importErrorTitle">
+  <h2 id="importErrorTitle">The draft was not imported</h2>
+  <p>{{ error }}</p>
+  <p>Correct the problem and choose the file again. Nothing from this upload was saved.</p>
+</section>
+{% endif %}
+<form method="post" enctype="multipart/form-data" class="instructor-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="draftTitle">Quiz title (required)</label>
+  <input id="draftTitle" name="title" maxlength="200" required value="{{ values.get('title', '') }}">
+  <label for="draftCategory">Category (required)</label>
+  <select id="draftCategory" name="category" required>
+    <option value="">Choose a category</option>
+    {% for category in categories %}<option value="{{ category.id }}" {% if values.get('category') == category.id %}selected{% endif %}>{{ category.title }}</option>{% endfor %}
+  </select>
+  <label for="draftKind">Quiz type (required)</label>
+  <select id="draftKind" name="kind" required>
+    <option value="practice" {% if values.get('kind', 'practice') == 'practice' %}selected{% endif %}>Practice</option>
+    <option value="final" {% if values.get('kind') == 'final' %}selected{% endif %}>Final practice quiz</option>
+  </select>
+  <label for="bankFile">JSON question-bank file (required)</label>
+  <input type="file" id="bankFile" name="bank" accept=".json,application/json" required aria-describedby="fileHelp">
+  <p id="fileHelp">UTF-8 JSON, up to 1 MiB (1,048,576 bytes), containing 1–500 questions. Excel files are not supported in this step.</p>
+  <button type="submit">Validate and save draft</button>
+</form>
+<p>Uploading the same bank with the same title, category, and quiz type reopens its existing draft. A changed import creates a separate draft; it never replaces a live quiz.</p>
+<details>
+  <summary>What JSON format is accepted?</summary>
+  <p>Use the existing generator format: quizId, domain, sourceFile, questionCount, and questions. Each question has id, domain, sourceSheet, question, choices, correctAnswers, questionType, and explanation.</p>
+  <p>Choices have IDs A–E and text. Each question needs 2–5 choices. questionType is single or multi; correctAnswers lists the choice IDs. For true/false questions, supply two choices and one correct answer.</p>
+  <p>Validation checks structure and answer references. It does not verify factual accuracy; instructors must review the content.</p>
+</details>
+{% endblock %}

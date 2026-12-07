@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Quiz drafts</h1>
+<p>Drafts are private to instructors. Students cannot see or take these quizzes. Importing does not change any live quiz or saved grade.</p>
+<p><a href="{{ url_for('import_draft') }}">Import a JSON question bank</a></p>
+{% if drafts %}
+<ul>
+{% for id, name, category, kind, created, count in drafts %}
+  <li><a href="{{ url_for('draft_detail', draft_id=id) }}">{{ name }}</a> — {{ categories[category] }}, {{ kind }}, {{ count }} questions. Imported {{ created[:19] | replace('T', ' ') }} UTC.</li>
+{% endfor %}
+</ul>
+{% else %}<p>No quiz drafts yet.</p>{% endif %}
+{% endblock %}

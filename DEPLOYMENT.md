@@ -7,7 +7,7 @@ This application adapts the Python + SQL template to a quiz and protected gradeb
 The deployment ZIP places `domain1Quiz1.json` and `domain2Quiz1.json` at the project root, alongside `quiz_catalog.json`. This avoids W3's disabled operations on newly created empty folders. The repository keeps its banks organized under `question_banks/`; the loader also accepts the flat upload layout. Both locations remain outside the app's public static-file allowlist. Upload the files inside `templates/` to the existing W3 `templates` folder. In a Windows file picker, open the package directory first and select short filenames; a long list of full paths can be truncated.
 
 1. Use the existing Python + SQL full-stack Space. Keep its generated `w3s-dynamic-storage` directory, `.env`, `SQLITE_PATH`, and database intact.
-2. Upload the contents of `dist/cpacc-w3spaces.zip` into the Space's project root (unzip locally first if necessary). `app.py`, `application.py`, and `requirements.txt` belong at that root, and the four instructor HTML files belong in `templates/`. The existing quiz HTML stays at the root as the question-bank source; Flask removes its answer key before serving it.
+2. Upload the contents of `dist/cpacc-w3spaces.zip` into the Space's project root (unzip locally first if necessary). Python modules (including `drafts.py`) and `requirements.txt` belong at that root; all packaged HTML templates belong in `templates/`. The existing quiz HTML stays at the root as the question-bank source; Flask removes its answer key before serving it.
 3. The supplied `app.py` replaces the starter entry point. The old sandbox `routes.py`, `sqlite.py`, and CodeMirror assets are unused; do not wire them back into the application. Do not upload the local `template/`, `.venv/`, `data/`, databases, or tests as public assets.
 4. Install dependencies through the Space's package workflow, or run `python -m pip install -r requirements.txt` in its terminal. Python 3.10+ is required. `gunicorn` is installed on Linux.
 5. Use the Space's runtime/start configuration. The production WSGI entry point is `app:app`; a Linux start command is `gunicorn --bind 0.0.0.0:${PORT:-3000} app:app`. If the platform is already configured to run `python app.py`, that entry point is supported too, but use Gunicorn for production where the platform allows it. The application reads `HOST`/`PORT` and always disables Flask debug mode.
@@ -47,6 +47,16 @@ python manage.py import-records /private/path/to/results.sqlite3
 Import runs in a transaction and preserves original attempt IDs, timestamps, answers, thresholds, snapshots, and receipt contents. Repeating an identical import skips duplicates. Conflicting IDs abort the entire import rather than overwrite results. Both completed and incomplete attempts are imported; only completed attempts appear in the gradebook. The source database is opened read-only. To transfer records to Spaces, upload the source only to private storage, run the import, then remove that temporary transfer copy after verification.
 
 ## Instructor workflow
+
+### Private JSON imports (Step 4, chunk 1)
+
+Release `2026-12-07.2` adds **Manage quiz drafts and import JSON** to the instructor gradebook. Choose a title, category, and quiz type, then upload an existing-generator JSON bank. The form accepts UTF-8 (including BOM), at most 1 MiB, and 1–500 structurally valid questions. It reports the first validation problem and preserves metadata fields; browsers require choosing the file again after an error.
+
+Valid uploads are stored in a new `quiz_drafts` table in the existing private SQLite database. No uploaded filename is used as a filesystem path. Identical normalized bank contents plus title/category/type reopen the same draft; changed imports create a separate draft. Existing quiz IDs are allowed because drafts cannot replace or publish anything in this chunk. Review pages expose answers only to authenticated instructors. Structural validation does not establish factual correctness.
+
+Deployment creates the table automatically, without rewriting attempts, receipts, credentials, or the live catalog. Keep the existing database and storage directory. Include the new module and `drafts.html`, `draft_import.html`, and `draft_detail.html` templates when uploading this release. No new dependencies are required. Editing, publication, and spreadsheet import are later chunks. The 80% pass threshold is unchanged.
+
+### Saved grades
 
 The gradebook supports combined filters for student name/ID substring, pass/fail, quiz, category, and practice/final type. Category and quiz filters combine: selecting a Domain 1 quiz with Domain 2 returns no results. Quiz options include retired quizzes that have saved results. Older receipts without quiz metadata appear as the original final practice quiz; their stored contents are not rewritten.
 

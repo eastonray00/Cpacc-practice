@@ -19,6 +19,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.exceptions import HTTPException
 
 from catalog import CATEGORIES, FINAL_ID, load_catalog, version
+from drafts import MAX_UPLOAD_BYTES, initialize_drafts, parse_import, save_draft
 from records import ROOT, QUIZ, QuestionParser, RecordStore, receipt_page, reporting_record, CSV_FIELDS, csv_record
 
 
@@ -41,7 +42,7 @@ def create_app(overrides=None):
     load_dotenv(ROOT / 'w3s-dynamic-storage' / '.env')
     app = Flask(__name__, static_folder=None)
     app.config.update(
-        SERVER_VERSION='2026-12-07.1',
+        SERVER_VERSION='2026-12-07.2',
         DATABASE=os.environ.get('SQLITE_PATH') or str(ROOT / 'w3s-dynamic-storage' / 'database.db'),
         PUBLIC_ORIGIN=os.environ.get('PUBLIC_ORIGIN', 'https://deservedly-astounded-treasure.w3spaces.com').rstrip('/'),
         MAX_CONTENT_LENGTH=64000,
@@ -62,6 +63,7 @@ def create_app(overrides=None):
     quizzes = load_catalog(ROOT, store.questions)
     app.extensions['quizzes'] = quizzes
     with store.connect() as db:
+        initialize_drafts(db)
         db.executescript('''
             CREATE TABLE IF NOT EXISTS instructor (username TEXT PRIMARY KEY, password_hash TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS instructor_sessions (token TEXT PRIMARY KEY, expires REAL NOT NULL);
@@ -77,6 +79,12 @@ def create_app(overrides=None):
         return session['csrf']
 
     app.jinja_env.globals['csrf_token'] = csrf_token
+
+    @app.before_request
+    def import_request_limit():
+        # Keep the existing student API limit; only this protected upload accepts more.
+        if request.endpoint == 'import_draft':
+            request.max_content_length = MAX_UPLOAD_BYTES + 64000
 
     def check_csrf():
         supplied = request.form.get('csrf_token', '')
@@ -115,6 +123,9 @@ def create_app(overrides=None):
 
     @app.errorhandler(HTTPException)
     def http_error(error):
+        if error.code == 413 and request.endpoint == 'import_draft':
+            return render_template('draft_import.html', title='Import a quiz draft', categories=CATEGORIES,
+                                   values={}, error='The upload is too large. Choose a JSON file of 1 MiB or smaller.'), 413
         if request.path.startswith('/api/'):
             return jsonify(error=error.description), error.code
         return render_template('message.html', title=error.name, message=error.description), error.code
@@ -238,6 +249,47 @@ def create_app(overrides=None):
             db.execute('DELETE FROM instructor_sessions WHERE token=?', (session.get('instructor_token', ''),))
         session.clear()
         return redirect(url_for('login'))
+
+    @app.get('/instructor/drafts')
+    @instructor_only
+    def drafts():
+        with store.connect() as db:
+            rows = db.execute('''SELECT id, title, category, kind, created,
+                json_extract(bank, '$.questionCount') FROM quiz_drafts ORDER BY created DESC, id''').fetchall()
+        return render_template('drafts.html', title='Quiz drafts', drafts=rows,
+                               categories={c['id']: c['title'] for c in CATEGORIES})
+
+    @app.route('/instructor/drafts/import', methods=['GET', 'POST'])
+    @instructor_only
+    def import_draft():
+        values, error = {}, None
+        if request.method == 'POST':
+            check_csrf()
+            values = {key: request.form.get(key, '') for key in ('title', 'category', 'kind')}
+            try:
+                upload = request.files.get('bank')
+                if upload is None or not upload.filename:
+                    raise ValueError('Choose a JSON question-bank file.')
+                if not upload.filename.lower().endswith('.json'):
+                    raise ValueError('Choose a .json file. Spreadsheet import is not available yet.')
+                draft = parse_import(upload.stream.read(MAX_UPLOAD_BYTES + 1), **values)
+                with store.connect() as db:
+                    draft_id = save_draft(db, draft)
+                return redirect(url_for('draft_detail', draft_id=draft_id), code=303)
+            except ValueError as problem:
+                error = str(problem)
+        return render_template('draft_import.html', title='Import a quiz draft', categories=CATEGORIES,
+                               values=values, error=error), 400 if error else 200
+
+    @app.get('/instructor/drafts/<draft_id>')
+    @instructor_only
+    def draft_detail(draft_id):
+        with store.connect() as db:
+            row = db.execute('SELECT title, category, kind, bank, created FROM quiz_drafts WHERE id=?', (draft_id,)).fetchone()
+        if row is None:
+            abort(404, description='Draft not found.')
+        return render_template('draft_detail.html', title='Review quiz draft', draft=row,
+                               bank=json.loads(row[3]), categories={c['id']: c['title'] for c in CATEGORIES})
 
     def filters():
         query = request.args.get('q', '').strip()[:150]

@@ -1,4 +1,4 @@
-"""W3Schools / Gunicorn entry point: app:app. Release 2026-12-07.1.
+"""W3Schools / Gunicorn entry point: app:app. Release 2026-12-07.2.
 
 Replace this entry point alongside application.py when deploying a backend update.
 The running Python process must restart to load the replacement modules.

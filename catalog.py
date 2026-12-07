@@ -26,7 +26,7 @@ def validate_bank(data):
         text(data.get(field), field, 200)
     items = data.get('questions')
     if not isinstance(items, list) or not 1 <= len(items) <= 500:
-        raise ValueError('A published quiz must contain 1 to 500 questions.')
+        raise ValueError('A quiz bank must contain 1 to 500 questions.')
     if type(data.get('questionCount')) is not int or data['questionCount'] != len(items):
         raise ValueError('questionCount must match the number of questions.')
     bank = {}
