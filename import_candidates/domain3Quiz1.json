@@ -1,0 +1,611 @@
+{
+  "quizId": "domain3Quiz1",
+  "domain": "Domain 3",
+  "sourceFile": "CPACC Study questions.xlsx",
+  "questionCount": 21,
+  "questions": [
+    {
+      "id": "d3q001",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "Which section of the Rehabilitation Act requires federal contractors to take affirmative action in hiring people with disabilities?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Section 501"
+        },
+        {
+          "id": "B",
+          "text": "Section 503"
+        },
+        {
+          "id": "C",
+          "text": "Section 504"
+        },
+        {
+          "id": "D",
+          "text": "Section 508"
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: B-Section503 applies to federal contractors"
+    },
+    {
+      "id": "d3q002",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "Title III of the ADA primarily applies to:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "State and local governments"
+        },
+        {
+          "id": "B",
+          "text": "Private businesses and public accommodations"
+        },
+        {
+          "id": "C",
+          "text": "Telecommunications companies"
+        },
+        {
+          "id": "D",
+          "text": "Federal agencies"
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: B. Private businesses and public accommodations"
+    },
+    {
+      "id": "d3q003",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "The Japanese standard JIS X 8341-3 is most closely aligned with:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "WCAG 2.0 AA"
+        },
+        {
+          "id": "B",
+          "text": "EN 301 549"
+        },
+        {
+          "id": "C",
+          "text": "ADAAG"
+        },
+        {
+          "id": "D",
+          "text": "ISO 9001"
+        }
+      ],
+      "correctAnswers": [
+        "A"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending. REVIEW REQUIRED: Check the edition and wording: alignment with WCAG 2.0 does not by itself mean that AA is the only conformance level.\n\nOriginal explanation: A. WCAG 2.0 AA"
+    },
+    {
+      "id": "d3q004",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "Section 504 prohibits disability discrimination in:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All private businesses"
+        },
+        {
+          "id": "B",
+          "text": "Programs that receive federal financial assistance"
+        },
+        {
+          "id": "C",
+          "text": "Internal federal hiring"
+        },
+        {
+          "id": "D",
+          "text": "Telecommunications companies"
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: programs that receive federal assistance."
+    },
+    {
+      "id": "d3q005",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "The European Accessibility Act mandates accessibility for which of the following? (Select all that apply)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "E-commerce platforms"
+        },
+        {
+          "id": "B",
+          "text": "Mobile phones"
+        },
+        {
+          "id": "C",
+          "text": "Voting booths"
+        },
+        {
+          "id": "D",
+          "text": "ATMs"
+        }
+      ],
+      "correctAnswers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "questionType": "multi",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: A,B,D. EAA covers e-commerce, mobile phones, and ATMs (not voting booths)"
+    },
+    {
+      "id": "d3q006",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "JIS X 8341-1 focuses on:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Web content"
+        },
+        {
+          "id": "B",
+          "text": "Software accessibility"
+        },
+        {
+          "id": "C",
+          "text": "Universal design principles and terminology"
+        },
+        {
+          "id": "D",
+          "text": "Telecommunications"
+        }
+      ],
+      "correctAnswers": [
+        "C"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending. REVIEW REQUIRED: Check this description against Part 1 Common Guidelines; universal design principles and terminology may be an imprecise description.\n\nOriginal explanation: C. Universal design principles and terms."
+    },
+    {
+      "id": "d3q007",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "Which ADA Title focuses on state and local government accessibility?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Title I"
+        },
+        {
+          "id": "B",
+          "text": "Title II"
+        },
+        {
+          "id": "C",
+          "text": "Title III"
+        },
+        {
+          "id": "D",
+          "text": "Title IV"
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending. REVIEW REQUIRED: The explanation is narrower than the question: review the focus on websites, and correct the original spelling before publication.\n\nOriginal explanation: Title 2 focus on the accessibility of state and local government websights."
+    },
+    {
+      "id": "d3q008",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "True or False: The EAA is a regulation that automatically applies in all EU countries without national laws.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "True"
+        },
+        {
+          "id": "B",
+          "text": "False"
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: False. The EAA is a directive, not a regulation. It must be transposed into each EU country’s laws — it’s not automatically enforceable across all countries."
+    },
+    {
+      "id": "d3q009",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "In the JIS X 8341 series, which part aligns most closely with Section 508’s software accessibility provisions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Part 2"
+        },
+        {
+          "id": "B",
+          "text": "Part 3"
+        },
+        {
+          "id": "C",
+          "text": "Part 6"
+        },
+        {
+          "id": "D",
+          "text": "Part 7"
+        }
+      ],
+      "correctAnswers": [
+        "C"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: C. JIS X 8341-6 = software (like Section 508's software access rules)"
+    },
+    {
+      "id": "d3q010",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "Which principle is shared by both CRPD and JIS X 8341 Part 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Due process"
+        },
+        {
+          "id": "B",
+          "text": "Universal design"
+        },
+        {
+          "id": "C",
+          "text": "Least restrictive environment"
+        },
+        {
+          "id": "D",
+          "text": "Web-first development"
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: Universal Design applies in both of these."
+    },
+    {
+      "id": "d3q011",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "Which part of JIS X 8341 covers fax machines and telephone devices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Part 2"
+        },
+        {
+          "id": "B",
+          "text": "Part 4"
+        },
+        {
+          "id": "C",
+          "text": "Part 5"
+        },
+        {
+          "id": "D",
+          "text": "Part 6"
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: Part 4 covers fax machines and telecommunication devices. Not to be confused with office equipment that has multiple purposes. In that situation, both parts 4 and 5 apply."
+    },
+    {
+      "id": "d3q012",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "Which of the following is not typically covered under the EAA?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "e-Books"
+        },
+        {
+          "id": "B",
+          "text": "Public sidewalks"
+        },
+        {
+          "id": "C",
+          "text": "Ticketing machines"
+        },
+        {
+          "id": "D",
+          "text": "Online banking"
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: EAA covers digital/consumer-facing tech, not physical public infrastructure like sidewalks (those are under local building codes or the CRPD/ADA equivalents)."
+    },
+    {
+      "id": "d3q013",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "The main enforcement body for Section 503 is:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "FCC"
+        },
+        {
+          "id": "B",
+          "text": "DOJ"
+        },
+        {
+          "id": "C",
+          "text": "EEOC"
+        },
+        {
+          "id": "D",
+          "text": "OFCCP"
+        }
+      ],
+      "correctAnswers": [
+        "D"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: D.Section 503 is enforced by the Office of Federal Contract Compliance Programs (OFCCP).\n→ The EEOC handles Title I of the ADA (employment discrimination cases), not 503"
+    },
+    {
+      "id": "d3q014",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "JIS X 8341-7 emphasizes what aspect of accessibility?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Web structure"
+        },
+        {
+          "id": "B",
+          "text": "Font readability"
+        },
+        {
+          "id": "C",
+          "text": "User-adjustable settings"
+        },
+        {
+          "id": "D",
+          "text": "Sign language support"
+        }
+      ],
+      "correctAnswers": [
+        "C"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: Jis-x-7 pertains to user adjustable settings."
+    },
+    {
+      "id": "d3q015",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "A city planner in an EU member state wants to evaluate the European Accessibility Act’s impact on urban sidewalk infrastructure. What is the correct interpretation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The EAA mandates minimum design widths and tactile paving standards for sidewalks."
+        },
+        {
+          "id": "B",
+          "text": "The EAA applies only to digital kiosks embedded in sidewalks, not the sidewalks themselves."
+        },
+        {
+          "id": "C",
+          "text": "Sidewalks fall under the EAA’s general principles of universal design."
+        },
+        {
+          "id": "D",
+          "text": "Sidewalk infrastructure is governed by the EAA and enforced by the European Commission."
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending. REVIEW REQUIRED: Review/rewrite the answer choices. The explanation is too absolute: Article 4(4) allows national requirements for the built environment of covered services, and not every digital kiosk is necessarily in scope.\n\nOriginal explanation: B. The EAA applies only to digital kiosks embedded in sidewalks, not the sidewalks themselves."
+    },
+    {
+      "id": "d3q016",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "JIS X 8341-4 primarily addresses accessibility requirements related to:",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Keyboard-only software navigation"
+        },
+        {
+          "id": "B",
+          "text": "Ticketing kiosks in public transit stations"
+        },
+        {
+          "id": "C",
+          "text": "Digital interfaces for telecommunications equipment"
+        },
+        {
+          "id": "D",
+          "text": "E-commerce platforms and banking websites"
+        }
+      ],
+      "correctAnswers": [
+        "C"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: JIS X 8341-4 is for telecom devices, including fax and phone accessibility"
+    },
+    {
+      "id": "d3q017",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "A standards analyst is auditing accessibility compliance for a multi-function device that prints, scans, and faxes documents in a medical office. The analyst should primarily reference which part of the JIS X 8341 standard?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Part 3 – Web Content"
+        },
+        {
+          "id": "B",
+          "text": "Part 4 – Telecommunications Equipment"
+        },
+        {
+          "id": "C",
+          "text": "Part 5 – Office Equipment"
+        },
+        {
+          "id": "D",
+          "text": "Part 6 – Software Accessibility"
+        }
+      ],
+      "correctAnswers": [
+        "C"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: C. Multifunction device (print/scan/fax) = office equipment, not telecom"
+    },
+    {
+      "id": "d3q018",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "A hardware accessibility specialist is assessing the tactile button layout, screen brightness, and speaker output of a physical desk phone system used by a government agency. Which JIS X 8341 section is most directly applicable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Part 5 – Office Equipment"
+        },
+        {
+          "id": "B",
+          "text": "Part 4 – Telecommunications Equipment"
+        },
+        {
+          "id": "C",
+          "text": "Part 6 – Software Accessibility"
+        },
+        {
+          "id": "D",
+          "text": "Part 1 – General Principles"
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending.\n\nOriginal explanation: B. Desk phones and VoIP handsets = telecom hardware"
+    },
+    {
+      "id": "d3q019",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "A fax machine that sends digital transmissions over a telephone line is being tested for accessibility by a team unfamiliar with standards boundaries. They should consider both Parts 4 and 5 of JIS X 8341. Which of the following best explains why this overlap might occur?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fax machines are considered mobile web devices under Part 3."
+        },
+        {
+          "id": "B",
+          "text": "Part 5 covers the software interface, and Part 4 handles printing behavior."
+        },
+        {
+          "id": "C",
+          "text": "Fax machines can function as both telecom hardware and multifunction office equipment."
+        },
+        {
+          "id": "D",
+          "text": "Parts 4 and 5 both delegate to ANSI B11.19 standards, which override JIS."
+        }
+      ],
+      "correctAnswers": [
+        "C"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending. REVIEW REQUIRED: Verify whether both standards apply to the particular fax device. The explanation asserts overlap without establishing the relevant scope provisions.\n\nOriginal explanation: C. Fax machines are hybrid devices – so both Parts 4 & 5 can apply depending on how it’s used"
+    },
+    {
+      "id": "d3q020",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "A user is struggling to read the display screen on a check-in kiosk that combines ID card scanning, receipt printing, and audio instructions via handset. Which JIS X 8341 part is most likely to govern this equipment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Part 4 – Telecommunications Equipment"
+        },
+        {
+          "id": "B",
+          "text": "Part 6 – Software Accessibility"
+        },
+        {
+          "id": "C",
+          "text": "Part 2 – ICT Hardware"
+        },
+        {
+          "id": "D",
+          "text": "Part 5 – Office Equipment"
+        }
+      ],
+      "correctAnswers": [
+        "D"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending. REVIEW REQUIRED: Verify kiosk classification from actual standards scope. Scanning and printing alone do not establish that Part 5 is the single correct answer.\n\nOriginal explanation: D. Kiosks with ID scanning and receipt printing = office environment, not telecom"
+    },
+    {
+      "id": "d3q021",
+      "domain": "Domain 3",
+      "sourceSheet": "Domain3Quiz1",
+      "question": "Which of the following distinctions most accurately separates JIS X 8341-4 from JIS X 8341-5 in terms of the primary context of device usage?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Part 4 focuses on consumer-facing kiosks; Part 5 is reserved for private enterprise use."
+        },
+        {
+          "id": "B",
+          "text": "Part 4 targets communication devices for real-time transmission; Part 5 addresses transactional or productivity equipment."
+        },
+        {
+          "id": "C",
+          "text": "Part 4 enforces WCAG principles; Part 5 prioritizes EN 301 549 requirements."
+        },
+        {
+          "id": "D",
+          "text": "There is no practical difference between the two — both cover identical hardware with different nomenclature."
+        }
+      ],
+      "correctAnswers": [
+        "B"
+      ],
+      "questionType": "single",
+      "explanation": "DRAFT: Proposed answer derived from the source explanation; instructor approval is pending. REVIEW REQUIRED: Verify/rewrite the claimed real-time versus task-based distinction. The official part titles identify telecommunications equipment versus office equipment, not that general dividing rule.\n\nOriginal explanation: B. Part 4 = telecom, Part 5 = transactional devices — B accurately reflects the real-time vs task-based split"
+    }
+  ]
+}

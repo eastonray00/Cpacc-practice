@@ -1,0 +1,123 @@
+DOMAIN 3 IMPORT CANDIDATE — INSTRUCTOR REVIEW REQUIRED
+Source: CPACC Study questions.xlsx, last sheet Domain3Quiz1, columns A and C only.
+Workbook SHA-256: 5d02d86e04e90282b6aae42a8b5414472a7b0ad1fc12a5ffe145efb1890592ee
+The source workbook was not modified. Filled-in answers and scores were not read or copied.
+21 questions: 19 ordinary single-choice, 1 true/false, 1 select-all.
+True/false choices were added as A=True and B=False because the sheet has no choice rows for that question.
+Question text and choice wording are preserved apart from outer whitespace and choice-letter separation.
+Explanations retain the source text, preceded by visible draft/review notices.
+All keys are proposals inferred from explanations, not a fully fact-checked or approved answer key.
+Seven questions have specific review flags. No content is published or added to the live catalog.
+The importer validates structure, not accuracy. Its private-draft restriction is the publication safeguard.
+
+TARGETED REFERENCES (not a complete factual audit):
+JIS part titles / scope orientation
+https://www.nict.go.jp/info-barrierfree/jis/frame/index.html
+EAA Article 4(4) and product/service scope
+https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32019L0882
+
+d3q001 — source row 2 — proposed key B
+Basis: Explanation explicitly identifies B / Section 503.
+Original explanation: B-Section503 applies to federal contractors
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q002 — source row 7 — proposed key B
+Basis: Explanation explicitly identifies B / private businesses and public accommodations.
+Original explanation: B. Private businesses and public accommodations
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q003 — source row 12 — proposed key A
+Basis: Explanation explicitly identifies A / WCAG 2.0 AA.
+Original explanation: A. WCAG 2.0 AA
+Review: Check the edition and wording: alignment with WCAG 2.0 does not by itself mean that AA is the only conformance level.
+
+d3q004 — source row 17 — proposed key B
+Basis: Explanation describes programs receiving federal assistance, matching choice B.
+Original explanation: programs that receive federal assistance.
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q005 — source row 22 — proposed key A, B, D
+Basis: Explanation explicitly lists A, B, D.
+Original explanation: A,B,D. EAA covers e-commerce, mobile phones, and ATMs (not voting booths)
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q006 — source row 27 — proposed key C
+Basis: Explanation explicitly identifies C.
+Original explanation: C. Universal design principles and terms.
+Review: Check this description against Part 1 Common Guidelines; universal design principles and terminology may be an imprecise description.
+
+d3q007 — source row 32 — proposed key B
+Basis: Explanation says Title 2, matching Title II in choice B.
+Original explanation: Title 2 focus on the accessibility of state and local government websights.
+Review: The explanation is narrower than the question: review the focus on websites, and correct the original spelling before publication.
+
+d3q008 — source row 37 — proposed key B
+Basis: Explanation starts False; generated choices are A=True and B=False.
+Original explanation: False. The EAA is a directive, not a regulation. It must be transposed into each EU country’s laws — it’s not automatically enforceable across all countries.
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q009 — source row 38 — proposed key C
+Basis: Explanation explicitly identifies C / Part 6.
+Original explanation: C. JIS X 8341-6 = software (like Section 508's software access rules)
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q010 — source row 43 — proposed key B
+Basis: Explanation says Universal Design, matching B.
+Original explanation: Universal Design applies in both of these.
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q011 — source row 48 — proposed key B
+Basis: Explanation says Part 4, matching B.
+Original explanation: Part 4 covers fax machines and telecommunication devices. Not to be confused with office equipment that has multiple purposes. In that situation, both parts 4 and 5 apply.
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q012 — source row 53 — proposed key B
+Basis: Explanation excludes sidewalks, matching B.
+Original explanation: EAA covers digital/consumer-facing tech, not physical public infrastructure like sidewalks (those are under local building codes or the CRPD/ADA equivalents).
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q013 — source row 58 — proposed key D
+Basis: Explanation explicitly identifies D / OFCCP.
+Original explanation: D.Section 503 is enforced by the Office of Federal Contract Compliance Programs (OFCCP).
+→ The EEOC handles Title I of the ADA (employment discrimination cases), not 503
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q014 — source row 63 — proposed key C
+Basis: Explanation says user-adjustable settings, matching C.
+Original explanation: Jis-x-7 pertains to user adjustable settings.
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q015 — source row 68 — proposed key B
+Basis: Explanation explicitly identifies B. This is a source proposal, not a verified correct answer.
+Original explanation: B. The EAA applies only to digital kiosks embedded in sidewalks, not the sidewalks themselves.
+Review: Review/rewrite the answer choices. The explanation is too absolute: Article 4(4) allows national requirements for the built environment of covered services, and not every digital kiosk is necessarily in scope.
+
+d3q016 — source row 73 — proposed key C
+Basis: Explanation describes telecom equipment, matching C.
+Original explanation: JIS X 8341-4 is for telecom devices, including fax and phone accessibility
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q017 — source row 78 — proposed key C
+Basis: Explanation explicitly identifies C / office equipment.
+Original explanation: C. Multifunction device (print/scan/fax) = office equipment, not telecom
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q018 — source row 83 — proposed key B
+Basis: Explanation explicitly identifies B / telecom hardware.
+Original explanation: B. Desk phones and VoIP handsets = telecom hardware
+Review: No specific ambiguity flagged; instructor approval is still pending.
+
+d3q019 — source row 88 — proposed key C
+Basis: Explanation explicitly identifies C; claimed scope overlap needs review.
+Original explanation: C. Fax machines are hybrid devices – so both Parts 4 & 5 can apply depending on how it’s used
+Review: Verify whether both standards apply to the particular fax device. The explanation asserts overlap without establishing the relevant scope provisions.
+
+d3q020 — source row 93 — proposed key D
+Basis: Explanation explicitly identifies D; kiosk classification needs review.
+Original explanation: D. Kiosks with ID scanning and receipt printing = office environment, not telecom
+Review: Verify kiosk classification from actual standards scope. Scanning and printing alone do not establish that Part 5 is the single correct answer.
+
+d3q021 — source row 98 — proposed key B
+Basis: Explanation explicitly identifies B; proposed distinction needs review.
+Original explanation: B. Part 4 = telecom, Part 5 = transactional devices — B accurately reflects the real-time vs task-based split
+Review: Verify/rewrite the claimed real-time versus task-based distinction. The official part titles identify telecommunications equipment versus office equipment, not that general dividing rule.
