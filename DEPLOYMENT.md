@@ -56,6 +56,14 @@ Valid uploads are stored in a new `quiz_drafts` table in the existing private SQ
 
 Deployment creates the table automatically, without rewriting attempts, receipts, credentials, or the live catalog. Keep the existing database and storage directory. Include the new module and `drafts.html`, `draft_import.html`, and `draft_detail.html` templates when uploading this release. No new dependencies are required. Editing, publication, and spreadsheet import are later chunks. The 80% pass threshold is unchanged.
 
+### Draft question editor (Step 4, chunk 2)
+
+Release `2026-12-08.1` adds **Edit question** inside each draft question and **Add a question** on the draft review page. The form edits question text, domain/topic, single/select-all type, 2–5 choices, the answer key, and explanations/review notes. For true/false, use two choices and a single correct answer. Blank choices are omitted when saving; uncheck any removed choice. Validation failures retain entered text. Cancel returns without saving.
+
+The importer and editor are independent interfaces sharing `drafts.py` storage and `catalog.py` validation. `draft_editor.py` owns the editing routes and form adaptation; the storage functions have no Flask dependency. Existing chunk-one `quiz_drafts` rows remain immutable. A separate `quiz_draft_edits` table holds the current edited bank, revision, and update timestamp. No manual migration or re-import is needed. Re-importing the identical original JSON and metadata reopens the current edited draft without resetting it. A stale form returns a conflict instead of overwriting a newer edit; copy any unsaved text before reopening the latest form.
+
+Upload the complete package, including `draft_editor.py`, updated `drafts.py`, and `templates/draft_question_edit.html`. No new dependencies are required. Editing does not publish quizzes, alter receipts, or change the 80% pass threshold. Creating an entirely new empty bank, deletion/reordering, quiz metadata editing, publication, and a revision-history/restore interface are not included in this chunk. The original import remains stored for future restore support.
+
 ### Saved grades
 
 The gradebook supports combined filters for student name/ID substring, pass/fail, quiz, category, and practice/final type. Category and quiz filters combine: selecting a Domain 1 quiz with Domain 2 returns no results. Quiz options include retired quizzes that have saved results. Older receipts without quiz metadata appear as the original final practice quiz; their stored contents are not rewritten.

@@ -1,4 +1,8 @@
-"""Private, immutable quiz imports. Drafts never enter the student catalog."""
+"""Private draft storage shared by import and editing; independent of HTTP forms.
+
+Original imports remain immutable. Edits live separately and never enter the
+student catalog. Re-importing an identical source reopens its current draft.
+"""
 import hashlib
 import json
 import re
@@ -16,6 +20,53 @@ def initialize_drafts(db):
         title TEXT NOT NULL, category TEXT NOT NULL, kind TEXT NOT NULL,
         bank TEXT NOT NULL, created TEXT NOT NULL
     )''')
+    db.execute('''CREATE TABLE IF NOT EXISTS quiz_draft_edits (
+        draft_id TEXT PRIMARY KEY REFERENCES quiz_drafts(id),
+        bank TEXT NOT NULL, revision INTEGER NOT NULL, updated TEXT NOT NULL
+    )''')
+
+
+class DraftConflict(ValueError):
+    """An editor tried to save over a more recent revision."""
+
+
+def get_draft(db, draft_id):
+    row = db.execute('''SELECT d.id, d.title, d.category, d.kind,
+        coalesce(e.bank, d.bank), d.created, coalesce(e.revision, 0), e.updated
+        FROM quiz_drafts d LEFT JOIN quiz_draft_edits e ON e.draft_id=d.id
+        WHERE d.id=?''', (draft_id,)).fetchone()
+    if row is None:
+        raise KeyError('Draft not found.')
+    draft = dict(zip(('id', 'title', 'category', 'kind', 'bank', 'created', 'revision', 'updated'), row))
+    draft['bank'] = json.loads(draft['bank'])
+    return draft
+
+
+def save_question(db, draft_id, question, expected_revision, *, new=False):
+    """Atomically validate and save one question; no Flask or importer dependency."""
+    db.execute('BEGIN IMMEDIATE')
+    draft = get_draft(db, draft_id)
+    if type(expected_revision) is not int or expected_revision != draft['revision']:
+        raise DraftConflict('This draft changed in another window. Your changes were not saved. Copy any text you want to keep, then reopen the latest question before editing again.')
+    bank = draft['bank']
+    index = next((i for i, q in enumerate(bank['questions']) if q['id'] == question['id']), None)
+    if new:
+        if index is not None:
+            raise ValueError('This question ID already exists.')
+        bank['questions'].append(question)
+    else:
+        if index is None:
+            raise KeyError('Question not found.')
+        bank['questions'][index] = question
+    bank['questionCount'] = len(bank['questions'])
+    validate_bank(bank)
+    encoded = json.dumps(bank, ensure_ascii=True)
+    if len(encoded.encode('utf-8')) > MAX_UPLOAD_BYTES:
+        raise ValueError('This draft would exceed the 1 MiB bank limit. Shorten its content before saving.')
+    db.execute('''INSERT INTO quiz_draft_edits (draft_id, bank, revision, updated) VALUES (?, ?, ?, ?)
+        ON CONFLICT(draft_id) DO UPDATE SET bank=excluded.bank, revision=excluded.revision, updated=excluded.updated''',
+        (draft_id, encoded, expected_revision + 1, datetime.now(timezone.utc).isoformat()))
+    return expected_revision + 1
 
 
 def unique_object(pairs):

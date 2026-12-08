@@ -48,13 +48,17 @@ def validate_bank(data):
                 raise ValueError(f'{qid}: duplicate choice ID.')
             options[choice['id']] = text(choice.get('text'), f'{qid}: choice text')
         answers = q.get('correctAnswers')
+        if answers == []:
+            raise ValueError(f'{qid}: mark at least one correct answer.')
         if (not isinstance(answers, list) or not answers or
                 any(not isinstance(a, str) or a not in options for a in answers) or
                 len(answers) != len(set(answers))):
-            raise ValueError(f'{qid}: correctAnswers must name distinct existing choices.')
+            raise ValueError(f'{qid}: correct answers must name distinct existing choices. Uncheck any correct-answer box whose choice is blank.')
         kind = q.get('questionType')
-        if kind not in ('single', 'multi') or (kind == 'single' and len(answers) != 1):
-            raise ValueError(f'{qid}: invalid question type or single-answer key.')
+        if kind not in ('single', 'multi'):
+            raise ValueError(f'{qid}: choose single answer or select all that apply.')
+        if kind == 'single' and len(answers) != 1:
+            raise ValueError(f'{qid}: for a single-answer question, mark exactly one correct answer.')
         explanation = q.get('explanation')
         if not isinstance(explanation, str) or len(explanation) > 10000:
             raise ValueError(f'{qid}: explanation must be text of at most 10000 characters.')

@@ -20,6 +20,7 @@ dd { margin-left: 0; overflow-wrap: anywhere; }
 [hidden] { display: none !important; }
 .instructor-form label { display: block; font-weight: bold; margin-top: 12px; }
 .instructor-form input, .instructor-form select { font: inherit; padding: 8px; max-width: 100%; box-sizing: border-box; }
+.instructor-form textarea { display: block; width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: 8px; }
 .table-scroll { overflow-x: auto; }
 .table-scroll td, .table-scroll th { overflow-wrap: anywhere; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

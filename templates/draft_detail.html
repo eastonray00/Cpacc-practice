@@ -2,20 +2,24 @@
 {% block content %}
 <h1>Review quiz draft</h1>
 <p><a href="{{ url_for('drafts') }}">Back to quiz drafts</a> | <a href="{{ url_for('import_draft') }}">Import another bank</a></p>
-<p><strong>Saved as a private draft.</strong> Students cannot see or take this quiz. Editing and publishing will be added in later steps.</p>
-<h2>{{ draft[0] }}</h2>
+<p><strong>Saved as a private draft.</strong> Students cannot see or take this quiz. Publishing will be added in a later step.</p>
+<h2>{{ draft.title }}</h2>
+<p><a href="{{ url_for('draft_editor.edit_question', draft_id=draft.id) }}">Add a question</a></p>
 <dl>
-  <dt>Category</dt><dd>{{ categories[draft[1]] }}</dd>
-  <dt>Quiz type</dt><dd>{{ draft[2] }}</dd>
+  <dt>Category</dt><dd>{{ categories[draft.category] }}</dd>
+  <dt>Quiz type</dt><dd>{{ draft.kind }}</dd>
   <dt>Quiz ID from file</dt><dd>{{ bank.quizId }}</dd>
   <dt>Questions</dt><dd>{{ bank.questionCount }}</dd>
-  <dt>Imported (UTC)</dt><dd>{{ draft[4][:19] | replace('T', ' ') }}</dd>
+  <dt>Imported (UTC)</dt><dd>{{ draft.created[:19] | replace('T', ' ') }}</dd>
+  {% if draft.updated %}<dt>Last edited (UTC)</dt><dd>{{ draft.updated[:19] | replace('T', ' ') }}</dd>{% endif %}
 </dl>
 <p>The bank passed structural validation. Review the correct answers and explanations for accuracy before future publication.</p>
-<h2>Imported questions and answer key</h2>
+<h2>Draft questions and answer key</h2>
 {% for q in bank.questions %}
-<details>
+<details id="{{ q.id }}" {% if saved == q.id %}open{% endif %}>
   <summary>Question {{ loop.index }}: {{ q.question }}</summary>
+  {% if saved == q.id %}<p role="status">Question saved to this private draft.</p>{% endif %}
+  <p><a href="{{ url_for('draft_editor.edit_question', draft_id=draft.id, question_id=q.id) }}">Edit question {{ loop.index }}<span class="sr-only">: {{ q.question }}</span></a></p>
   <p>ID: {{ q.id }}. {{ 'Select all that apply.' if q.questionType == 'multi' else 'Select one answer.' }}</p>
   <ul>{% for choice in q.choices %}<li>{{ choice.id }}. {{ choice.text }}{% if choice.id in q.correctAnswers %} — Correct answer{% endif %}</li>{% endfor %}</ul>
   <p><strong>Explanation:</strong> {{ q.explanation or 'No explanation supplied.' }}</p>

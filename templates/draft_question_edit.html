@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ 'Add a question' if new else 'Edit draft question' }}</h1>
+<p>Quiz: <strong>{{ draft.title }}</strong>. Changes affect only this private draft.</p>
+<p><a href="{{ url_for('draft_detail', draft_id=draft.id) }}">Cancel and return to draft without saving</a></p>
+{% if error %}
+<section role="alert" aria-labelledby="editErrorTitle">
+  <h2 id="editErrorTitle">The question was not saved</h2>
+  <p>{{ error }}</p>
+  <p>Your entered text remains below.</p>
+  {% if status == 409 %}<p><a href="{{ request.path }}">Reopen the latest question (discards unsaved form changes)</a></p>{% endif %}
+</section>
+{% endif %}
+<form method="post" class="instructor-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="revision" value="{{ revision }}">
+  <label for="questionText">Question text (required)</label>
+  <textarea id="questionText" name="question" rows="5" maxlength="10000" required>{{ question.question }}</textarea>
+  <label for="questionDomain">Question domain or topic (required)</label>
+  <input id="questionDomain" name="domain" value="{{ question.domain }}" maxlength="200" required>
+  <label for="questionType">Answer type</label>
+  <select id="questionType" name="questionType" aria-describedby="answerHelp">
+    <option value="single" {% if question.questionType == 'single' %}selected{% endif %}>Single answer (including true/false)</option>
+    <option value="multi" {% if question.questionType == 'multi' %}selected{% endif %}>Select all that apply</option>
+  </select>
+  <p id="answerHelp">Enter 2–5 choices. For a single-answer question, mark exactly one correct answer. For select-all questions, mark every correct answer. For true/false, enter True and False as two choices.</p>
+  <fieldset>
+    <legend>Answer choices and correct answers</legend>
+    <p>Leave unused choices blank and uncheck their correct-answer boxes. Clearing a choice removes it when you save.</p>
+    {% for letter in 'ABCDE' %}
+    <label for="choice{{ letter }}">Choice {{ letter }}</label>
+    <textarea id="choice{{ letter }}" name="choice_{{ letter }}" rows="2" maxlength="10000">{{ choices.get(letter, '') }}</textarea>
+    <div><input type="checkbox" id="correct{{ letter }}" name="correctAnswers" value="{{ letter }}" {% if letter in question.correctAnswers %}checked{% endif %}>
+    <label for="correct{{ letter }}">Choice {{ letter }} is correct</label></div>
+    {% endfor %}
+  </fieldset>
+  <label for="explanation">Explanation and review notes</label>
+  <textarea id="explanation" name="explanation" rows="7" maxlength="10000" aria-describedby="reviewHelp">{{ question.explanation }}</textarea>
+  <p id="reviewHelp">Keep unresolved review notes. After checking a question and its answer, update the explanation and remove any review warning you have resolved. Saving does not approve or publish a quiz.</p>
+  <button type="submit">Save question to draft</button>
+</form>
+{% endblock %}

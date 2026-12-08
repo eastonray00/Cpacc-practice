@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent
-files = ['drafts.py', 'catalog.py', 'quiz_catalog.json', 'app.py', 'application.py', 'records.py', 'manage.py', 'requirements.txt',
+files = ['draft_editor.py', 'drafts.py', 'catalog.py', 'quiz_catalog.json', 'app.py', 'application.py', 'records.py', 'manage.py', 'requirements.txt',
          'CPACC_Quiz_Accessible-3.html', 'CPACC_Quiz.css', 'quiz.js', 'timer.js', 'DEPLOYMENT.md']
 files += [str(path.relative_to(root)) for path in (root / 'templates').glob('*.html')]
 files += [str(path.relative_to(root)) for path in (root / 'question_banks').glob('*.json')]

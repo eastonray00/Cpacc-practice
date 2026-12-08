@@ -19,7 +19,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.exceptions import HTTPException
 
 from catalog import CATEGORIES, FINAL_ID, load_catalog, version
-from drafts import MAX_UPLOAD_BYTES, initialize_drafts, parse_import, save_draft
+from drafts import MAX_UPLOAD_BYTES, initialize_drafts, parse_import, save_draft, get_draft
+from draft_editor import create_editor
 from records import ROOT, QUIZ, QuestionParser, RecordStore, receipt_page, reporting_record, CSV_FIELDS, csv_record
 
 
@@ -42,7 +43,7 @@ def create_app(overrides=None):
     load_dotenv(ROOT / 'w3s-dynamic-storage' / '.env')
     app = Flask(__name__, static_folder=None)
     app.config.update(
-        SERVER_VERSION='2026-12-07.2',
+        SERVER_VERSION='2026-12-08.1',
         DATABASE=os.environ.get('SQLITE_PATH') or str(ROOT / 'w3s-dynamic-storage' / 'database.db'),
         PUBLIC_ORIGIN=os.environ.get('PUBLIC_ORIGIN', 'https://deservedly-astounded-treasure.w3spaces.com').rstrip('/'),
         MAX_CONTENT_LENGTH=64000,
@@ -84,6 +85,8 @@ def create_app(overrides=None):
     def import_request_limit():
         # Keep the existing student API limit; only this protected upload accepts more.
         if request.endpoint == 'import_draft':
+            request.max_content_length = MAX_UPLOAD_BYTES + 64000
+        elif request.endpoint == 'draft_editor.edit_question':
             request.max_content_length = MAX_UPLOAD_BYTES + 64000
 
     def check_csrf():
@@ -254,8 +257,9 @@ def create_app(overrides=None):
     @instructor_only
     def drafts():
         with store.connect() as db:
-            rows = db.execute('''SELECT id, title, category, kind, created,
-                json_extract(bank, '$.questionCount') FROM quiz_drafts ORDER BY created DESC, id''').fetchall()
+            rows = db.execute('''SELECT d.id, d.title, d.category, d.kind, d.created,
+                json_extract(coalesce(e.bank, d.bank), '$.questionCount') FROM quiz_drafts d
+                LEFT JOIN quiz_draft_edits e ON e.draft_id=d.id ORDER BY d.created DESC, d.id''').fetchall()
         return render_template('drafts.html', title='Quiz drafts', drafts=rows,
                                categories={c['id']: c['title'] for c in CATEGORIES})
 
@@ -285,11 +289,15 @@ def create_app(overrides=None):
     @instructor_only
     def draft_detail(draft_id):
         with store.connect() as db:
-            row = db.execute('SELECT title, category, kind, bank, created FROM quiz_drafts WHERE id=?', (draft_id,)).fetchone()
-        if row is None:
-            abort(404, description='Draft not found.')
-        return render_template('draft_detail.html', title='Review quiz draft', draft=row,
-                               bank=json.loads(row[3]), categories={c['id']: c['title'] for c in CATEGORIES})
+            try:
+                draft = get_draft(db, draft_id)
+            except KeyError:
+                abort(404, description='Draft not found.')
+        return render_template('draft_detail.html', title='Review quiz draft', draft=draft,
+                               bank=draft['bank'], saved=request.args.get('saved', ''),
+                               categories={c['id']: c['title'] for c in CATEGORIES})
+
+    app.register_blueprint(create_editor(store, instructor_only, check_csrf))
 
     def filters():
         query = request.args.get('q', '').strip()[:150]
