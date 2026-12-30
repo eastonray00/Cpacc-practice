@@ -1,2 +1,6 @@
 {% extends 'base.html' %}
-{% block content %}<h1>{{ title }}</h1><p>{{ message }}</p>{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p>{{ message }}</p>
+{% if return_url %}<p><a href="{{ return_url }}">Return to the latest draft</a></p>{% endif %}
+{% endblock %}

@@ -1,11 +1,19 @@
 {% extends 'base.html' %}
+{% macro feedback() %}
+<p id="review-position" class="review-feedback" tabindex="-1" role="status">
+  {% for message in get_flashed_messages(category_filter=[draft.id ~ '/' ~ current.question.id]) %}{{ message }} {% endfor %}
+  Question {{ current.number }} — {{ labels[current.status] }}.
+  {{ counts.approved }} of {{ bank.questionCount }} approved.
+  {% if current != position %}Question {{ current.number }} is outside this filter.{% if position %} Continuing at question {{ position.number }}.{% endif %}{% endif %}
+</p>
+{% endmacro %}
 {% block content %}
 <h1>Review quiz draft</h1>
 <p><a href="{{ url_for('drafts') }}">Back to quiz drafts</a> | <a href="{{ url_for('import_draft') }}">Import another bank</a></p>
-<p><strong>Saved as a private draft.</strong> Students cannot see or take this quiz. Publishing will be added in a later step.</p>
+<p><strong>Saved as a private draft.</strong> Approving questions keeps this quiz private.</p>
 <h2>{{ draft.title }}</h2>
-<p><a href="{{ url_for('draft_editor.edit_question', draft_id=draft.id) }}">Add a question</a></p>
-<dl>
+<p><a href="{{ url_for('draft_editor.edit_question', draft_id=draft.id, filter=selected) }}">Add a question</a></p>
+<dl class="draft-metadata">
   <dt>Category</dt><dd>{{ categories[draft.category] }}</dd>
   <dt>Quiz type</dt><dd>{{ draft.kind }}</dd>
   <dt>Quiz ID from file</dt><dd>{{ bank.quizId }}</dd>
@@ -13,17 +21,50 @@
   <dt>Imported (UTC)</dt><dd>{{ draft.created[:19] | replace('T', ' ') }}</dd>
   {% if draft.updated %}<dt>Last edited (UTC)</dt><dd>{{ draft.updated[:19] | replace('T', ' ') }}</dd>{% endif %}
 </dl>
-<p>The bank passed structural validation. Review the correct answers and explanations for accuracy before future publication.</p>
-<h2>Draft questions and answer key</h2>
-{% for q in bank.questions %}
-<details id="{{ q.id }}" {% if saved == q.id %}open{% endif %}>
-  <summary>Question {{ loop.index }}: {{ q.question }}</summary>
-  {% if saved == q.id %}<p role="status">Question saved to this private draft.</p>{% endif %}
-  <p><a href="{{ url_for('draft_editor.edit_question', draft_id=draft.id, question_id=q.id) }}">Edit question {{ loop.index }}<span class="sr-only">: {{ q.question }}</span></a></p>
-  <p>ID: {{ q.id }}. {{ 'Select all that apply.' if q.questionType == 'multi' else 'Select one answer.' }}</p>
-  <ul>{% for choice in q.choices %}<li>{{ choice.id }}. {{ choice.text }}{% if choice.id in q.correctAnswers %} — Correct answer{% endif %}</li>{% endfor %}</ul>
-  <p><strong>Explanation:</strong> {{ q.explanation or 'No explanation supplied.' }}</p>
-  <p>Source: {{ bank.sourceFile }}, sheet {{ q.sourceSheet }}.</p>
+<h2>Review progress</h2>
+<p><strong>{{ counts.approved }} of {{ bank.questionCount }} approved</strong> · {{ counts.pending }} pending review · {{ counts.flagged }} flagged</p>
+{% if counts.approved == bank.questionCount %}
+<p>All questions approved. This draft is still private.</p>
+{% endif %}
+<p>Check the proposed answers and explanation before approving each question. Edit the explanation to remove any review notes you have resolved. Changing a question returns it to pending review.</p>
+<form class="instructor-form" method="get" action="{{ url_for('draft_detail', draft_id=draft.id, _anchor='questions') }}">
+  <label for="review-filter">Show questions</label>
+  <select id="review-filter" name="filter">
+    {% for value, label in filters.items() %}<option value="{{ value }}"{% if selected == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button type="submit">Apply filter</button>
+</form>
+<h2 id="questions" tabindex="-1">{{ filters[selected] }} ({{ rows|length }})</h2>
+{% for row in rows %}
+{% set q = row.question %}
+{% if row == position %}{{ feedback() }}{% endif %}
+<details class="review-question" id="question-{{ q.id }}"{% if row == current %} open{% endif %}>
+  <summary><strong>Question {{ row.number }} — <span class="review-{{ row.status }}">{{ labels[row.status] }}</span></strong>: {{ q.question }}</summary>
+  <p>{{ 'Select all that apply.' if q.questionType == 'multi' else 'Select one answer.' }}</p>
+  <ul>
+  {% for choice in q.choices %}
+    {% if choice.id in q.correctAnswers %}
+    <li class="review-answer"><strong>{{ 'Approved' if row.status == 'approved' else 'Proposed' }} correct answer {{ choice.id }}:</strong> {{ choice.text }}</li>
+    {% else %}
+    <li>{{ choice.id }}. {{ choice.text }}</li>
+    {% endif %}
+  {% endfor %}
+  </ul>
+  <p class="review-explanation"><strong>Explanation:</strong> {{ row.explanation or 'No explanation supplied.' }}</p>
+  <p>Source: {{ bank.sourceFile }}, sheet {{ q.sourceSheet }}. ID: {{ q.id }}.</p>
+  <form method="post" action="{{ url_for('draft_editor.review_question', draft_id=draft.id, question_id=q.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="revision" value="{{ draft.revision }}">
+    <input type="hidden" name="review_revision" value="{{ row.review_revision }}">
+    <input type="hidden" name="filter" value="{{ selected }}">
+    {% if row.status != 'approved' %}<button type="submit" name="status" value="approved">Approve correct answer{{ 's' if q.correctAnswers|length > 1 }}<span class="sr-only"> for question {{ row.number }}</span></button>{% endif %}
+    {% if row.status != 'flagged' %}<button type="submit" name="status" value="flagged">Flag for further review<span class="sr-only"> (question {{ row.number }})</span></button>{% endif %}
+    {% if row.status != 'pending' %}<button type="submit" name="status" value="pending">Return to pending review<span class="sr-only"> (question {{ row.number }})</span></button>{% endif %}
+    <a href="{{ url_for('draft_editor.edit_question', draft_id=draft.id, question_id=q.id, filter=selected) }}">Edit question {{ row.number }}</a>
+  </form>
 </details>
+{% else %}
+{% if current %}{{ feedback() }}{% endif %}
+<p>No questions match this filter. <a href="{{ url_for('draft_detail', draft_id=draft.id, _anchor='questions') }}">Show all questions</a></p>
 {% endfor %}
 {% endblock %}

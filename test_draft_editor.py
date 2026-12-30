@@ -81,6 +81,25 @@ class DraftEditorTest(unittest.TestCase):
         with restarted.extensions['records'].connect() as db:
             self.assertEqual(get_draft(db, self.id), draft)
 
+    def test_browser_line_endings_keep_approval_until_real_edit(self):
+        data = self.data()
+        reviewed = self.client.post(self.detail + '/questions/d3q001/review', data=dict(
+            csrf_token=data['csrf_token'], status='approved', revision=0, review_revision=0))
+        self.assertEqual(reviewed.status_code, 303)
+        approved = self.client.get(reviewed.location).text.split('id="question-d3q001"')[1].split('</details>')[0]
+        self.assertNotIn('instructor approval is pending', approved)
+        self.assertIn('Approved correct answer B', approved)
+        data['explanation'] = data['explanation'].replace('\n', '\r\n')
+        self.assertEqual(self.client.post(self.edit, data=data).status_code, 303)
+        unchanged = self.current()
+        self.assertEqual(unchanged['reviews']['d3q001']['status'], 'approved')
+        self.assertEqual(unchanged['bank'], self.bank)
+        data.update(revision=unchanged['revision'], explanation='Revised explanation')
+        response = self.client.post(self.edit + '?filter=approved', data=data)
+        self.assertEqual(response.status_code, 303)
+        self.assertIn('filter=approved', response.location)
+        self.assertEqual(self.current()['reviews']['d3q001']['status'], 'pending')
+
     def test_stale_forms_and_retries_do_not_overwrite(self):
         first, stale = self.data(), self.data()
         first['explanation'] = 'First saved edit'

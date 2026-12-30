@@ -21,6 +21,19 @@ dd { margin-left: 0; overflow-wrap: anywhere; }
 .instructor-form label { display: block; font-weight: bold; margin-top: 12px; }
 .instructor-form input, .instructor-form select { font: inherit; padding: 8px; max-width: 100%; box-sizing: border-box; }
 .instructor-form textarea { display: block; width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; padding: 8px; }
+.draft-metadata { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+.draft-metadata dt { margin: 0; }
+.review-question { border-top: 1px solid #a5b3c0; overflow-wrap: anywhere; }
+.review-question summary { cursor: pointer; padding: 12px 0; }
+.review-question[open] summary { background: #f0f5fa; }
+.review-approved { color: #14603b; }
+.review-flagged { color: #933a00; }
+.review-feedback, .review-answer { padding: 8px 12px; background: #e9f3ff; border-left: 4px solid #164a7b; }
+.review-feedback { scroll-margin-top: 16px; }
+.review-explanation { white-space: pre-line; }
+.review-question form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0; }
+.review-question button { margin: 0; }
+.review-question button[value="approved"] { color: #fff; background: #164a7b; border: 2px solid #164a7b; }
 .table-scroll { overflow-x: auto; }
 .table-scroll td, .table-scroll th { overflow-wrap: anywhere; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

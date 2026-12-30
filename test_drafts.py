@@ -52,7 +52,7 @@ class DraftImportTest(unittest.TestCase):
         self.bank['quizId'] = 'private-bank'
         response = self.upload()
         self.assertEqual(response.status_code, 303)
-        self.assertIn('Correct answer', self.client.get(response.location).text)
+        self.assertIn('Proposed correct answer', self.client.get(response.location).text)
         anonymous = self.app.test_client()
         self.assertEqual(anonymous.get(response.location).status_code, 302)
         self.assertNotIn('Imported practice', anonymous.get('/').text)
@@ -113,9 +113,11 @@ class DraftImportTest(unittest.TestCase):
         self.login()
         for length, code in [(MAX_UPLOAD_BYTES + 1, 400), (MAX_UPLOAD_BYTES + 65000, 413)]:
             result = self.upload(raw=b' ' * length)
-            self.assertEqual(result.status_code, code)
-            self.assertIn('1 MiB', result.text)
-            self.assertIn('The draft was not imported', result.text)
+            # Werkzeug spools large multipart test requests to a temporary file.
+            with result.request.input_stream, result:
+                self.assertEqual(result.status_code, code)
+                self.assertIn('1 MiB', result.text)
+                self.assertIn('The draft was not imported', result.text)
         self.assertEqual(self.count(), 0)
         self.assertEqual(self.client.post('/api/attempts', data=' ' * 64001, content_type='application/json').status_code, 413)
 

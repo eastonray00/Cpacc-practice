@@ -58,7 +58,7 @@ This creates `dist/cpacc-w3spaces.zip` with an explicit file allowlist. No datab
 ## Verification
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest -v test_server.py test_application.py test_catalog.py
+.\.venv\Scripts\python.exe -m unittest discover -v
 node --check quiz.js
 node --check timer.js
 ```
@@ -75,6 +75,19 @@ The catalog is configured in quiz_catalog.json. Question banks in question_banks
 
 Each new attempt captures its quiz metadata and questions. Practice questions use arrays of selected choice IDs; a multi-answer question earns one point only for the complete correct set, with no extra choices. All quizzes require 80%. Practice explanations become available after saving. The final question content and grading remain unchanged. Old final URLs, pending submissions, receipts, and stored attempts remain supported.
 
-The current gradebook lists both types with quiz titles. Detailed quiz filters, student histories, and unfinished-attempt views are stage 3; instructor imports and authoring are stage 4. Identity remains self-reported.
+The instructor gradebook lists completed attempts across both quiz types. It supports filters, student history and CSV exports. Identity remains self-reported.
 
 New attempt snapshots use a versioned envelope in the existing SQLite bank column, so no destructive database migration is needed. Older application releases cannot grade these new snapshots: finish pending attempts before any rollback and preserve the database.
+
+## Reviewing private quiz drafts
+
+In the gradebook, choose **Manage quiz drafts and import JSON**. Open an existing draft or choose **Import a JSON question bank**. You can add and edit questions within the draft.
+
+1. Under **Review progress**, choose **Pending review** or **All unapproved (pending and flagged)** and apply the filter. Counts cover the entire draft. Question numbers stay the same under every filter.
+2. Expand a question with Enter. Each proposed correct choice is labeled before the answer text. Check the answer and explanation against your source. Use **Edit question** to correct the key or resolve a note.
+3. Choose **Approve correct answer** or **Flag for further review**. The confirmation gives the updated status and progress. Press Tab to reach the question, or the next match if the current question left the list.
+4. Use **Return to pending review** to undo a decision. Content changes reset that question to pending. Saving unchanged content preserves its status.
+
+All existing and newly imported questions start pending. Notes in source files, including the Domain 3 review warnings, remain part of the explanation and do not count as instructor decisions. Importing the same bank again with identical metadata reopens the saved draft.
+
+An approval records an instructor's judgment. The app does not independently verify factual accuracy or publish drafts. The student catalog, grades and 80% threshold are unaffected.

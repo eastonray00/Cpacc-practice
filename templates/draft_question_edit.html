@@ -2,13 +2,14 @@
 {% block content %}
 <h1>{{ 'Add a question' if new else 'Edit draft question' }}</h1>
 <p>Quiz: <strong>{{ draft.title }}</strong>. Changes affect only this private draft.</p>
-<p><a href="{{ url_for('draft_detail', draft_id=draft.id) }}">Cancel and return to draft without saving</a></p>
+<p><a href="{{ back }}">Cancel and return to draft without saving</a></p>
+{% if not new %}<p><strong>Current status: {{ review_status }}.</strong> Changing this question returns it to pending review. Other questions keep their review status.</p>{% endif %}
 {% if error %}
 <section role="alert" aria-labelledby="editErrorTitle">
   <h2 id="editErrorTitle">The question was not saved</h2>
   <p>{{ error }}</p>
   <p>Your entered text remains below.</p>
-  {% if status == 409 %}<p><a href="{{ request.path }}">Reopen the latest question (discards unsaved form changes)</a></p>{% endif %}
+  {% if status == 409 %}<p><a href="{{ request.full_path }}">Reopen the latest question (discards unsaved form changes)</a></p>{% endif %}
 </section>
 {% endif %}
 <form method="post" class="instructor-form">

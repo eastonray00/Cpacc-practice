@@ -20,7 +20,7 @@ from werkzeug.exceptions import HTTPException
 
 from catalog import CATEGORIES, FINAL_ID, load_catalog, version
 from drafts import MAX_UPLOAD_BYTES, initialize_drafts, parse_import, save_draft, get_draft
-from draft_editor import create_editor
+from draft_editor import create_editor, review_context
 from records import ROOT, QUIZ, QuestionParser, RecordStore, receipt_page, reporting_record, CSV_FIELDS, csv_record
 
 
@@ -43,7 +43,7 @@ def create_app(overrides=None):
     load_dotenv(ROOT / 'w3s-dynamic-storage' / '.env')
     app = Flask(__name__, static_folder=None)
     app.config.update(
-        SERVER_VERSION='2026-12-08.1',
+        SERVER_VERSION='2026-12-30.1',
         DATABASE=os.environ.get('SQLITE_PATH') or str(ROOT / 'w3s-dynamic-storage' / 'database.db'),
         PUBLIC_ORIGIN=os.environ.get('PUBLIC_ORIGIN', 'https://deservedly-astounded-treasure.w3spaces.com').rstrip('/'),
         MAX_CONTENT_LENGTH=64000,
@@ -294,8 +294,8 @@ def create_app(overrides=None):
             except KeyError:
                 abort(404, description='Draft not found.')
         return render_template('draft_detail.html', title='Review quiz draft', draft=draft,
-                               bank=draft['bank'], saved=request.args.get('saved', ''),
-                               categories={c['id']: c['title'] for c in CATEGORIES})
+                               bank=draft['bank'], categories={c['id']: c['title'] for c in CATEGORIES},
+                               **review_context(draft, request.args.get('filter'), request.args.get('focus')))
 
     app.register_blueprint(create_editor(store, instructor_only, check_csrf))
 
